@@ -1,71 +1,71 @@
-# Develop solutions that use Blob storage
+# Phát triển các giải pháp sử dụng Blob storage
 
-## Explore Azure Blob storage
+## Khám phá Azure Blob storage
 
-Azure Blob storage is Microsoft's object storage solution for the cloud. Blob storage is optimized for storing massive amounts of unstructured data.
+Azure Blob storage là giải pháp lưu trữ đối tượng của Microsoft cho đám mây. Blob storage được tối ưu hóa để lưu trữ một lượng lớn dữ liệu phi cấu trúc.
 
-### Explore Blob storage
+### Khám phá Blob storage
 
-Azure Blob storage is Microsoft's object storage solution for the cloud. Blob storage is optimized for storing massive amounts of unstructured data. Unstructured data is data that doesn't adhere to a particular data model or definition, such as text or binary data.
+Azure Blob storage là giải pháp lưu trữ đối tượng của Microsoft cho đám mây. Blob storage được tối ưu hóa để lưu trữ một lượng lớn dữ liệu phi cấu trúc. Dữ liệu phi cấu trúc là dữ liệu không tuân theo một mô hình hoặc định nghĩa dữ liệu cụ thể, chẳng hạn như dữ liệu văn bản hoặc nhị phân.
 
-Blob storage is designed for:
+Blob storage được thiết kế cho:
 
-- Serving images or documents directly to a browser.
-- Storing files for distributed access.
-- Streaming video and audio.
-- Writing to log files.
-- Storing data for backup and restore, disaster recovery, and archiving.
-- Storing data for analysis by an on-premises or Azure-hosted service.
+- Phục vụ hình ảnh hoặc tài liệu trực tiếp cho trình duyệt.
+- Lưu trữ tệp để truy cập phân tán.
+- Truyền phát video và âm thanh.
+- Ghi vào tệp nhật ký.
+- Lưu trữ dữ liệu để sao lưu và phục hồi, khắc phục thảm họa và lưu trữ.
+- Lưu trữ dữ liệu để phân tích bởi một dịch vụ tại chỗ hoặc được lưu trữ trên Azure.
 
-Users or client applications can access objects in Blob storage via HTTP/HTTPS, from anywhere in the world. Objects in Blob storage are accessible via the Azure Storage REST API, Azure PowerShell, Azure CLI, or an Azure Storage client library.
+Người dùng hoặc các ứng dụng khách có thể truy cập các đối tượng trong Blob storage thông qua HTTP/HTTPS, từ bất cứ đâu trên thế giới. Các đối tượng trong Blob storage có thể truy cập được thông qua Azure Storage REST API, Azure PowerShell, Azure CLI, hoặc một thư viện máy khách Azure Storage.
 
-An Azure Storage account is the top-level container for all of your Azure Blob storage. The storage account provides a unique namespace for your Azure Storage data that is accessible from anywhere in the world over HTTP or HTTPS.
+Một tài khoản Azure Storage là vùng chứa cấp cao nhất cho tất cả Azure Blob storage của bạn. Tài khoản lưu trữ cung cấp một không gian tên duy nhất cho dữ liệu Azure Storage của bạn có thể truy cập từ bất cứ đâu trên thế giới qua HTTP hoặc HTTPS.
 
-#### Types of storage accounts
+#### Các loại tài khoản lưu trữ
 
-Azure Storage offers two performance levels of storage accounts, standard and premium. Each performance level supports different features and has its own pricing model.
+Azure Storage cung cấp hai cấp hiệu suất của tài khoản lưu trữ, standard và premium. Mỗi cấp hiệu suất hỗ trợ các tính năng khác nhau và có mô hình định giá riêng.
 
-- **Standard**: This is the standard general-purpose v2 account and is recommended for most scenarios using Azure Storage.
-- **Premium**: Premium accounts offer higher performance by using solid-state drives. If you create a premium account you can choose between three account types, block blobs, page blobs, or file shares.
+- **Standard**: Đây là tài khoản v2 đa năng tiêu chuẩn và được khuyến nghị cho hầu hết các kịch bản sử dụng Azure Storage.
+- **Premium**: Các tài khoản Premium cung cấp hiệu suất cao hơn bằng cách sử dụng các ổ đĩa thể rắn. Nếu bạn tạo một tài khoản premium, bạn có thể chọn giữa ba loại tài khoản, block blobs, page blobs, hoặc file shares.
 
-The following table describes the types of storage accounts recommended by Microsoft for most scenarios using Blob storage.
+Bảng sau đây mô tả các loại tài khoản lưu trữ được Microsoft khuyến nghị cho hầu hết các kịch bản sử dụng Blob storage.
 
-| Type of storage account     | Supported storage services                                                                | Redundancy options                        | Usage                                                                                                                                                                                                               |
-| --------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Standard general-purpose v2 | Blob Storage (including Data Lake Storage), Queue Storage, Table Storage, and Azure Files | LRS / GRS / RA-GRS / ZRS / GZRS / RA-GZRS | Standard storage account type for blobs, file shares, queues, and tables. Recommended for most scenarios using Azure Storage. If you want support for NFS in Azure Files, use the premium file shares account type. |
-| Premium block blobs         | Blob Storage (including Data Lake Storage)                                                | LRS and ZRS                               | Premium storage account type for block blobs and append blobs. Recommended for scenarios with high transaction rates or smaller objects, or requiring consistently low storage latency.                             |
-| Premium file shares         | Azure Files                                                                               | LRS and ZRS                               | Premium storage account type for file shares only. Recommended for enterprise or high-performance scale applications.                                                                                               |
-| Premium page blobs          | Page blobs only                                                                           | LRS and ZRS                               | Premium storage account type for page blobs only.                                                                                                                                                                   |
+| Loại tài khoản lưu trữ      | Các dịch vụ lưu trữ được hỗ trợ                                                        | Các tùy chọn dự phòng                     | Cách sử dụng                                                                                                                                                                                                                             |
+| --------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Standard general-purpose v2 | Blob Storage (bao gồm Data Lake Storage), Queue Storage, Table Storage, và Azure Files | LRS / GRS / RA-GRS / ZRS / GZRS / RA-GZRS | Loại tài khoản lưu trữ tiêu chuẩn cho blobs, file shares, queues, và tables. Được khuyến nghị cho hầu hết các kịch bản sử dụng Azure Storage. Nếu bạn muốn hỗ trợ NFS trong Azure Files, hãy sử dụng loại tài khoản premium file shares. |
+| Premium block blobs         | Blob Storage (bao gồm Data Lake Storage)                                               | LRS và ZRS                                | Loại tài khoản lưu trữ cao cấp cho các block blob và append blob. Được khuyến nghị cho các kịch bản có tốc độ giao dịch cao hoặc các đối tượng nhỏ hơn, hoặc yêu cầu độ trễ lưu trữ thấp nhất quán.                                      |
+| Premium file shares         | Azure Files                                                                            | LRS và ZRS                                | Loại tài khoản lưu trữ cao cấp chỉ dành cho chia sẻ tệp. Được khuyến nghị cho các ứng dụng doanh nghiệp hoặc quy mô hiệu suất cao.                                                                                                       |
+| Premium page blobs          | Chỉ các page blob                                                                      | LRS và ZRS                                | Loại tài khoản lưu trữ cao cấp chỉ dành cho các page blob.                                                                                                                                                                               |
 
-#### Access tiers for block blob data
+#### Các cấp truy cập cho dữ liệu block blob
 
-Azure Storage provides different options for accessing block blob data based on usage patterns. Each access tier in Azure Storage is optimized for a particular pattern of data usage. By selecting the right access tier for your needs, you can store your block blob data in the most cost-effective manner.
+Azure Storage cung cấp các tùy chọn khác nhau để truy cập dữ liệu block blob dựa trên các mẫu sử dụng. Mỗi cấp truy cập trong Azure Storage được tối ưu hóa cho một mẫu sử dụng dữ liệu cụ thể. Bằng cách chọn đúng cấp truy cập cho nhu cầu của mình, bạn có thể lưu trữ dữ liệu block blob của mình một cách hiệu quả nhất về chi phí.
 
-The available access tiers are:
+Các cấp truy cập có sẵn là:
 
-- The **Hot** access tier, which is optimized for frequent access of objects in the storage account. The Hot tier has the highest storage costs, but the lowest access costs. New storage accounts are created in the hot tier by default.
+- Cấp truy cập **Hot**, được tối ưu hóa để truy cập thường xuyên các đối tượng trong tài khoản lưu trữ. Cấp Hot có chi phí lưu trữ cao nhất, nhưng chi phí truy cập thấp nhất. Các tài khoản lưu trữ mới được tạo trong cấp hot theo mặc định.
 
-- The **Cool** access tier, which is optimized for storing large amounts of data that is infrequently accessed and stored for a minimum of 30 days. The Cool tier has lower storage costs and higher access costs compared to the Hot tier.
+- Cấp truy cập **Cool**, được tối ưu hóa để lưu trữ một lượng lớn dữ liệu được truy cập không thường xuyên và được lưu trữ tối thiểu 30 ngày. Cấp Cool có chi phí lưu trữ thấp hơn và chi phí truy cập cao hơn so với cấp Hot.
 
-- The **Cold** access tier, which is optimized for storing data that is infrequently accessed and stored for a minimum of 90 days. The cold tier has lower storage costs and higher access costs compared to the cool tier.
+- Cấp truy cập **Cold**, được tối ưu hóa để lưu trữ dữ liệu được truy cập không thường xuyên và được lưu trữ tối thiểu 90 ngày. Tầng cold có chi phí lưu trữ thấp hơn và chi phí truy cập cao hơn so với cấp cool.
 
-- The **Archive** tier, which is available only for individual block blobs. The archive tier is optimized for data that can tolerate several hours of retrieval latency and remains in the Archive tier for a minimum 180 days. The archive tier is the most cost-effective option for storing data, but accessing that data is more expensive than accessing data in the hot or cool tiers.
+- Cấp **Archive**, chỉ có sẵn cho các block blob riêng lẻ. Cấp archive được tối ưu hóa cho dữ liệu có thể chịu được độ trễ truy xuất vài giờ và vẫn ở trong cấp Archive tối thiểu 180 ngày. Cấp archive là tùy chọn hiệu quả nhất về chi phí để lưu trữ dữ liệu, nhưng việc truy cập dữ liệu đó đắt hơn so với việc truy cập dữ liệu ở các cấp hot hoặc cool.
 
-If there's a change in the usage pattern of your data, you can switch between these access tiers at any time.
+Nếu có sự thay đổi trong mẫu sử dụng dữ liệu của bạn, bạn có thể chuyển đổi giữa các cấp truy cập này bất cứ lúc nào.
 
-### Discover Azure Blob storage resource types
+### Khám phá các loại tài nguyên Azure Blob storage
 
-Blob storage offers three types of resources:
+Blob storage cung cấp ba loại tài nguyên:
 
-- The **storage account**.
-- A **container** in the storage account
-- A **blob** in a container
+- **tài khoản lưu trữ**.
+- một **container** trong tài khoản lưu trữ
+- một **blob** trong một container
 
-#### Storage accounts
+#### Các tài khoản lưu trữ
 
-A storage account provides a unique namespace in Azure for your data. Every object that you store in Azure Storage has an address that includes your unique account name. The combination of the account name and the Azure Storage blob endpoint forms the base address for the objects in your storage account.
+Một tài khoản lưu trữ cung cấp một không gian tên duy nhất trong Azure cho dữ liệu của bạn. Mọi đối tượng bạn lưu trữ trong Azure Storage đều có một địa chỉ bao gồm tên tài khoản duy nhất của bạn. Sự kết hợp giữa tên tài khoản và điểm cuối blob của Azure Storage tạo thành địa chỉ cơ sở cho các đối tượng trong tài khoản lưu trữ của bạn.
 
-For example, if your storage account is named _mystorageaccount_, then the default endpoint for Blob storage is:
+Ví dụ, nếu tài khoản lưu trữ của bạn có tên là _mystorageaccount_, thì điểm cuối mặc định cho Blob storage là:
 
 ```txt
 http://mystorageaccount.blob.core.windows.net
@@ -73,15 +73,15 @@ http://mystorageaccount.blob.core.windows.net
 
 #### Containers
 
-A container organizes a set of blobs, similar to a directory in a file system. A storage account can include an unlimited number of containers, and a container can store an unlimited number of blobs.
+Một container tổ chức một tập hợp các blob, tương tự như một thư mục trong một hệ thống tệp. Một tài khoản lưu trữ có thể bao gồm một số lượng container không giới hạn, và một container có thể lưu trữ một số lượng blob không giới hạn.
 
-A container name must be a valid DNS name, as it forms part of the unique URI (Uniform resource identifier) used to address the container or its blobs. Follow these rules when naming a container:
+Tên container phải là một tên DNS hợp lệ, vì nó là một phần của URI (Uniform resource identifier) duy nhất được sử dụng để định địa chỉ container hoặc các blob của nó. Tuân theo các quy tắc sau khi đặt tên cho một container:
 
-- Container names can be between 3 and 63 characters long.
-- Container names must start with a letter or number, and can contain only lowercase letters, numbers, and the dash (-) character.
-- Two or more consecutive dash characters aren't permitted in container names.
+- Tên container có thể dài từ 3 đến 63 ký tự.
+- Tên container phải bắt đầu bằng một chữ cái hoặc số, và chỉ có thể chứa các chữ cái viết thường, số, và ký tự gạch nối (-).
+- Không được phép có hai hoặc nhiều ký tự gạch nối liên tiếp trong tên container.
 
-The URI for a container is similar to:
+URI cho một container tương tự như:
 
 ```txt
 https://myaccount.blob.core.windows.net/mycontainer
@@ -89,274 +89,274 @@ https://myaccount.blob.core.windows.net/mycontainer
 
 #### Blobs
 
-Azure Storage supports three types of blobs:
+Azure Storage hỗ trợ ba loại blob:
 
-- **Block blobs** store text and binary data. Block blobs are made up of blocks of data that can be managed individually. Block blobs can store up to about 190.7 TiB.
-- **Append blobs** are made up of blocks like block blobs, but are optimized for append operations. Append blobs are ideal for scenarios such as logging data from virtual machines.
-- **Page blobs** store random access files up to 8 TB in size. Page blobs store virtual hard drive (VHD) files and serve as disks for Azure virtual machines.
+- **Block blobs** lưu trữ dữ liệu văn bản và nhị phân. Block blobs được tạo thành từ các khối dữ liệu có thể được quản lý riêng lẻ. Block blobs có thể lưu trữ lên đến khoảng 190,7 TiB.
+- **Append blobs** được tạo thành từ các khối giống như block blobs, nhưng được tối ưu hóa cho các hoạt động nối thêm. Append blobs lý tưởng cho các kịch bản như ghi nhật ký dữ liệu từ các máy ảo.
+- **Page blobs** lưu trữ các tệp truy cập ngẫu nhiên có kích thước lên đến 8 TB. Page blobs lưu trữ các tệp đĩa cứng ảo (VHD) và đóng vai trò là đĩa cho các máy ảo Azure.
 
-The URI for a blob is similar to:
+URI cho một blob tương tự như:
 
 ```txt
 https://myaccount.blob.core.windows.net/mycontainer/myblob
 ```
 
-or
+hoặc
 
 ```txt
 https://myaccount.blob.core.windows.net/mycontainer/myvirtualdirectory/myblob
 ```
 
-### Explore Azure Storage security features
+### Khám phá các tính năng bảo mật của Azure Storage
 
-Azure Storage uses service-side encryption (SSE) to automatically encrypt your data when it's persisted to the cloud. Azure Storage encryption protects your data and to help you to meet your organizational security and compliance commitments.
+Azure Storage sử dụng mã hóa phía dịch vụ (SSE) để tự động mã hóa dữ liệu của bạn khi nó được lưu trữ trên đám mây. Mã hóa Azure Storage bảo vệ dữ liệu của bạn và giúp bạn đáp ứng các cam kết về bảo mật và tuân thủ của tổ chức.
 
-Microsoft recommends using service-side encryption to protect your data for most scenarios. However, the Azure Storage client libraries for Blob Storage and Queue Storage also provide client-side encryption for customers who need to encrypt data on the client.
+Microsoft khuyến nghị sử dụng mã hóa phía dịch vụ để bảo vệ dữ liệu của bạn trong hầu hết các kịch bản. Tuy nhiên, các thư viện máy khách Azure Storage cho Blob Storage và Queue Storage cũng cung cấp mã hóa phía máy khách cho những khách hàng cần mã hóa dữ liệu trên máy khách.
 
-#### Azure Storage encryption for data at rest
+#### Mã hóa Azure Storage cho dữ liệu ở trạng thái nghỉ
 
-Azure Storage automatically encrypts your data when persisting it to the cloud. Encryption protects your data and helps you meet your organizational security and compliance commitments. Data in Azure Storage is encrypted and decrypted transparently using 256-bit Advanced Encryption Standard (AES) encryption, one of the strongest block ciphers available, and is Federal Information Processing Standards (FIPS) 140-2 compliant. Azure Storage encryption is similar to BitLocker encryption on Windows.
+Azure Storage tự động mã hóa dữ liệu của bạn khi lưu trữ nó lên đám mây. Mã hóa bảo vệ dữ liệu của bạn và giúp bạn đáp ứng các cam kết về bảo mật và tuân thủ của tổ chức. Dữ liệu trong Azure Storage được mã hóa và giải mã một cách minh bạch bằng cách sử dụng mã hóa Tiêu chuẩn mã hóa nâng cao (AES) 256-bit, một trong những mật mã khối mạnh nhất hiện có và tuân thủ Tiêu chuẩn xử lý thông tin liên bang (FIPS) 140-2. Mã hóa Azure Storage tương tự như mã hóa BitLocker trên Windows.
 
-Azure Storage encryption is enabled for all storage accounts and can't be disabled. Because your data is secured by default, you don't need to modify your code or applications to take advantage of Azure Storage encryption.
+Mã hóa Azure Storage được bật cho tất cả các tài khoản lưu trữ và không thể bị tắt. Vì dữ liệu của bạn được bảo mật theo mặc định, bạn không cần phải sửa đổi mã hoặc ứng dụng của mình để tận dụng mã hóa Azure Storage.
 
-Data in a storage account is encrypted regardless of performance tier, access tier, or deployment model. All new and existing block blobs, append blobs, and page blobs are encrypted, including blobs in the archive tier. All Azure Storage redundancy options support encryption, and all data in both the primary and secondary regions is encrypted when geo-replication is enabled. All Azure Storage resources are encrypted, including blobs, disks, files, queues, and tables. All object metadata is also encrypted.
+Dữ liệu trong một tài khoản lưu trữ được mã hóa bất kể cấp hiệu suất, cấp truy cập hoặc mô hình triển khai. Tất cả các block blob, append blob và page blob mới và hiện có đều được mã hóa, bao gồm cả các blob trong cấp archive. Tất cả các tùy chọn dự phòng của Azure Storage đều hỗ trợ mã hóa, và tất cả dữ liệu ở cả khu vực chính và khu vực phụ đều được mã hóa khi bật sao chép địa lý. Tất cả các tài nguyên Azure Storage đều được mã hóa, bao gồm các blob, đĩa, tệp, hàng đợi và bảng. Tất cả siêu dữ liệu đối tượng cũng được mã hóa.
 
-There's no extra cost for Azure Storage encryption.
+Không có chi phí bổ sung cho mã hóa Azure Storage.
 
-##### Encryption key management
+##### Quản lý khóa mã hóa
 
-Data in a new storage account is encrypted with Microsoft-managed keys by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or you can manage encryption with your own keys. If you choose to manage encryption with your own keys, you have two options. You can use either type of key management, or both:
+Dữ liệu trong một tài khoản lưu trữ mới được mã hóa bằng các khóa do Microsoft quản lý theo mặc định. Bạn có thể tiếp tục dựa vào các khóa do Microsoft quản lý để mã hóa dữ liệu của mình, hoặc bạn có thể quản lý mã hóa bằng các khóa của riêng mình. Nếu bạn chọn quản lý mã hóa bằng các khóa của riêng mình, bạn có hai tùy chọn. Bạn có thể sử dụng một trong hai loại quản lý khóa, hoặc cả hai:
 
-- You can specify a _customer-managed key_ to use for encrypting and decrypting data in Blob Storage and in Azure Files.Customer-managed keys must be stored in Azure Key Vault or Azure Key Vault Managed Hardware Security Model (HSM).
-- You can specify a _customer-provided key_ on Blob Storage operations. A client can include an encryption key on a read/write request for granular control over how blob data is encrypted and decrypted.
+- Bạn có thể chỉ định một _khóa do khách hàng quản lý_ để sử dụng để mã hóa và giải mã dữ liệu trong Blob Storage và trong Azure Files. Các khóa do khách hàng quản lý phải được lưu trữ trong Azure Key Vault hoặc Mô hình bảo mật phần cứng được quản lý Azure Key Vault (HSM).
+- Bạn có thể chỉ định một _khóa do khách hàng cung cấp_ trên các hoạt động Blob Storage. Một máy khách có thể bao gồm một khóa mã hóa trên một yêu cầu đọc/ghi để kiểm soát chi tiết cách dữ liệu blob được mã hóa và giải mã.
 
-The following table compares key management options for Azure Storage encryption.
+Bảng sau đây so sánh các tùy chọn quản lý khóa cho mã hóa Azure Storage.
 
-| Key management parameter         | Microsoft-managed keys                | Customer-managed keys                 | Customer-provided keys   |
-| -------------------------------- | ------------------------------------- | ------------------------------------- | ------------------------ |
-| Encryption/decryption operations | Azure                                 | Azure                                 | Azure                    |
-| Azure Storage services supported | All                                   | Blob Storage, Azure Files             | Blob Storage             |
-| Key storage                      | Microsoft key store                   | Azure Key Vault or Key Vault HSM      | Customer's own key store |
-| Key rotation responsibility      | Microsoft                             | Customer                              | Customer                 |
-| Key control                      | Microsoft                             | Customer                              | Customer                 |
-| Key scope                        | Account (default), container, or blob | Account (default), container, or blob | N/A                      |
+| Tham số quản lý khóa                  | Khóa do Microsoft quản lý                  | Khóa do khách hàng quản lý                 | Khóa do khách hàng cung cấp   |
+| ------------------------------------- | ------------------------------------------ | ------------------------------------------ | ----------------------------- |
+| Các hoạt động mã hóa/giải mã          | Azure                                      | Azure                                      | Azure                         |
+| Các dịch vụ Azure Storage được hỗ trợ | Tất cả                                     | Blob Storage, Azure Files                  | Blob Storage                  |
+| Lưu trữ khóa                          | Kho khóa của Microsoft                     | Azure Key Vault hoặc Key Vault HSM         | Kho khóa của riêng khách hàng |
+| Trách nhiệm xoay vòng khóa            | Microsoft                                  | Khách hàng                                 | Khách hàng                    |
+| Kiểm soát khóa                        | Microsoft                                  | Khách hàng                                 | Khách hàng                    |
+| Phạm vi khóa                          | Tài khoản (mặc định), container, hoặc blob | Tài khoản (mặc định), container, hoặc blob | N/A                           |
 
-#### Client-side encryption
+#### Mã hóa phía máy khách
 
-The Azure Blob Storage client libraries for .NET, Java, and Python support encrypting data within client applications before uploading to Azure Storage, and decrypting data while downloading to the client. The Queue Storage client libraries for .NET and Python also support client-side encryption.
+Các thư viện máy khách Azure Blob Storage cho .NET, Java và Python hỗ trợ mã hóa dữ liệu trong các ứng dụng máy khách trước khi tải lên Azure Storage và giải mã dữ liệu khi tải xuống máy khách. Các thư viện máy khách Queue Storage cho .NET và Python cũng hỗ trợ mã hóa phía máy khách.
 
-The Blob Storage and Queue Storage client libraries uses AES in order to encrypt user data. There are two versions of client-side encryption available in the client libraries:
+Các thư viện máy khách Blob Storage và Queue Storage sử dụng AES để mã hóa dữ liệu người dùng. Có hai phiên bản mã hóa phía máy khách có sẵn trong các thư viện máy khách:
 
-- Version 2 uses Galois/Counter Mode (GCM) mode with AES. The Blob Storage and Queue Storage SDKs support client-side encryption with v2.
-- Version 1 uses Cipher Block Chaining (CBC) mode with AES. The Blob Storage, Queue Storage, and Table Storage SDKs support client-side encryption with v1.
+- Phiên bản 2 sử dụng chế độ Galois/Counter Mode (GCM) với AES. Các SDK Blob Storage và Queue Storage hỗ trợ mã hóa phía máy khách với v2.
+- Phiên bản 1 sử dụng chế độ Cipher Block Chaining (CBC) với AES. Các SDK Blob Storage, Queue Storage và Table Storage hỗ trợ mã hóa phía máy khách với v1.
 
-## Manage the Azure Blob storage lifecycle
+## Quản lý vòng đời Azure Blob storage
 
-### Explore the Azure Blob storage lifecycle
+### Khám phá vòng đời Azure Blob storage
 
-Data sets have unique lifecycles. Early in the lifecycle, people access some data often. But the need for access drops drastically as the data ages. Some data stays idle in the cloud and is rarely accessed once stored. Some data expires days or months after creation, while other data sets are actively read and modified throughout their lifetimes.
+Các tập dữ liệu có vòng đời độc nhất. Ban đầu, mọi người truy cập một số dữ liệu thường xuyên. Nhưng nhu cầu truy cập giảm đáng kể khi dữ liệu cũ đi. Một số dữ liệu nằm im trong đám mây và hiếm khi được truy cập sau khi được lưu trữ. Một số dữ liệu hết hạn sau vài ngày hoặc vài tháng sau khi tạo, trong khi các tập dữ liệu khác được đọc và sửa đổi tích cực trong suốt vòng đời của chúng.
 
-#### Access tiers
+#### Các cấp truy cập
 
-Azure storage offers different access tiers, allowing you to store blob object data in the most cost-effective manner. Available access tiers include:
+Azure storage cung cấp các cấp truy cập khác nhau, cho phép bạn lưu trữ dữ liệu đối tượng blob một cách hiệu quả nhất về chi phí. Các cấp truy cập có sẵn bao gồm:
 
-- **Hot** - An online tier optimized for storing data that is accessed frequently.
-- **Cool** - An online tier optimized for storing data that is infrequently accessed and stored for a minimum of 30 days.
-- **Cold tier** - An online tier optimized for storing data that is infrequently accessed and stored for a minimum of 90 days. The cold tier has lower storage costs and higher access costs compared to the cool tier.
-- **Archive** - An offline tier optimized for storing data that is rarely accessed and stored for at least 180 days with flexible latency requirements, on the order of hours.
+- **Hot** - Một tầng trực tuyến được tối ưu hóa để lưu trữ dữ liệu được truy cập thường xuyên.
+- **Cool** - Một tầng trực tuyến được tối ưu hóa để lưu trữ dữ liệu được truy cập không thường xuyên và được lưu trữ tối thiểu 30 ngày.
+- **Cold tier** - Một tầng trực tuyến được tối ưu hóa để lưu trữ dữ liệu được truy cập không thường xuyên và được lưu trữ tối thiểu 90 ngày. Tầng cold có chi phí lưu trữ thấp hơn và chi phí truy cập cao hơn so với tầng cool.
+- **Archive** - Một tầng ngoại tuyến được tối ưu hóa để lưu trữ dữ liệu hiếm khi được truy cập và được lưu trữ ít nhất 180 ngày với các yêu cầu độ trễ linh hoạt, theo thứ tự giờ.
 
-Data storage limits are set at the account level and not per access tier. You can choose to use all of your limit in one tier or across all three tiers.
+Giới hạn lưu trữ dữ liệu được đặt ở cấp tài khoản chứ không phải cho mỗi cấp truy cập. Bạn có thể chọn sử dụng tất cả giới hạn của mình trong một tầng hoặc trên cả ba tầng.
 
-#### Manage the data lifecycle
+#### Quản lý vòng đời dữ liệu
 
-Azure Blob Storage lifecycle management offers a rule-based policy that you can use to transition blob data to the appropriate access tiers or to expire data at the end of the data lifecycle.
+Quản lý vòng đời Azure Blob Storage cung cấp một chính sách dựa trên quy tắc mà bạn có thể sử dụng để chuyển dữ liệu blob sang các cấp truy cập phù hợp hoặc để hết hạn dữ liệu vào cuối vòng đời dữ liệu.
 
-With the lifecycle management policy, you can:
+Với chính sách quản lý vòng đời, bạn có thể:
 
-- Transition blobs from cool to hot immediately when accessed, to optimize for performance.
-- Transition current versions of a blob, previous versions of a blob, or blob snapshots to a cooler storage tier if these objects aren't accessed or modified for a period of time, to optimize for cost.
-- Delete current versions of a blob, previous versions of a blob, or blob snapshots at the end of their lifecycles.
-- Apply rules to an entire storage account, to select containers, or to a subset of blobs using name prefixes or blob index tags as filters.
+- Chuyển các blob từ cool sang hot ngay lập tức khi được truy cập, để tối ưu hóa hiệu suất.
+- Chuyển các phiên bản hiện tại của một blob, các phiên bản trước của một blob, hoặc các ảnh chụp nhanh của blob sang một tầng lưu trữ mát hơn nếu các đối tượng này không được truy cập hoặc sửa đổi trong một khoảng thời gian, để tối ưu hóa chi phí.
+- Xóa các phiên bản hiện tại của một blob, các phiên bản trước của một blob, hoặc các ảnh chụp nhanh của blob vào cuối vòng đời của chúng.
+- Áp dụng các quy tắc cho toàn bộ tài khoản lưu trữ, để chọn các container, hoặc cho một tập hợp con các blob sử dụng các tiền tố tên hoặc các thẻ chỉ mục blob làm bộ lọc.
 
-Consider a scenario where data is frequently accessed during the early stages of the lifecycle, but only occasionally after two weeks. Beyond the first month, the data set is rarely accessed. In this scenario, hot storage is best during the early stages. Cool storage is most appropriate for occasional access. Archive storage is the best tier option after the data ages over a month. By moving data to the appropriate storage tier based on its age with lifecycle management policy rules, you can design the least expensive solution for your needs.
+Hãy xem xét một kịch bản trong đó dữ liệu được truy cập thường xuyên trong giai đoạn đầu của vòng đời, nhưng chỉ thỉnh thoảng sau hai tuần. Sau tháng đầu tiên, tập dữ liệu hiếm khi được truy cập. Trong kịch bản này, lưu trữ nóng là tốt nhất trong giai đoạn đầu. Lưu trữ mát phù hợp nhất cho việc truy cập không thường xuyên. Lưu trữ lưu trữ là tùy chọn tầng tốt nhất sau khi dữ liệu đã cũ hơn một tháng. Bằng cách di chuyển dữ liệu đến tầng lưu trữ phù hợp dựa trên tuổi của nó với các quy tắc chính sách quản lý vòng đời, bạn có thể thiết kế giải pháp ít tốn kém nhất cho nhu cầu của mình.
 
-### Discover Blob storage lifecycle policies
+### Khám phá các chính sách vòng đời của Blob storage
 
-A lifecycle management policy is a collection of rules in a JSON document. Each rule definition within a policy includes a filter set and an action set. The filter set limits rule actions to a certain set of objects within a container or objects names. The action set applies the tier or delete actions to the filtered set of objects:
+Một chính sách quản lý vòng đời là một tập hợp các quy tắc trong một tài liệu JSON. Mỗi định nghĩa quy tắc trong một chính sách bao gồm một bộ lọc và một bộ hành động. Bộ lọc giới hạn các hành động của quy tắc đối với một tập hợp các đối tượng nhất định trong một container hoặc tên đối tượng. Bộ hành động áp dụng các hành động phân tầng hoặc xóa cho tập hợp các đối tượng được lọc:
 
 ```jsonc
 {
-  "rules": [
-    {
-      "name": "rule1",
-      "enabled": true,
-      "type": "Lifecycle",
-      "definition": {
-        /*...*/
-      }
-    },
-    {
-      "name": "rule2",
-      "type": "Lifecycle",
-      "definition": {
-        /*...*/
-      }
-    }
-  ]
+	"rules": [
+		{
+			"name": "rule1",
+			"enabled": true,
+			"type": "Lifecycle",
+			"definition": {
+				/*...*/
+			}
+		},
+		{
+			"name": "rule2",
+			"type": "Lifecycle",
+			"definition": {
+				/*...*/
+			}
+		}
+	]
 }
 ```
 
-A policy is a collection of rules:
+Một chính sách là một tập hợp các quy tắc:
 
-| Parameter name | Parameter type           | Notes                                                                                  |
-| -------------- | ------------------------ | -------------------------------------------------------------------------------------- |
-| `rules`        | An array of rule objects | At least one rule is required in a policy. You can define up to 100 rules in a policy. |
+| Tên tham số | Loại tham số                   | Ghi chú                                                                                                              |
+| ----------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `rules`     | Một mảng các đối tượng quy tắc | Ít nhất một quy tắc là bắt buộc trong một chính sách. Bạn có thể định nghĩa tối đa 100 quy tắc trong một chính sách. |
 
-Each rule within the policy has several parameters:
+Mỗi quy tắc trong chính sách có một số tham số:
 
-| Parameter name | Parameter type | Notes                                                                                                                      | Required |
-| -------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `name`         | String         | A rule name can include up to 256 alphanumeric characters. Rule name is case-sensitive. It must be unique within a policy. | True     |
-| `enabled`      | Boolean        | An optional boolean to allow a rule to be temporarily disabled. Default value is true.                                     | False    |
-| `type`         | Enum value     | The current valid type is Lifecycle.                                                                                       | True     |
-| `definition`   | Object         | An object that defines the lifecycle rule. Each definition is made up of a filter set and an action set.                   | True     |
+| Tên tham số  | Loại tham số | Ghi chú                                                                                                                                        | Bắt buộc |
+| ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `name`       | Chuỗi        | Một tên quy tắc có thể bao gồm tối đa 256 ký tự chữ và số. Tên quy tắc phân biệt chữ hoa chữ thường. Nó phải là duy nhất trong một chính sách. | True     |
+| `enabled`    | Boolean      | Một boolean tùy chọn để cho phép một quy tắc được tạm thời vô hiệu hóa. Giá trị mặc định là true.                                              | False    |
+| `type`       | Giá trị Enum | Loại hợp lệ hiện tại là Lifecycle.                                                                                                             | True     |
+| `definition` | Đối tượng    | Một đối tượng định nghĩa quy tắc vòng đời. Mỗi định nghĩa bao gồm một bộ lọc và một bộ hành động.                                              | True     |
 
-#### Rules
+#### Quy tắc
 
-Each rule definition includes a filter set and an action set. The filter set limits rule actions to a certain set of objects within a container or objects names. The action set applies the tier or delete actions to the filtered set of objects.
+Mỗi định nghĩa quy tắc bao gồm một bộ lọc và một bộ hành động. Bộ lọc giới hạn các hành động của quy tắc đối với một tập hợp các đối tượng nhất định trong một container hoặc tên đối tượng. Bộ hành động áp dụng các hành động phân tầng hoặc xóa cho tập hợp các đối tượng được lọc.
 
-The following sample rule filters the account to run the actions on objects that exist inside `sample-container` and start with `blob1`.
+Quy tắc mẫu sau đây lọc tài khoản để chạy các hành động trên các đối tượng tồn tại bên trong `sample-container` và bắt đầu bằng `blob1`.
 
-- Tier blob to cool tier 30 days after last modification
-- Tier blob to archive tier 90 days after last modification
-- Delete blob 2,555 days (seven years) after last modification
-- Delete blob snapshots 90 days after snapshot creation
+- Phân tầng blob sang tầng mát sau 30 ngày kể từ lần sửa đổi cuối cùng
+- Phân tầng blob sang tầng lưu trữ sau 90 ngày kể từ lần sửa đổi cuối cùng
+- Xóa blob sau 2.555 ngày (bảy năm) kể từ lần sửa đổi cuối cùng
+- Xóa ảnh chụp nhanh blob sau 90 ngày kể từ ngày tạo ảnh chụp nhanh
 
 ```json
 {
-  "rules": [
-    {
-      "enabled": true,
-      "name": "sample-rule",
-      "type": "Lifecycle",
-      "definition": {
-        "actions": {
-          "version": {
-            "delete": {
-              "daysAfterCreationGreaterThan": 90
-            }
-          },
-          "baseBlob": {
-            "tierToCool": {
-              "daysAfterModificationGreaterThan": 30
-            },
-            "tierToArchive": {
-              "daysAfterModificationGreaterThan": 90,
-              "daysAfterLastTierChangeGreaterThan": 7
-            },
-            "delete": {
-              "daysAfterModificationGreaterThan": 2555
-            }
-          }
-        },
-        "filters": {
-          "blobTypes": ["blockBlob"],
-          "prefixMatch": ["sample-container/blob1"]
-        }
-      }
-    }
-  ]
+	"rules": [
+		{
+			"enabled": true,
+			"name": "sample-rule",
+			"type": "Lifecycle",
+			"definition": {
+				"actions": {
+					"version": {
+						"delete": {
+							"daysAfterCreationGreaterThan": 90
+						}
+					},
+					"baseBlob": {
+						"tierToCool": {
+							"daysAfterModificationGreaterThan": 30
+						},
+						"tierToArchive": {
+							"daysAfterModificationGreaterThan": 90,
+							"daysAfterLastTierChangeGreaterThan": 7
+						},
+						"delete": {
+							"daysAfterModificationGreaterThan": 2555
+						}
+					}
+				},
+				"filters": {
+					"blobTypes": ["blockBlob"],
+					"prefixMatch": ["sample-container/blob1"]
+				}
+			}
+		}
+	]
 }
 ```
 
-#### Rule filters
+#### Bộ lọc quy tắc
 
-Filters limit rule actions to a subset of blobs within the storage account. If more than one filter is defined, a logical AND runs on all filters. Filters include:
+Các bộ lọc giới hạn các hành động của quy tắc đối với một tập hợp con các blob trong tài khoản lưu trữ. Nếu có nhiều hơn một bộ lọc được định nghĩa, một phép toán AND logic sẽ được chạy trên tất cả các bộ lọc. Các bộ lọc bao gồm:
 
-| Filter name    | Filter type                                                                                                                                                 | Is Required |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| blobTypes      | An array of predefined enum values                                                                                                                          | Yes         |
-| prefixMatch    | An array of strings for prefixes to be matched. Each rule can define up to 10 prefixes. A prefix string must start with a container name.                   | No          |
-| blobIndexMatch | An array of dictionary values consisting of blob index tag key and value conditions to be matched. Each rule can define up to 10 blob index tag conditions. | No          |
+| Tên bộ lọc     | Loại bộ lọc                                                                                                                                                       | Có bắt buộc không |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| blobTypes      | Một mảng các giá trị enum được xác định trước                                                                                                                     | Có                |
+| prefixMatch    | Một mảng các chuỗi cho các tiền tố cần khớp. Mỗi quy tắc có thể định nghĩa tối đa 10 tiền tố. Một chuỗi tiền tố phải bắt đầu bằng tên container.                  | Không             |
+| blobIndexMatch | Một mảng các giá trị từ điển bao gồm khóa thẻ chỉ mục blob và các điều kiện giá trị cần khớp. Mỗi quy tắc có thể định nghĩa tối đa 10 điều kiện thẻ chỉ mục blob. | Không             |
 
-#### Rule actions
+#### Hành động theo quy tắc
 
-Actions are applied to the filtered blobs when the run condition is met.
+Các hành động được áp dụng cho các blob đã lọc khi điều kiện chạy được đáp ứng.
 
-Lifecycle management supports tiering and deletion of blobs and deletion of blob snapshots. Define at least one action for each rule on blobs or blob snapshots.
+Quản lý vòng đời hỗ trợ phân tầng và xóa các blob và xóa các ảnh chụp nhanh của blob. Định nghĩa ít nhất một hành động cho mỗi quy tắc trên các blob hoặc ảnh chụp nhanh của blob.
 
-| Action                      | Current Version                        | Snapshot      | Previous Versions |
-| --------------------------- | -------------------------------------- | ------------- | ----------------- |
-| tierToCool                  | Supported for blockBlob                | Supported     | Supported         |
-| tierToCold                  | Supported for blockBlob                | Supported     | Supported         |
-| enableAutoTierToHotFromCool | Supported for blockBlob                | Not supported | Not supported     |
-| tierToArchive               | Supported for blockBlob                | Supported     | Supported         |
-| delete                      | Supported for blockBlob and appendBlob | Supported     | Supported         |
+| Hành động                   | Phiên bản hiện tại                      | Ảnh chụp nhanh    | Các phiên bản trước |
+| --------------------------- | --------------------------------------- | ----------------- | ------------------- |
+| tierToCool                  | Được hỗ trợ cho blockBlob               | Được hỗ trợ       | Được hỗ trợ         |
+| tierToCold                  | Được hỗ trợ cho blockBlob               | Được hỗ trợ       | Được hỗ trợ         |
+| enableAutoTierToHotFromCool | Được hỗ trợ cho blockBlob               | Không được hỗ trợ | Không được hỗ trợ   |
+| tierToArchive               | Được hỗ trợ cho blockBlob               | Được hỗ trợ       | Được hỗ trợ         |
+| delete                      | Được hỗ trợ cho blockBlob và appendBlob | Được hỗ trợ       | Được hỗ trợ         |
 
-:information_source: If you define more than one action on the same blob, lifecycle management applies the least expensive action to the blob. For example, action `delete` is cheaper than action `tierToArchive`. Action `tierToArchive` is cheaper than action `tierToCool`.
+:information_source: Nếu bạn định nghĩa nhiều hơn một hành động trên cùng một blob, quản lý vòng đời sẽ áp dụng hành động ít tốn kém nhất cho blob đó. Ví dụ, hành động `delete` rẻ hơn hành động `tierToArchive`. Hành động `tierToArchive` rẻ hơn hành động `tierToCool`.
 
-The run conditions are based on age. Base blobs use the last modified time to track age, and blob snapshots use the snapshot creation time to track age.
+Các điều kiện chạy dựa trên tuổi. Các blob cơ sở sử dụng thời gian sửa đổi cuối cùng để theo dõi tuổi, và các ảnh chụp nhanh của blob sử dụng thời gian tạo ảnh chụp nhanh để theo dõi tuổi.
 
-| Action run condition               | Condition value                          | Description                                                                                                                                                                                |
-| ---------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| daysAfterModificationGreaterThan   | Integer value indicating the age in days | The condition for base blob actions.                                                                                                                                                       |
-| daysAfterCreationGreaterThan       | Integer value indicating the age in days | The condition for blob snapshot actions.                                                                                                                                                   |
-| daysAfterLastAccessTimeGreaterThan | Integer value indicating the age in days | The condition for a current version of a blob when access tracking is enabled.                                                                                                             |
-| daysAfterLastTierChangeGreaterThan | Integer value indicating the age in days | The minimum duration in days that a rehydrated blob is kept in hot, cool, or cold tiers before being returned to the archive tier. This condition applies only to `tierToArchive` actions. |
+| Điều kiện chạy hành động           | Giá trị điều kiện                              | Mô tả                                                                                                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| daysAfterModificationGreaterThan   | Giá trị số nguyên cho biết tuổi tính bằng ngày | Điều kiện cho các hành động blob cơ sở.                                                                                                                                                               |
+| daysAfterCreationGreaterThan       | Giá trị số nguyên cho biết tuổi tính bằng ngày | Điều kiện cho các hành động chụp nhanh blob.                                                                                                                                                          |
+| daysAfterLastAccessTimeGreaterThan | Giá trị số nguyên cho biết tuổi tính bằng ngày | Điều kiện cho một phiên bản hiện tại của một blob khi theo dõi truy cập được bật.                                                                                                                     |
+| daysAfterLastTierChangeGreaterThan | Giá trị số nguyên cho biết tuổi tính bằng ngày | Thời gian tối thiểu tính bằng ngày mà một blob được phục hồi được giữ ở các tầng nóng, mát hoặc lạnh trước khi được trả về tầng lưu trữ. Điều kiện này chỉ áp dụng cho các hành động `tierToArchive`. |
 
-### Implement Blob storage lifecycle policies
+### Triển khai các chính sách vòng đời của Blob storage
 
-You can add, edit, or remove a policy by using any of the following methods:
+Bạn có thể thêm, chỉnh sửa hoặc xóa một chính sách bằng cách sử dụng bất kỳ phương pháp nào sau đây:
 
 - Azure portal
 - Azure PowerShell
 - Azure CLI
 - REST APIs
 
-The following are the steps and some examples for the Portal and Azure CLI.
+Sau đây là các bước và một số ví dụ cho Portal và Azure CLI.
 
-#### Azure portal
+#### Azure Portal
 
-There are two ways to add a policy through the Azure portal: Azure portal List view, and Azure portal Code view. Following is an example of how to add a policy in the Azure portal Code view.
+Có hai cách để thêm một chính sách thông qua cổng thông tin Azure: Chế độ xem danh sách cổng thông tin Azure và Chế độ xem mã cổng thông tin Azure. Sau đây là một ví dụ về cách thêm một chính sách trong Chế độ xem mã cổng thông tin Azure.
 
-##### Azure portal Code view
+##### Azure Portal Code View
 
-1. In the Azure portal, navigate to your storage account.
+1. Trong Azure Portal, điều hướng đến tài khoản lưu trữ của bạn.
 
-1. Under **Data management**, select **Lifecycle Management** to view or change lifecycle management policies.
+1. Trong **Data management**, chọn **Lifecycle Management** để xem hoặc thay đổi các chính sách quản lý vòng đời.
 
-1. Select the **Code View** tab. On this tab, you can define a lifecycle management policy in JSON.
+1. Chọn tab **Code View**. Trên tab này, bạn có thể định nghĩa một chính sách quản lý vòng đời bằng JSON.
 
-   The following JSON is an example of a policy that moves a block blob whose name begins with _log_ to the cool tier if it has been more than 30 days since the blob was modified.
+   JSON sau đây là một ví dụ về một chính sách di chuyển một block blob có tên bắt đầu bằng _log_ sang cool tier nếu đã hơn 30 ngày kể từ khi blob được sửa đổi.
 
    ```json
    {
-     "rules": [
-       {
-         "enabled": true,
-         "name": "move-to-cool",
-         "type": "Lifecycle",
-         "definition": {
-           "actions": {
-             "baseBlob": {
-               "tierToCool": {
-                 "daysAfterModificationGreaterThan": 30
-               }
-             }
-           },
-           "filters": {
-             "blobTypes": ["blockBlob"],
-             "prefixMatch": ["sample-container/log"]
-           }
-         }
-       }
-     ]
+   	"rules": [
+   		{
+   			"enabled": true,
+   			"name": "move-to-cool",
+   			"type": "Lifecycle",
+   			"definition": {
+   				"actions": {
+   					"baseBlob": {
+   						"tierToCool": {
+   							"daysAfterModificationGreaterThan": 30
+   						}
+   					}
+   				},
+   				"filters": {
+   					"blobTypes": ["blockBlob"],
+   					"prefixMatch": ["sample-container/log"]
+   				}
+   			}
+   		}
+   	]
    }
    ```
 
 #### Azure CLI
 
-To add a lifecycle management policy with Azure CLI, write the policy to a JSON file, then call the `az storage account management-policy create` command to create the policy.
+Để thêm một chính sách quản lý vòng đời bằng Azure CLI, hãy viết chính sách vào một tệp JSON, sau đó gọi lệnh `az storage account management-policy create` để tạo chính sách.
 
 ```sh
 az storage account management-policy create \
@@ -365,79 +365,79 @@ az storage account management-policy create \
     --resource-group <resource-group>
 ```
 
-A lifecycle management policy must be read or written in full. Partial updates aren't supported.
+Một chính sách quản lý vòng đời phải được đọc hoặc viết đầy đủ. Các bản cập nhật một phần không được hỗ trợ.
 
-### Rehydrate blob data from the archive tier
+### Phục hồi dữ liệu blob từ tầng lưu trữ
 
-While a blob is in the archive access tier, it's considered to be offline and can't be read or modified. In order to read or modify data in an archived blob, you must first rehydrate the blob to an online tier, either the hot or cool tier. There are two options for rehydrating a blob that is stored in the archive tier:
+Khi một blob ở trong tầng archive, nó được coi là ngoại tuyến và không thể đọc hoặc sửa đổi. Để đọc hoặc sửa đổi dữ liệu trong một blob đã lưu trữ, trước tiên bạn phải phục hồi blob đó sang một tầng trực tuyến, hoặc hot hoặc cool tier. Có hai tùy chọn để phục hồi một blob được lưu trữ trong archive tier:
 
-- **Copy an archived blob to an online tier**: You can rehydrate an archived blob by copying it to a new blob in the hot or cool tier with the [Copy Blob](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob) or [Copy Blob from URL](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob-from-url) operation. Microsoft recommends this option for most scenarios.
-- **Change a blob's access tier to an online tier**: You can rehydrate an archived blob to hot or cool by changing its tier using the [Set Blob Tier](https://learn.microsoft.com/en-us/rest/api/storageservices/set-blob-tier) operation.
+- **Sao chép một blob đã lưu trữ sang một tầng trực tuyến**: Bạn có thể phục hồi một blob đã lưu trữ bằng cách sao chép nó vào một blob mới trong tầng nóng hoặc tầng mát bằng thao tác [Copy Blob](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob) hoặc [Copy Blob from URL](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob-from-url). Microsoft khuyến nghị tùy chọn này cho hầu hết các kịch bản.
+- **Thay đổi tầng truy cập của một blob thành một tầng trực tuyến**: Bạn có thể phục hồi một blob đã lưu trữ sang tầng nóng hoặc mát bằng cách thay đổi tầng của nó bằng thao tác [Set Blob Tier](https://learn.microsoft.com/en-us/rest/api/storageservices/set-blob-tier).
 
-Rehydrating a blob from the archive tier can take several hours to complete. Microsoft recommends rehydrating larger blobs for optimal performance. Rehydrating several small blobs concurrently may require extra time.
+Việc phục hồi một blob từ tầng lưu trữ có thể mất vài giờ để hoàn thành. Microsoft khuyến nghị phục hồi các blob lớn hơn để có hiệu suất tối ưu. Việc phục hồi đồng thời một số blob nhỏ có thể yêu cầu thêm thời gian.
 
-#### Rehydration priority
+#### Ưu tiên phục hồi
 
-When you rehydrate a blob, you can set the priority for the rehydration operation via the optional `x-ms-rehydrate-priority` header on a [Set Blob Tier](https://learn.microsoft.com/en-us/rest/api/storageservices/set-blob-tier) or **Copy Blob/Copy Blob From URL** operation. Rehydration priority options include:
+Khi bạn phục hồi một blob, bạn có thể đặt mức độ ưu tiên cho hoạt động phục hồi thông qua tiêu đề `x-ms-rehydrate-priority` tùy chọn trên một thao tác [Set Blob Tier](https://learn.microsoft.com/en-us/rest/api/storageservices/set-blob-tier) hoặc **Copy Blob/Copy Blob From URL**. Các tùy chọn ưu tiên phục hồi bao gồm:
 
-- **Standard priority**: The rehydration request is processed in the order it was received and may take up to 15 hours.
-- **High priority**: The rehydration request is prioritized over standard priority requests and may complete in under one hour for objects under 10 GB in size.
+- **Ưu tiên tiêu chuẩn**: Yêu cầu phục hồi được xử lý theo thứ tự nhận được và có thể mất đến 15 giờ.
+- **Ưu tiên cao**: Yêu cầu phục hồi được ưu tiên hơn các yêu cầu ưu tiên tiêu chuẩn và có thể hoàn thành trong vòng chưa đầy một giờ đối với các đối tượng dưới 10 GB.
 
-To check the rehydration priority while the rehydration operation is underway, call [Get Blob Properties](https://learn.microsoft.com/en-us/rest/api/storageservices/get-blob-properties) to return the value of the `x-ms-rehydrate-priority` header. The rehydration priority property returns either `Standard` or `High`.
+Để kiểm tra mức độ ưu tiên phục hồi trong khi hoạt động phục hồi đang diễn ra, hãy gọi [Get Blob Properties](https://learn.microsoft.com/en-us/rest/api/storageservices/get-blob-properties) để trả về giá trị của tiêu đề `x-ms-rehydrate-priority`. Thuộc tính ưu tiên phục hồi trả về `Standard` hoặc `High`.
 
-#### Copy an archived blob to an online tier
+#### Sao chép một blob đã lưu trữ sang một tầng trực tuyến
 
-The first option for moving a blob from the archive tier to an online tier is to copy the archived blob to a new destination blob that is in either the hot or cool tier. You can use the [Copy Blob](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob) operation to copy the blob. When you copy an archived blob to a new blob in an online tier, the source blob remains unmodified in the archive tier. You must copy the archived blob to a new blob with a different name or to a different container. You can't overwrite the source blob by copying to the same blob.
+Tùy chọn đầu tiên để di chuyển một blob từ tầng lưu trữ sang một tầng trực tuyến là sao chép blob đã lưu trữ sang một blob mới ở tầng nóng hoặc tầng mát. Bạn có thể sử dụng thao tác [Copy Blob](https://learn.microsoft.com/en-us/rest/api/storageservices/copy-blob) để sao chép blob. Khi bạn sao chép một blob đã lưu trữ sang một blob mới ở một tầng trực tuyến, blob nguồn vẫn không thay đổi trong tầng lưu trữ. Bạn phải sao chép blob đã lưu trữ vào một blob mới có tên khác hoặc vào một container khác. Bạn không thể ghi đè lên blob nguồn bằng cách sao chép vào cùng một blob.
 
-Rehydrating an archived blob by copying it to an online destination tier is supported within the same storage account only for service versions earlier than 2021-02-12. Beginning with service version 2021-02-12, you can rehydrate an archived blob by copying it to a different storage account, as long as the destination account is in the same region as the source account.
+Việc phục hồi một blob đã lưu trữ bằng cách sao chép nó vào một tầng đích trực tuyến chỉ được hỗ trợ trong cùng một tài khoản lưu trữ đối với các phiên bản dịch vụ cũ hơn 2021-02-12. Bắt đầu với phiên bản dịch vụ 2021-02-12, bạn có thể phục hồi một blob đã lưu trữ bằng cách sao chép nó vào một tài khoản lưu trữ khác, miễn là tài khoản đích ở cùng một khu vực với tài khoản nguồn.
 
-#### Change a blob's access tier to an online tier
+#### Thay đổi tầng truy cập của một blob thành một tầng trực tuyến
 
-The second option for rehydrating a blob from the archive tier to an online tier is to change the blob's tier by calling **Set Blob Tier**. With this operation, you can change the tier of the archived blob to either hot or cool.
+Tùy chọn thứ hai để phục hồi một blob từ tầng lưu trữ sang một tầng trực tuyến là thay đổi tầng của blob bằng cách gọi **Set Blob Tier**. Với thao tác này, bạn có thể thay đổi tầng của blob đã lưu trữ thành tầng nóng hoặc tầng mát.
 
-Once a **Set Blob Tier** request is initiated, it can't be canceled. During the rehydration operation, the blob's access tier setting continues to show as archived until the rehydration process is complete.
+Khi một yêu cầu **Set Blob Tier** được bắt đầu, nó không thể bị hủy. Trong quá trình phục hồi, cài đặt tầng truy cập của blob tiếp tục hiển thị là đã lưu trữ cho đến khi quá trình phục hồi hoàn tất.
 
-To learn how to rehydrate a blob by changing its tier to an online tier, see [Rehydrate a blob by changing its tier](https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-to-online-tier#rehydrate-a-blob-by-changing-its-tier).
+Để tìm hiểu cách phục hồi một blob bằng cách thay đổi tầng của nó thành một tầng trực tuyến, hãy xem [Phục hồi một blob bằng cách thay đổi tầng của nó](https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-to-online-tier#rehydrate-a-blob-by-changing-its-tier).
 
-:stop_sign: Changing a blob's tier doesn't affect its last modified time. If there is a lifecycle management policy in effect for the storage account, then rehydrating a blob with **Set Blob Tier** can result in a scenario where the lifecycle policy moves the blob back to the archive tier after rehydration because the last modified time is beyond the threshold set for the policy.
+:stop_sign: Việc thay đổi tầng của một blob không ảnh hưởng đến thời gian sửa đổi cuối cùng của nó. Nếu có một chính sách quản lý vòng đời có hiệu lực cho tài khoản lưu trữ, thì việc phục hồi một blob bằng **Set Blob Tier** có thể dẫn đến một kịch bản trong đó chính sách vòng đời di chuyển blob trở lại tầng lưu trữ sau khi phục hồi vì thời gian sửa đổi cuối cùng đã vượt quá ngưỡng được đặt cho chính sách.
 
-## Work with Azure Blob storage
+## Làm việc với Azure Blob storage
 
-The Azure Storage client libraries for .NET offer a convenient interface for making calls to Azure Storage.
+Các thư viện máy khách Azure Storage cho .NET cung cấp một giao diện thuận tiện để thực hiện các cuộc gọi đến Azure Storage.
 
-### Explore Azure Blob storage client library
+### Khám phá thư viện máy khách Azure Blob storage
 
-The Azure Storage client libraries for .NET offer a convenient interface for making calls to Azure Storage. The latest version of the Azure Storage client library is version 12.x. Microsoft recommends using version 12.x for new applications.
+Các thư viện máy khách Azure Storage cho .NET cung cấp một giao diện thuận tiện để thực hiện các cuộc gọi đến Azure Storage. Phiên bản mới nhất của thư viện máy khách Azure Storage là phiên bản 12.x. Microsoft khuyến nghị sử dụng phiên bản 12.x cho các ứng dụng mới.
 
-The following table lists the basic classes, along with a brief description:
+Bảng sau đây liệt kê các lớp cơ bản, cùng với một mô tả ngắn gọn:
 
-| Class               | Description                                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| BlobClient          | The BlobClient allows you to manipulate Azure Storage blobs.                                                                                                                   |
-| BlobClientOptions   | Provides the client configuration options for connecting to Azure Blob Storage.                                                                                                |
-| BlobContainerClient | The BlobContainerClient allows you to manipulate Azure Storage containers and their blobs.                                                                                     |
-| BlobServiceClient   | The BlobServiceClient allows you to manipulate Azure Storage service resources and blob containers. The storage account provides the top-level namespace for the Blob service. |
-| BlobUriBuilder      | The BlobUriBuilder class provides a convenient way to modify the contents of a Uri instance to point to different Azure Storage resources like an account, container, or blob. |
+| Lớp                 | Mô tả                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BlobClient          | BlobClient cho phép bạn thao tác các blob Azure Storage.                                                                                                                             |
+| BlobClientOptions   | Cung cấp các tùy chọn cấu hình máy khách để kết nối với Azure Blob Storage.                                                                                                          |
+| BlobContainerClient | BlobContainerClient cho phép bạn thao tác các container Azure Storage và các blob của chúng.                                                                                         |
+| BlobServiceClient   | BlobServiceClient cho phép bạn thao tác các tài nguyên dịch vụ Azure Storage và các container blob. Tài khoản lưu trữ cung cấp không gian tên cấp cao nhất cho dịch vụ Blob.         |
+| BlobUriBuilder      | Lớp BlobUriBuilder cung cấp một cách thuận tiện để sửa đổi nội dung của một phiên bản Uri để trỏ đến các tài nguyên Azure Storage khác nhau như một tài khoản, container, hoặc blob. |
 
-The following packages contain the classes used to work with Blob Storage data resources:
+Các gói sau đây chứa các lớp được sử dụng để làm việc với các tài nguyên dữ liệu Blob Storage:
 
-- [Azure.Storage.Blobs](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs): Contains the primary classes (client objects) that you can use to operate on the service, containers, and blobs.
-- [Azure.Storage.Blobs.Specialized](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs.specialized): Contains classes that you can use to perform operations specific to a blob type, such as block blobs.
-- [Azure.Storage.Blobs.Models](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs.models): All other utility classes, structures, and enumeration types.
+- [Azure.Storage.Blobs](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs): Chứa các lớp chính (các đối tượng máy khách) mà bạn có thể sử dụng để hoạt động trên dịch vụ, các container và các blob.
+- [Azure.Storage.Blobs.Specialized](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs.specialized): Chứa các lớp mà bạn có thể sử dụng để thực hiện các hoạt động cụ thể cho một loại blob, chẳng hạn như các block blob.
+- [Azure.Storage.Blobs.Models](https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs.models): Tất cả các lớp tiện ích, cấu trúc và kiểu liệt kê khác.
 
-### Create a client object
+### Tạo một đối tượng máy khách
 
-Working with any Azure resource using the SDK begins with creating a client object. In this section, you learn how to create client objects to interact with the three types of resources in the storage service: storage accounts, containers, and blobs.
+Làm việc với bất kỳ tài nguyên Azure nào bằng SDK đều bắt đầu bằng việc tạo một đối tượng máy khách. Trong phần này, bạn sẽ học cách tạo các đối tượng máy khách để tương tác với ba loại tài nguyên trong dịch vụ lưu trữ: tài khoản lưu trữ, container và blob.
 
-When your application creates a client object, you pass a URI referencing the endpoint to the client constructor. You can construct the endpoint string manually, as shown in the examples in this article, or you can query for the endpoint at runtime using the Azure Storage management library.
+Khi ứng dụng của bạn tạo một đối tượng máy khách, bạn chuyển một URI tham chiếu đến điểm cuối cho hàm tạo máy khách. Bạn có thể xây dựng chuỗi điểm cuối theo cách thủ công, như được hiển thị trong các ví dụ trong bài viết này, hoặc bạn có thể truy vấn điểm cuối tại thời gian chạy bằng cách sử dụng thư viện quản lý Azure Storage.
 
-The code samples in this unit use [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) to authenticate to Azure via a Microsoft Entra security principal. The authentication process includes obtaining an access token for authorization. This access token is passed as a credential when the client is instantiated, and the credential persists throughout the client lifetime. The Microsoft Entra security principal requesting the token must be assigned an appropriate Azure RBAC role that grants access to blob data.
+Các mẫu mã trong đơn vị này sử dụng [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) để xác thực với Azure thông qua một hiệu trưởng bảo mật Microsoft Entra. Quá trình xác thực bao gồm việc lấy một mã thông báo truy cập để ủy quyền. Mã thông báo truy cập này được chuyển dưới dạng thông tin xác thực khi máy khách được khởi tạo và thông tin xác thực tồn tại trong suốt vòng đời của máy khách. Hiệu trưởng bảo mật Microsoft Entra yêu cầu mã thông báo phải được gán một vai trò Azure RBAC phù hợp cấp quyền truy cập vào dữ liệu blob.
 
-#### Create a BlobServiceClient object
+#### Tạo một đối tượng BlobServiceClient
 
-An authorized `BlobServiceClient` object allows your app to interact with resources at the storage account level. `BlobServiceClient` provides methods to retrieve and configure account properties, as well as list, create, and delete containers within the storage account. This client object is the starting point for interacting with resources in the storage account.
+Một đối tượng `BlobServiceClient` được ủy quyền cho phép ứng dụng của bạn tương tác với các tài nguyên ở cấp tài khoản lưu trữ. `BlobServiceClient` cung cấp các phương thức để truy xuất và định cấu hình các thuộc tính tài khoản, cũng như liệt kê, tạo và xóa các container trong tài khoản lưu trữ. Đối tượng máy khách này là điểm khởi đầu để tương tác với các tài nguyên trong tài khoản lưu trữ.
 
-The following example shows how to create a `BlobServiceClient` object:
+Ví dụ sau đây cho thấy cách tạo một đối tượng `BlobServiceClient`:
 
 ```csharp
 using Azure.Identity;
@@ -453,11 +453,11 @@ public BlobServiceClient GetBlobServiceClient(string accountName)
 }
 ```
 
-#### Create a BlobContainerClient object
+#### Tạo một đối tượng BlobContainerClient
 
-You can use a `BlobServiceClient` object to create a new `BlobContainerClient` object. A `BlobContainerClient` object allows you to interact with a specific container resource. `BlobContainerClient` provides methods to create, delete, or configure a container, and includes methods to list, upload, and delete the blobs within it.
+Bạn có thể sử dụng một đối tượng `BlobServiceClient` để tạo một đối tượng `BlobContainerClient` mới. Một đối tượng `BlobContainerClient` cho phép bạn tương tác với một tài nguyên container cụ thể. `BlobContainerClient` cung cấp các phương thức để tạo, xóa hoặc định cấu hình một container, và bao gồm các phương thức để liệt kê, tải lên và xóa các blob trong đó.
 
-The following example shows how to create a container client from a `BlobServiceClient` object to interact with a specific container resource:
+Ví dụ sau đây cho thấy cách tạo một máy khách container từ một đối tượng `BlobServiceClient` để tương tác với một tài nguyên container cụ thể:
 
 ```csharp
 public BlobContainerClient GetBlobContainerClient(
@@ -470,7 +470,7 @@ public BlobContainerClient GetBlobContainerClient(
 }
 ```
 
-If your work is narrowly scoped to a single container, you might choose to create a `BlobContainerClient` object directly without using `BlobServiceClient`.
+Nếu công việc của bạn chỉ giới hạn trong một container duy nhất, bạn có thể chọn tạo một đối tượng `BlobContainerClient` trực tiếp mà không cần sử dụng `BlobServiceClient`.
 
 ```csharp
 public BlobContainerClient GetBlobContainerClient(
@@ -488,11 +488,11 @@ public BlobContainerClient GetBlobContainerClient(
 }
 ```
 
-#### Create a BlobClient object
+#### Tạo một đối tượng BlobClient
 
-To interact with a specific blob resource, create a `BlobClient` object from a service client or container client. A `BlobClient` object allows you to interact with a specific blob resource.
+Để tương tác với một tài nguyên blob cụ thể, hãy tạo một đối tượng `BlobClient` từ một máy khách dịch vụ hoặc máy khách container. Một đối tượng `BlobClient` cho phép bạn tương tác với một tài nguyên blob cụ thể.
 
-The following example shows how to create a blob client to interact with a specific blob resource:
+Ví dụ sau đây cho thấy cách tạo một máy khách blob để tương tác với một tài nguyên blob cụ thể:
 
 ```csharp
 public BlobClient GetBlobClient(
@@ -506,23 +506,23 @@ public BlobClient GetBlobClient(
 }
 ```
 
-### Manage container properties and metadata by using .NET
+### Quản lý các thuộc tính và siêu dữ liệu của container bằng .NET
 
-Blob containers support system properties and user-defined metadata, in addition to the data they contain.
+Các container blob hỗ trợ các thuộc tính hệ thống và siêu dữ liệu do người dùng định nghĩa, ngoài dữ liệu chúng chứa.
 
-- **System properties**: System properties exist on each Blob storage resource. Some of them can be read or set, while others are read-only. Under the covers, some system properties correspond to certain standard HTTP headers. The Azure Storage client library for .NET maintains these properties for you.
-- **User-defined metadata**: User-defined metadata consists of one or more name-value pairs that you specify for a Blob storage resource. You can use metadata to store other values with the resource. Metadata values are for your own purposes only, and don't affect how the resource behaves.
+- **Thuộc tính hệ thống**: Thuộc tính hệ thống tồn tại trên mỗi tài nguyên lưu trữ Blob. Một số trong số chúng có thể được đọc hoặc đặt, trong khi những thuộc tính khác chỉ đọc. Dưới vỏ bọc, một số thuộc tính hệ thống tương ứng với một số tiêu đề HTTP tiêu chuẩn nhất định. Thư viện máy khách Azure Storage cho .NET duy trì các thuộc tính này cho bạn.
+- **Siêu dữ liệu do người dùng định nghĩa**: Siêu dữ liệu do người dùng định nghĩa bao gồm một hoặc nhiều cặp tên-giá trị mà bạn chỉ định cho một tài nguyên lưu trữ Blob. Bạn có thể sử dụng siêu dữ liệu để lưu trữ các giá trị khác với tài nguyên. Các giá trị siêu dữ liệu chỉ dành cho mục đích của riêng bạn và không ảnh hưởng đến cách tài nguyên hoạt động.
 
-  Metadata name/value pairs are valid HTTP headers, and so should adhere to all restrictions governing HTTP headers. Metadata names must be valid HTTP header names and valid C# identifiers, can contain only ASCII characters, and should be treated as case-insensitive. Metadata values containing non-ASCII characters should be Base64-encoded or URL-encoded.
+  Các cặp tên/giá trị siêu dữ liệu là các tiêu đề HTTP hợp lệ, và do đó phải tuân thủ tất cả các hạn chế chi phối các tiêu đề HTTP. Tên siêu dữ liệu phải là tên tiêu đề HTTP hợp lệ và các định danh C# hợp lệ, chỉ có thể chứa các ký tự ASCII và phải được coi là không phân biệt chữ hoa chữ thường. Các giá trị siêu dữ liệu chứa các ký tự không phải ASCII phải được mã hóa Base64 hoặc URL.
 
-#### Retrieve container properties
+#### Truy xuất các thuộc tính của container
 
-To retrieve container properties, call one of the following methods of the BlobContainerClient class:
+Để truy xuất các thuộc tính của container, hãy gọi một trong các phương thức sau của lớp BlobContainerClient:
 
 - `GetProperties`
 - `GetPropertiesAsync`
 
-The following code example fetches a container's system properties and writes some property values to a console window:
+Ví dụ mã sau đây tìm nạp các thuộc tính hệ thống của một container và ghi một số giá trị thuộc tính vào một cửa sổ giao diện điều khiển:
 
 ```csharp
 private static async Task ReadContainerPropertiesAsync(BlobContainerClient container)
@@ -544,16 +544,16 @@ private static async Task ReadContainerPropertiesAsync(BlobContainerClient conta
 }
 ```
 
-#### Set and retrieve metadata
+#### Đặt và truy xuất siêu dữ liệu
 
-You can specify metadata as one or more name-value pairs on a blob or container resource. To set metadata, add name-value pairs to an `IDictionary` object, and then call one of the following methods of the `BlobContainerClient` class to write the values:
+Bạn có thể chỉ định siêu dữ liệu dưới dạng một hoặc nhiều cặp tên-giá trị trên một tài nguyên blob hoặc container. Để đặt siêu dữ liệu, hãy thêm các cặp tên-giá trị vào một đối tượng `IDictionary`, và sau đó gọi một trong các phương thức sau của lớp `BlobContainerClient` để ghi các giá trị:
 
 - `SetMetadata`
 - `SetMetadataAsync`
 
-The name of your metadata must conform to the naming conventions for C# identifiers. Metadata names preserve the case with which they were created, but are case-insensitive when set or read. If two or more metadata headers with the same name are submitted for a resource, Blob storage comma-separates and concatenates the two values and returns HTTP response code `200 (OK)`.
+Tên siêu dữ liệu của bạn phải tuân thủ các quy ước đặt tên cho các định danh C#. Tên siêu dữ liệu bảo tồn trường hợp chúng được tạo, nhưng không phân biệt chữ hoa chữ thường khi được đặt hoặc đọc. Nếu hai hoặc nhiều tiêu đề siêu dữ liệu có cùng tên được gửi cho một tài nguyên, Blob storage sẽ phân tách bằng dấu phẩy và nối hai giá trị và trả về mã phản hồi HTTP `200 (OK)`.
 
-The following code example sets metadata on a container.
+Ví dụ mã sau đây đặt siêu dữ liệu trên một container.
 
 ```csharp
 public static async Task AddContainerMetadataAsync(BlobContainerClient container)
@@ -579,9 +579,9 @@ public static async Task AddContainerMetadataAsync(BlobContainerClient container
 }
 ```
 
-The `GetProperties` and `GetPropertiesAsync` methods are used to retrieve metadata in addition to properties as shown earlier.
+Các phương thức `GetProperties` và `GetPropertiesAsync` được sử dụng để truy xuất siêu dữ liệu ngoài các thuộc tính như đã trình bày trước đó.
 
-The following code example retrieves metadata from a container.
+Ví dụ mã sau đây truy xuất siêu dữ liệu từ một container.
 
 ```csharp
 public static async Task ReadContainerMetadataAsync(BlobContainerClient container)
@@ -607,72 +607,72 @@ public static async Task ReadContainerMetadataAsync(BlobContainerClient containe
 }
 ```
 
-### Set and retrieve properties and metadata for blob resources by using REST
+### Đặt và truy xuất các thuộc tính và siêu dữ liệu cho các tài nguyên blob bằng cách sử dụng REST
 
-Containers and blobs support custom metadata, represented as HTTP headers. Metadata headers can be set on a request that creates a new container or blob resource, or on a request that explicitly creates a property on an existing resource.
+Các container và blob hỗ trợ siêu dữ liệu tùy chỉnh, được biểu diễn dưới dạng các tiêu đề HTTP. Các tiêu đề siêu dữ liệu có thể được đặt trên một yêu cầu tạo một tài nguyên container hoặc blob mới, hoặc trên một yêu cầu tạo một thuộc tính một cách rõ ràng trên một tài nguyên hiện có.
 
-#### Metadata header format
+#### Định dạng tiêu đề siêu dữ liệu
 
-Metadata headers are name/value pairs. The format for the header is:
+Các tiêu đề siêu dữ liệu là các cặp tên/giá trị. Định dạng cho tiêu đề là:
 
 ```txt
 x-ms-meta-name:string-value
 ```
 
-Beginning with version 2009-09-19, metadata names must adhere to the naming rules for C# identifiers.
+Bắt đầu với phiên bản 2009-09-19, tên siêu dữ liệu phải tuân thủ các quy tắc đặt tên cho các định danh C#.
 
-Names are case-insensitive. Metadata names preserve the case with which they were created, but are case-insensitive when set or read. If two or more metadata headers with the same name are submitted for a resource, the Blob service returns status code `400 (Bad Request)`.
+Tên không phân biệt chữ hoa chữ thường. Tên siêu dữ liệu bảo tồn trường hợp chúng được tạo, nhưng không phân biệt chữ hoa chữ thường khi được đặt hoặc đọc. Nếu hai hoặc nhiều tiêu đề siêu dữ liệu có cùng tên được gửi cho một tài nguyên, dịch vụ Blob sẽ trả về mã trạng thái `400 (Bad Request)`.
 
-The metadata consists of name/value pairs. The total size of all metadata pairs can be up to 8 KB in size.
+Siêu dữ liệu bao gồm các cặp tên/giá trị. Tổng kích thước của tất cả các cặp siêu dữ liệu có thể lên đến 8 KB.
 
-Metadata name/value pairs are valid HTTP headers, and so they adhere to all restrictions governing HTTP headers.
+Các cặp tên/giá trị siêu dữ liệu là các tiêu đề HTTP hợp lệ, và do đó chúng tuân thủ tất cả các hạn chế chi phối các tiêu đề HTTP.
 
-#### Operations on metadata
+#### Các hoạt động trên siêu dữ liệu
 
-Metadata on a blob or container resource can be retrieved or set directly, without returning or altering the content of the resource.
+Siêu dữ liệu trên một tài nguyên blob hoặc container có thể được truy xuất hoặc đặt trực tiếp, mà không cần trả về hoặc thay đổi nội dung của tài nguyên.
 
-Metadata values can only be read or written in full; partial updates aren't supported. Setting metadata on a resource overwrites any existing metadata values for that resource.
+Các giá trị siêu dữ liệu chỉ có thể được đọc hoặc viết đầy đủ; các bản cập nhật một phần không được hỗ trợ. Việc đặt siêu dữ liệu trên một tài nguyên sẽ ghi đè lên bất kỳ giá trị siêu dữ liệu hiện có nào cho tài nguyên đó.
 
-##### Retrieving properties and metadata
+##### Truy xuất các thuộc tính và siêu dữ liệu
 
-The GET and HEAD operations both retrieve metadata headers for the specified container or blob. These operations return headers only; they don't return a response body. The URI syntax for retrieving metadata headers on a container is as follows:
+Các hoạt động GET và HEAD đều truy xuất các tiêu đề siêu dữ liệu cho container hoặc blob được chỉ định. Các hoạt động này chỉ trả về các tiêu đề; chúng không trả về một phần thân phản hồi. Cú pháp URI để truy xuất các tiêu đề siêu dữ liệu trên một container như sau:
 
 ```txt
 GET/HEAD https://myaccount.blob.core.windows.net/mycontainer?restype=container
 ```
 
-The URI syntax for retrieving metadata headers on a blob is as follows:
+Cú pháp URI để truy xuất các tiêu đề siêu dữ liệu trên một blob như sau:
 
 ```txt
 GET/HEAD https://myaccount.blob.core.windows.net/mycontainer/myblob?comp=metadata
 ```
 
-##### Setting Metadata Headers
+##### Đặt tiêu đề siêu dữ liệu
 
-The PUT operation sets metadata headers on the specified container or blob, overwriting any existing metadata on the resource. Calling PUT without any headers on the request clears all existing metadata on the resource.
+Thao tác PUT đặt các tiêu đề siêu dữ liệu trên container hoặc blob được chỉ định, ghi đè lên bất kỳ siêu dữ liệu hiện có nào trên tài nguyên. Việc gọi PUT mà không có bất kỳ tiêu đề nào trên yêu cầu sẽ xóa tất cả siêu dữ liệu hiện có trên tài nguyên.
 
-The URI syntax for setting metadata headers on a container is as follows:
+Cú pháp URI để đặt các tiêu đề siêu dữ liệu trên một container như sau:
 
 ```txt
 PUT https://myaccount.blob.core.windows.net/mycontainer?comp=metadata&restype=container
 ```
 
-The URI syntax for setting metadata headers on a blob is as follows:
+Cú pháp URI để đặt các tiêu đề siêu dữ liệu trên một blob như sau:
 
 ```txt
 PUT https://myaccount.blob.core.windows.net/mycontainer/myblob?comp=metadata
 ```
 
-#### Standard HTTP properties for containers and blobs
+#### Các thuộc tính HTTP tiêu chuẩn cho các container và blob
 
-Containers and blobs also support certain standard HTTP properties. Properties and metadata are both represented as standard HTTP headers; the difference between them is in the naming of the headers. Metadata headers are named with the header prefix `x-ms-meta-` and a custom name. Property headers use standard HTTP header names, as specified in the Header Field Definitions section 14 of the HTTP/1.1 protocol specification.
+Các container và blob cũng hỗ trợ một số thuộc tính HTTP tiêu chuẩn nhất định. Các thuộc tính và siêu dữ liệu đều được biểu diễn dưới dạng các tiêu đề HTTP tiêu chuẩn; sự khác biệt giữa chúng là ở việc đặt tên các tiêu đề. Các tiêu đề siêu dữ liệu được đặt tên với tiền tố tiêu đề `x-ms-meta-` và một tên tùy chỉnh. Các tiêu đề thuộc tính sử dụng các tên tiêu đề HTTP tiêu chuẩn, như được chỉ định trong phần Định nghĩa trường tiêu đề 14 của đặc tả giao thức HTTP/1.1.
 
-The standard HTTP headers supported on containers include:
+Các tiêu đề HTTP tiêu chuẩn được hỗ trợ trên các container bao gồm:
 
 - ETag
 - Last-Modified
 
-The standard HTTP headers supported on blobs include:
+Các tiêu đề HTTP tiêu chuẩn được hỗ trợ trên các blob bao gồm:
 
 - ETag
 - Last-Modified

@@ -1,443 +1,443 @@
-# Learning path
+# Lộ trình học tập
 
-## [Implement Azure App Service web apps](https://learn.microsoft.com/en-us/training/paths/create-azure-app-service-web-apps/)
+## [Triển khai ứng dụng web Azure App Service](https://learn.microsoft.com/en-us/training/paths/create-azure-app-service-web-apps/)
 
-Learn how Azure App Service functions and how to create and update an app. Explore App Service authentication and authorization, configuring app settings, scale apps, and how to use deployment slots.
+Tìm hiểu cách Azure App Service hoạt động và cách tạo và cập nhật một ứng dụng. Khám phá xác thực và ủy quyền của App Service, cấu hình cài đặt ứng dụng, mở rộng quy mô ứng dụng và cách sử dụng các deployment slot.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you're new to Azure or cloud computing it's recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore Azure App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/)
+### [Khám phá Azure App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/)
 
-Learn about the key components of Azure App Service and how App Service can help you create, maintain, and deploy web apps more efficiently.
+Tìm hiểu về các thành phần chính của Azure App Service và cách App Service có thể giúp bạn tạo, duy trì và triển khai các ứng dụng web hiệu quả hơn.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/1-introduction/)
-- [Examine Azure App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/2-azure-app-service/)
-- [Examine Azure App Service plans](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/3-azure-app-service-plans/)
-- [Deploy to App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/4-deploy-code-to-app-service/)
-- [Explore authentication and authorization in App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/5-authentication-authorization-app-service/)
-- [Discover App Service networking features](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/6-network-features/)
-- [Exercise: Create a static HTML web app by using Azure Cloud Shell](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/7-create-html-web-app/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/8-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/9-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/1-introduction/)
+- [Kiểm tra Azure App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/2-azure-app-service/)
+- [Kiểm tra các gói Azure App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/3-azure-app-service-plans/)
+- [Triển khai lên App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/4-deploy-code-to-app-service/)
+- [Khám phá xác thực và ủy quyền trong App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/5-authentication-authorization-app-service/)
+- [Khám phá các tính năng mạng của App Service](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/6-network-features/)
+- [Bài tập: Tạo một ứng dụng web HTML tĩnh bằng cách sử dụng Azure Cloud Shell](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/7-create-html-web-app/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/8-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-app-service/9-summary/)
 
-### [Configure web app settings](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/)
+### [Cấu hình cài đặt ứng dụng web](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/)
 
-Learn how to create and manage application settings, install SSL/TLS certificates to secure web traffic, enable diagnostic logging, create virtual app to directory mappings, and manage app features.
+Tìm hiểu cách tạo và quản lý cài đặt ứng dụng, cài đặt chứng chỉ SSL/TLS để bảo mật lưu lượng truy cập web, bật ghi nhật ký chẩn đoán, tạo ánh xạ thư mục ảo cho ứng dụng và quản lý các tính năng ứng dụng.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/1-introduction/)
-- [Configure application settings](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/2-configure-application-settings/)
-- [Configure general settings](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/3-configure-general-settings/)
-- [Configure path mappings](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/4-configure-path-mappings/)
-- [Enable diagnostic logging](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/5-enable-diagnostic-logging/)
-- [Configure security certificates](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/6-configure-security-certificates/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/1-introduction/)
+- [Cấu hình cài đặt ứng dụng](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/2-configure-application-settings/)
+- [Cấu hình cài đặt chung](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/3-configure-general-settings/)
+- [Cấu hình ánh xạ đường dẫn](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/4-configure-path-mappings/)
+- [Bật ghi nhật ký chẩn đoán](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/5-enable-diagnostic-logging/)
+- [Cấu hình chứng chỉ bảo mật](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/6-configure-security-certificates/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/configure-web-app-settings/8-summary/)
 
-### [Scale apps in Azure App Service](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/)
+### [Mở rộng quy mô ứng dụng trong Azure App Service](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/)
 
-Learn how autoscale operates in App Service and how to identify autoscale factors, enable autoscale, and how to create sound autoscale conditions.
+Tìm hiểu cách tự động thay đổi quy mô hoạt động trong App Service và cách xác định các yếu tố tự động thay đổi quy mô, bật tự động thay đổi quy mô và cách tạo các điều kiện tự động thay đổi quy mô hợp lý.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/1-introduction/)
-- [Examine autoscale factors](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/2-autoscale-factors/)
-- [Identify autoscale factors](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/3-app-service-autoscale-conditions-rules/)
-- [Enable autoscale in App Service](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/4-autoscale-app-service/)
-- [Explore autoscale best practices](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/5-autoscale-best-practices/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/1-introduction/)
+- [Kiểm tra các yếu tố tự động thay đổi quy mô](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/2-autoscale-factors/)
+- [Xác định các yếu tố tự động thay đổi quy mô](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/3-app-service-autoscale-conditions-rules/)
+- [Bật tự động thay đổi quy mô trong App Service](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/4-autoscale-app-service/)
+- [Khám phá các phương pháp hay nhất về tự động thay đổi quy mô](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/5-autoscale-best-practices/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/scale-apps-app-service/7-summary/)
 
-### [Explore Azure App Service deployment slots](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/)
+### [Khám phá các deployment slot của Azure App Service](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/)
 
-In this module you'll learn how slot swapping operates and how to perform a swap. You'll also learn how to route traffic to different slots manually and automatically.
+Trong mô-đun này, bạn sẽ tìm hiểu cách hoán đổi slot hoạt động và cách thực hiện hoán đổi. Bạn cũng sẽ học cách định tuyến lưu lượng truy cập đến các slot khác nhau theo cách thủ công và tự động.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/1-introduction/)
-- [Explore staging environments](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/2-app-service-staging-environments/)
-- [Examine slot swapping](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/3-app-service-slot-swapping/)
-- [Swap deployment slots](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/4-swap-deployment-slots/)
-- [Route traffic in App Service](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/5-route-traffic-app-service/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/1-introduction/)
+- [Khám phá môi trường dàn dựng](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/2-app-service-staging-environments/)
+- [Kiểm tra việc hoán đổi slot](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/3-app-service-slot-swapping/)
+- [Hoán đổi các deployment slot](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/4-swap-deployment-slots/)
+- [Định tuyến lưu lượng truy cập trong App Service](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/5-route-traffic-app-service/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/understand-app-service-deployment-slots/7-summary/)
 
-## [Implement Azure Functions](https://learn.microsoft.com/en-us/training/paths/implement-azure-functions/)
+## [Triển khai Azure Functions](https://learn.microsoft.com/en-us/training/paths/implement-azure-functions/)
 
-Learn how to create and deploy Azure Functions. Explore hosting options, bindings, and triggers.
+Tìm hiểu cách tạo và triển khai Azure Functions. Khám phá các tùy chọn lưu trữ, ràng buộc và trình kích hoạt.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure or cloud computing it's recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/)
+### [Khám phá Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/)
 
-Learn how Azure Functions can be a great solution for data processing, systems integration, and building simple APIs and microservices.
+Tìm hiểu cách Azure Functions có thể là một giải pháp tuyệt vời cho việc xử lý dữ liệu, tích hợp hệ thống và xây dựng các API đơn giản và vi dịch vụ.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/1-introduction/)
-- [Discover Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/2-azure-functions-overview/)
-- [Compare Azure Functions hosting options](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/3-compare-azure-functions-hosting-options/)
-- [Scale Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/4-scale-azure-functions/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/5-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/6-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/1-introduction/)
+- [Khám phá Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/2-azure-functions-overview/)
+- [So sánh các tùy chọn lưu trữ Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/3-compare-azure-functions-hosting-options/)
+- [Mở rộng quy mô Azure Functions](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/4-scale-azure-functions/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/5-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/explore-azure-functions/6-summary/)
 
-### [Develop Azure Functions](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/)
+### [Phát triển Azure Functions](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/)
 
-Learn how to create and deploy Azure Functions.
+Tìm hiểu cách tạo và triển khai Azure Functions.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/1-introduction/)
-- [Explore Azure Functions development](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/2-azure-function-development-overview/)
-- [Create triggers and bindings](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/3-create-triggers-bindings/)
-- [Connect functions to Azure services](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/4-connect-azure-services/)
-- [Exercise: Create an Azure Function by using Visual Studio Code](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/5-create-function-visual-studio-code/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/1-introduction/)
+- [Khám phá phát triển Azure Functions](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/2-azure-function-development-overview/)
+- [Tạo các trình kích hoạt và ràng buộc](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/3-create-triggers-bindings/)
+- [Kết nối các hàm với các dịch vụ Azure](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/4-connect-azure-services/)
+- [Bài tập: Tạo một Azure Function bằng cách sử dụng Visual Studio Code](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/5-create-function-visual-studio-code/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/develop-azure-functions/7-summary/)
 
-## [Develop solutions that use Blob storage](https://learn.microsoft.com/en-us/training/paths/develop-solutions-that-use-blob-storage/)
+## [Phát triển các giải pháp sử dụng Blob storage](https://learn.microsoft.com/en-us/training/paths/develop-solutions-that-use-blob-storage/)
 
-Learn how to create Azure Blob storage resources, manage data through the blob storage lifecycle, and work with containers and items by using the Azure Blob storage client library V12 for .NET.
+Tìm hiểu cách tạo tài nguyên Azure Blob storage, quản lý dữ liệu thông qua vòng đời của blob storage và làm việc với các vùng chứa và mục bằng cách sử dụng thư viện máy khách Azure Blob storage V12 cho .NET.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure or cloud computing it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/)
+### [Khám phá Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/)
 
-Learn the core features and functionality of Azure Blob storage.
+Tìm hiểu các tính năng và chức năng cốt lõi của Azure Blob storage.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/1-introduction/)
-- [Explore Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/2-blob-storage-overview/)
-- [Discover Azure Blob storage resource types](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/3-blob-storage-resources/)
-- [Explore Azure Storage security features](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/4-blob-storage-security/)
-- [Discover static website hosting in Azure Storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/5-blob-storage-static-website/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/1-introduction/)
+- [Khám phá Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/2-blob-storage-overview/)
+- [Khám phá các loại tài nguyên Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/3-blob-storage-resources/)
+- [Khám phá các tính năng bảo mật của Azure Storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/4-blob-storage-security/)
+- [Khám phá lưu trữ trang web tĩnh trong Azure Storage](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/5-blob-storage-static-website/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/explore-azure-blob-storage/7-summary/)
 
-### [Manage the Azure Blob storage lifecycle](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/)
+### [Quản lý vòng đời Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/)
 
-Learn how to manage data availability throughout the Azure Blob storage lifecycle.
+Tìm hiểu cách quản lý tính khả dụng của dữ liệu trong suốt vòng đời của Azure Blob storage.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/1-introduction/)
-- [Explore the Azure Blob storage lifecycle](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/2-blob-storage-lifecycle/)
-- [Discover Blob storage lifecycle policies](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/3-blob-storage-lifecycle-policies/)
-- [Implement Blob storage lifecycle policies](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/4-add-policy-blob-storage/)
-- [Rehydrate blob data from the archive tier](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/5-rehydrate-blob-data/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/1-introduction/)
+- [Khám phá vòng đời Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/2-blob-storage-lifecycle/)
+- [Khám phá các chính sách vòng đời của Blob storage](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/3-blob-storage-lifecycle-policies/)
+- [Triển khai các chính sách vòng đời của Blob storage](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/4-add-policy-blob-storage/)
+- [Phục hồi dữ liệu blob từ tầng lưu trữ](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/5-rehydrate-blob-data/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/manage-azure-blob-storage-lifecycle/7-summary/)
 
-### [Work with Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/)
+### [Làm việc với Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/)
 
-Learn how to use the Azure Blob storage client library to create and update Blob storage resources.
+Tìm hiểu cách sử dụng thư viện máy khách Azure Blob storage để tạo và cập nhật tài nguyên Blob storage.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/1-introduction/)
-- [Explore Azure Blob storage client library](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/2-blob-storage-client-library-overview/)
-- [Create a client object](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/3-create-client-object/)
-- [Exercise: Create Blob storage resources by using the .NET client library](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/4-develop-blob-storage-dotnet/)
-- [Manage container properties and metadata by using .NET](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/5-manage-container-properties-metadata-dotnet/)
-- [Set and retrieve properties and metadata for blob resources by using REST](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/6-set-retrieve-properties-metadata-rest/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/1-introduction/)
+- [Khám phá thư viện máy khách Azure Blob storage](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/2-blob-storage-client-library-overview/)
+- [Tạo một đối tượng máy khách](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/3-create-client-object/)
+- [Bài tập: Tạo tài nguyên Blob storage bằng cách sử dụng thư viện máy khách .NET](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/4-develop-blob-storage-dotnet/)
+- [Quản lý các thuộc tính và siêu dữ liệu của vùng chứa bằng .NET](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/5-manage-container-properties-metadata-dotnet/)
+- [Đặt và truy xuất các thuộc tính và siêu dữ liệu cho các tài nguyên blob bằng cách sử dụng REST](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/6-set-retrieve-properties-metadata-rest/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/work-azure-blob-storage/8-summary/)
 
-## [Develop solutions that use Azure Cosmos DB](https://learn.microsoft.com/en-us/training/paths/az-204-develop-solutions-that-use-azure-cosmos-db/)
+## [Phát triển các giải pháp sử dụng Azure Cosmos DB](https://learn.microsoft.com/en-us/training/paths/az-204-develop-solutions-that-use-azure-cosmos-db/)
 
-Learn how to create Azure Cosmos DB resources with the appropriate consistency levels, and perform data operations by using the .NET SDK V3 for Azure Cosmos DB.
+Tìm hiểu cách tạo tài nguyên Azure Cosmos DB với các cấp độ nhất quán thích hợp và thực hiện các hoạt động dữ liệu bằng cách sử dụng .NET SDK V3 cho Azure Cosmos DB.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you're new to Azure or cloud computing it's recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/)
+### [Khám phá Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/)
 
-Learn the core features and functionality of Azure Cosmos DB.
+Tìm hiểu các tính năng và chức năng cốt lõi của Azure Cosmos DB.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/1-introduction/)
-- [Identify key benefits of Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/2-cosmos-db-benefits/)
-- [Explore the resource hierarchy](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/3-cosmos-db-resource-hierarchy/)
-- [Explore consistency levels](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/4-cosmos-db-consistency-levels-overview/)
-- [Choose the right consistency level](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/5-choose-cosmos-db-consistency-level/)
-- [Explore supported APIs](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/6-cosmos-db-supported-apis/)
-- [Discover request units](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/7-cosmos-db-request-units/)
-- [Exercise: Create Azure Cosmos DB resources by using the Azure portal](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/8-create-cosmos-db-resources-portal/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/9-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/10-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/1-introduction/)
+- [Xác định các lợi ích chính của Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/2-cosmos-db-benefits/)
+- [Khám phá hệ thống phân cấp tài nguyên](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/3-cosmos-db-resource-hierarchy/)
+- [Khám phá các cấp độ nhất quán](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/4-cosmos-db-consistency-levels-overview/)
+- [Chọn cấp độ nhất quán phù hợp](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/5-choose-cosmos-db-consistency-level/)
+- [Khám phá các API được hỗ trợ](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/6-cosmos-db-supported-apis/)
+- [Khám phá các đơn vị yêu cầu](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/7-cosmos-db-request-units/)
+- [Bài tập: Tạo tài nguyên Azure Cosmos DB bằng cách sử dụng cổng thông tin Azure](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/8-create-cosmos-db-resources-portal/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/9-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/explore-azure-cosmos-db/10-summary/)
 
-### [Work with Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/)
+### [Làm việc với Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/)
 
-Learn how to develop client and server-side programming solutions on Azure Cosmos DB.
+Tìm hiểu cách phát triển các giải pháp lập trình phía máy khách và phía máy chủ trên Azure Cosmos DB.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/1-introduction/)
-- [Explore Microsoft .NET SDK v3 for Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/2-cosmos-db-dotnet-overview/)
-- [Exercise: Create resources by using the Microsoft .NET SDK v3](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/3-exercise-work-cosmos-db-dotnet/)
-- [Create stored procedures](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/4-cosmos-db-stored-procedures/)
-- [Create triggers and user-defined functions](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/5-cosmos-db-triggers-user-defined-functions/)
-- [Explore change feed in Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/6-cosmos-db-change-feed/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/1-introduction/)
+- [Khám phá Microsoft .NET SDK v3 cho Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/2-cosmos-db-dotnet-overview/)
+- [Bài tập: Tạo tài nguyên bằng cách sử dụng Microsoft .NET SDK v3](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/3-exercise-work-cosmos-db-dotnet/)
+- [Tạo các thủ tục được lưu trữ](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/4-cosmos-db-stored-procedures/)
+- [Tạo các trình kích hoạt và hàm do người dùng định nghĩa](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/5-cosmos-db-triggers-user-defined-functions/)
+- [Khám phá nguồn cấp dữ liệu thay đổi trong Azure Cosmos DB](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/6-cosmos-db-change-feed/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/work-with-cosmos-db/8-summary/)
 
-## [Implement containerized solutions](https://learn.microsoft.com/en-us/training/paths/az-204-implement-iaas-solutions/)
+## [Triển khai các giải pháp được đóng gói](https://learn.microsoft.com/en-us/training/paths/az-204-implement-iaas-solutions/)
 
-Learn how to create and deploy containerized solutions to Azure by using the Azure Container Registry, Azure Container Instances, and Azure Container Apps.
+Tìm hiểu cách tạo và triển khai các giải pháp được đóng gói lên Azure bằng cách sử dụng Azure Container Registry, Azure Container Instances và Azure Container Apps.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure, or cloud computing, it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Manage container images in Azure Container Registry](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/)
+### [Quản lý hình ảnh container trong Azure Container Registry](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/)
 
-Learn how to use Azure Container Registry to store your container images, and automate builds and deployments.
+Tìm hiểu cách sử dụng Azure Container Registry để lưu trữ các hình ảnh container của bạn và tự động hóa các bản dựng và triển khai.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/1-introduction/)
-- [Discover the Azure Container Registry](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/2-azure-container-registry-overview/)
-- [Explore storage capabilities](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/3-azure-container-registry-storage/)
-- [Build and manage containers with tasks](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/4-azure-container-registry-tasks/)
-- [Explore elements of a Dockerfile](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/5-dockerfile-components/)
-- [Exercise: Build and run a container image by using Azure Container Registry Tasks](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/6-build-run-image-azure-container-registry/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/1-introduction/)
+- [Khám phá Azure Container Registry](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/2-azure-container-registry-overview/)
+- [Khám phá các khả năng lưu trữ](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/3-azure-container-registry-storage/)
+- [Xây dựng và quản lý các container với các tác vụ](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/4-azure-container-registry-tasks/)
+- [Khám phá các thành phần của một Dockerfile](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/5-dockerfile-components/)
+- [Bài tập: Xây dựng và chạy một hình ảnh container bằng cách sử dụng Azure Container Registry Tasks](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/6-build-run-image-azure-container-registry/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/publish-container-image-to-azure-container-registry/8-summary/)
 
-### [Run container images in Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/)
+### [Chạy hình ảnh container trong Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/)
 
-Learn how Azure Container Instances can help you quickly deploy containers, how to set environment variables, and specify container restart policies.
+Tìm hiểu cách Azure Container Instances có thể giúp bạn nhanh chóng triển khai các container, cách đặt các biến môi trường và chỉ định các chính sách khởi động lại container.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/1-introduction/)
-- [Explore Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/2-azure-container-instances-overview/)
-- [Exercise - Deploy a container instance by using the Azure CLI](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/3-run-azure-container-instances-cloud-shell/)
-- [Run containerized tasks with restart policies](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/4-run-containerized-tasks-restart-policies/)
-- [Set environment variables in container instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/5-set-environment-variables-azure-container-instances/)
-- [Mount an Azure file share in Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/6-mount-azure-file-share-azure-container-instances/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/1-introduction/)
+- [Khám phá Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/2-azure-container-instances-overview/)
+- [Bài tập - Triển khai một phiên bản container bằng cách sử dụng Azure CLI](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/3-run-azure-container-instances-cloud-shell/)
+- [Chạy các tác vụ được đóng gói với các chính sách khởi động lại](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/4-run-containerized-tasks-restart-policies/)
+- [Đặt các biến môi trường trong các phiên bản container](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/5-set-environment-variables-azure-container-instances/)
+- [Gắn một chia sẻ tệp Azure trong Azure Container Instances](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/6-mount-azure-file-share-azure-container-instances/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/create-run-container-images-azure-container-instances/8-summary/)
 
-### [Implement Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/)
+### [Triển khai Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/)
 
-Learn how Azure Container Apps can help you deploy and manage microservices and containerized apps on a serverless platform that runs on top of Azure Kubernetes Service.
+Tìm hiểu cách Azure Container Apps có thể giúp bạn triển khai và quản lý các vi dịch vụ và ứng dụng được đóng gói trên một nền tảng không máy chủ chạy trên Azure Kubernetes Service.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/1-introduction/)
-- [Explore Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/2-explore-azure-container-apps/)
-- [Exercise - Deploy a container app](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/3-exercise-deploy-app/)
-- [Explore containers in Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/4-container-apps-containers/)
-- [Implement authentication and authorization in Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/5-container-apps-authentication/)
-- [Manage revisions and secrets in Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/6-container-apps-revisions-secrets/)
-- [Explore Dapr integration with Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/7-explore-distributed-application-runtime/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/8-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/9-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/1-introduction/)
+- [Khám phá Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/2-explore-azure-container-apps/)
+- [Bài tập - Triển khai một ứng dụng container](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/3-exercise-deploy-app/)
+- [Khám phá các container trong Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/4-container-apps-containers/)
+- [Triển khai xác thực và ủy quyền trong Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/5-container-apps-authentication/)
+- [Quản lý các bản sửa đổi và bí mật trong Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/6-container-apps-revisions-secrets/)
+- [Khám phá sự tích hợp của Dapr với Azure Container Apps](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/7-explore-distributed-application-runtime/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/8-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-azure-container-apps/9-summary/)
 
-## [Implement user authentication and authorization](https://learn.microsoft.com/en-us/training/paths/az-204-implement-authentication-authorization/)
+## [Triển khai xác thực và ủy quyền người dùng](https://learn.microsoft.com/en-us/training/paths/az-204-implement-authentication-authorization/)
 
-Learn how to implement authentication and authorization to resources by using the Microsoft identity platform, Microsoft Authentication Library, shared access signatures, and use Microsoft Graph.
+Tìm hiểu cách triển khai xác thực và ủy quyền cho tài nguyên bằng cách sử dụng nền tảng định danh của Microsoft, Thư viện xác thực của Microsoft, shared access signatures và sử dụng Microsoft Graph.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure or cloud computing it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore the Microsoft identity platform](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/)
+### [Khám phá nền tảng định danh của Microsoft](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/)
 
-Learn the core features and functionality of the Microsoft identity platform including authentication, libraries, and app management tools.
+Tìm hiểu các tính năng và chức năng cốt lõi của nền tảng định danh của Microsoft bao gồm xác thực, thư viện và các công cụ quản lý ứng dụng.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/1-introduction/)
-- [Explore the Microsoft identity platform](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/2-microsoft-identity-platform-overview/)
-- [Explore service principals](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/3-app-service-principals/)
-- [Discover permissions and consent](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/4-permission-consent/)
-- [Discover conditional access](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/5-conditional-access/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/1-introduction/)
+- [Khám phá nền tảng định danh của Microsoft](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/2-microsoft-identity-platform-overview/)
+- [Khám phá các hiệu trưởng dịch vụ](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/3-app-service-principals/)
+- [Khám phá các quyền và sự đồng ý](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/4-permission-consent/)
+- [Khám phá truy cập có điều kiện](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/5-conditional-access/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/explore-microsoft-identity-platform/7-summary/)
 
-### [Implement authentication by using the Microsoft Authentication Library](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/)
+### [Triển khai xác thực bằng cách sử dụng Thư viện xác thực của Microsoft](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/)
 
-Learn how to implement authentication by using the Microsoft Authentication Library.
+Tìm hiểu cách triển khai xác thực bằng cách sử dụng Thư viện xác thực của Microsoft.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/1-introduction/)
-- [Explore the Microsoft Authentication Library](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/2-microsoft-authentication-library-overview/)
-- [Initialize client applications](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/3-initialize-client-applications/)
-- [Exercise - Implement interactive authentication by using MSAL.NET](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/4-interactive-authentication-msal/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/5-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/6-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/1-introduction/)
+- [Khám phá Thư viện xác thực của Microsoft](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/2-microsoft-authentication-library-overview/)
+- [Khởi tạo các ứng dụng máy khách](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/3-initialize-client-applications/)
+- [Bài tập - Triển khai xác thực tương tác bằng cách sử dụng MSAL.NET](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/4-interactive-authentication-msal/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/5-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-authentication-by-using-microsoft-authentication-library/6-summary/)
 
-### [Implement shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/)
+### [Triển khai shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/)
 
-Learn how to use shared access signatures to authorize access to storage resources.
+Tìm hiểu cách sử dụng shared access signatures để ủy quyền truy cập vào các tài nguyên lưu trữ.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/1-introduction/)
-- [Discover shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/2-shared-access-signatures-overview/)
-- [Choose when to use shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/3-shared-access-signatures/)
-- [Explore stored access policies](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/4-stored-access-policies/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/5-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/6-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/1-introduction/)
+- [Khám phá shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/2-shared-access-signatures-overview/)
+- [Chọn thời điểm sử dụng shared access signatures](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/3-shared-access-signatures/)
+- [Khám phá các chính sách truy cập được lưu trữ](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/4-stored-access-policies/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/5-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-shared-access-signatures/6-summary/)
 
-### [Explore Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/)
+### [Khám phá Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/)
 
-Learn how Microsoft Graph facilitates the access and flow of data and how to form queries through REST and code.
+Tìm hiểu cách Microsoft Graph tạo điều kiện cho việc truy cập và luồng dữ liệu cũng như cách tạo các truy vấn thông qua REST và mã.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/1-introduction/)
-- [Discover Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/2-microsoft-graph-overview/)
-- [Query Microsoft Graph by using REST](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/3-microsoft-graph-api/)
-- [Query Microsoft Graph by using SDKs](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/4-microsoft-graph-sdk/)
-- [Apply best practices to Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/5-microsoft-graph-best-practices/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/1-introduction/)
+- [Khám phá Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/2-microsoft-graph-overview/)
+- [Truy vấn Microsoft Graph bằng cách sử dụng REST](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/3-microsoft-graph-api/)
+- [Truy vấn Microsoft Graph bằng cách sử dụng SDK](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/4-microsoft-graph-sdk/)
+- [Áp dụng các phương pháp hay nhất cho Microsoft Graph](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/5-microsoft-graph-best-practices/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/microsoft-graph/7-summary/)
 
-## [Implement secure Azure solutions](https://learn.microsoft.com/en-us/training/paths/az-204-implement-secure-cloud-solutions/)
+## [Triển khai các giải pháp Azure an toàn](https://learn.microsoft.com/en-us/training/paths/az-204-implement-secure-cloud-solutions/)
 
-Learn how to more securely deploy apps in Azure by using Azure Key Vault, managed identities, and Azure App Configuration.
+Tìm hiểu cách triển khai các ứng dụng an toàn hơn trong Azure bằng cách sử dụng Azure Key Vault, danh tính được quản lý và Azure App Configuration.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure, or cloud computing, it's recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Implement Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/)
+### [Triển khai Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/)
 
-Learn how Azure Key Vault can help you keep your apps more secure, and how to set and retrieve secrets by using the Azure CLI.
+Tìm hiểu cách Azure Key Vault có thể giúp bạn giữ các ứng dụng của mình an toàn hơn và cách đặt và truy xuất bí mật bằng cách sử dụng Azure CLI.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/1-introduction/)
-- [Explore Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/2-key-vault-overview/)
-- [Discover Azure Key Vault best practices](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/3-key-vault-concepts/)
-- [Authenticate to Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/4-key-vault-authentication/)
-- [Exercise: Set and retrieve a secret from Azure Key Vault by using Azure CLI](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/5-set-retrieve-secret-azure-key-vault/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/1-introduction/)
+- [Khám phá Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/2-key-vault-overview/)
+- [Khám phá các phương pháp hay nhất của Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/3-key-vault-concepts/)
+- [Xác thực với Azure Key Vault](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/4-key-vault-authentication/)
+- [Bài tập: Đặt và truy xuất bí mật từ Azure Key Vault bằng cách sử dụng Azure CLI](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/5-set-retrieve-secret-azure-key-vault/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-azure-key-vault/7-summary/)
 
-### [Implement managed identities](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/)
+### [Triển khai danh tính được quản lý](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/)
 
-Learn how managed identities can help you deploy secure solutions on Azure without the need to manage credentials.
+Tìm hiểu cách danh tính được quản lý có thể giúp bạn triển khai các giải pháp an toàn trên Azure mà không cần quản lý thông tin xác thực.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/1-introduction/)
-- [Explore managed identities](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/2-managed-identities-overview/)
-- [Discover the managed identities authentication flow](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/3-managed-identities-auzre-virtual-machines/)
-- [Configure managed identities](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/4-configure-managed-identities/)
-- [Acquire an access token](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/5-acquire-access-token/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/1-introduction/)
+- [Khám phá danh tính được quản lý](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/2-managed-identities-overview/)
+- [Khám phá luồng xác thực của danh tính được quản lý](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/3-managed-identities-auzre-virtual-machines/)
+- [Cấu hình danh tính được quản lý](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/4-configure-managed-identities/)
+- [Lấy mã thông báo truy cập](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/5-acquire-access-token/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-managed-identities/7-summary/)
 
-### [Implement Azure App Configuration](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/)
+### [Triển khai Azure App Configuration](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/)
 
-Learn how to use Azure App Configuration service to centrally manage and secure your configuration settings, and to manage app features.
+Tìm hiểu cách sử dụng dịch vụ Azure App Configuration để quản lý và bảo mật tập trung các cài đặt cấu hình của bạn, và để quản lý các tính năng ứng dụng.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/1-introduction/)
-- [Explore the Azure App Configuration service](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/2-app-configuration-overview/)
-- [Create paired keys and values](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/3-keys-values/)
-- [Manage application features](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/4-app-configuration-feature-management/)
-- [Secure app configuration data](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/5-secure-app-configuration-data/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/6-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/7-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/1-introduction/)
+- [Khám phá dịch vụ Azure App Configuration](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/2-app-configuration-overview/)
+- [Tạo các cặp khóa và giá trị](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/3-keys-values/)
+- [Quản lý các tính năng ứng dụng](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/4-app-configuration-feature-management/)
+- [Bảo mật dữ liệu cấu hình ứng dụng](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/5-secure-app-configuration-data/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/6-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/implement-azure-app-configuration/7-summary/)
 
-## [Implement API Management](https://learn.microsoft.com/en-us/training/paths/az-204-implement-api-management/)
+## [Triển khai API Management](https://learn.microsoft.com/en-us/training/paths/az-204-implement-api-management/)
 
-Learn how the API Management service functions, how to transform and secure APIs, and how to create a backend API.
+Tìm hiểu cách dịch vụ API Management hoạt động, cách chuyển đổi và bảo mật API cũng như cách tạo API phụ trợ.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure, or cloud computing, it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore API Management](https://learn.microsoft.com/en-us/training/modules/explore-api-management/)
+### [Khám phá API Management](https://learn.microsoft.com/en-us/training/modules/explore-api-management/)
 
-Learn how the API Management service functions, how to transform and secure APIs, and how to create a backend API.
+Tìm hiểu cách dịch vụ API Management hoạt động, cách chuyển đổi và bảo mật API cũng như cách tạo API phụ trợ.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/explore-api-management/1-introduction/)
-- [Discover the API Management service](https://learn.microsoft.com/en-us/training/modules/explore-api-management/2-api-management-overview/)
-- [Explore API gateways](https://learn.microsoft.com/en-us/training/modules/explore-api-management/3-api-gateways/)
-- [Explore API Management policies](https://learn.microsoft.com/en-us/training/modules/explore-api-management/4-api-management-policies/)
-- [Create advanced policies](https://learn.microsoft.com/en-us/training/modules/explore-api-management/5-create-advanced-policies/)
-- [Secure APIs by using subscriptions](https://learn.microsoft.com/en-us/training/modules/explore-api-management/6-secure-access-api-subscriptions/)
-- [Secure APIs by using certificates](https://learn.microsoft.com/en-us/training/modules/explore-api-management/7-secure-access-api-certificates/)
-- [Exercise - Create a backend API](https://learn.microsoft.com/en-us/training/modules/explore-api-management/8-exercise-import-api/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/explore-api-management/9-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/explore-api-management/10-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/explore-api-management/1-introduction/)
+- [Khám phá dịch vụ API Management](https://learn.microsoft.com/en-us/training/modules/explore-api-management/2-api-management-overview/)
+- [Khám phá các API gateways](https://learn.microsoft.com/en-us/training/modules/explore-api-management/3-api-gateways/)
+- [Khám phá các chính sách của API Management](https://learn.microsoft.com/en-us/training/modules/explore-api-management/4-api-management-policies/)
+- [Tạo các chính sách nâng cao](https://learn.microsoft.com/en-us/training/modules/explore-api-management/5-create-advanced-policies/)
+- [Bảo mật API bằng cách sử dụng các subscription](https://learn.microsoft.com/en-us/training/modules/explore-api-management/6-secure-access-api-subscriptions/)
+- [Bảo mật API bằng cách sử dụng chứng chỉ](https://learn.microsoft.com/en-us/training/modules/explore-api-management/7-secure-access-api-certificates/)
+- [Bài tập - Tạo một API phụ trợ](https://learn.microsoft.com/en-us/training/modules/explore-api-management/8-exercise-import-api/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/explore-api-management/9-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/explore-api-management/10-summary/)
 
-## [Develop event-based solutions](https://learn.microsoft.com/en-us/training/paths/az-204-develop-event-based-solutions/)
+## [Phát triển các giải pháp dựa trên sự kiện](https://learn.microsoft.com/en-us/training/paths/az-204-develop-event-based-solutions/)
 
-Learn how to build applications with event-based architectures by integrating Azure Event Grid and Azure Event Hubs in to your solution.
+Tìm hiểu cách xây dựng các ứng dụng với kiến trúc dựa trên sự kiện bằng cách tích hợp Azure Event Grid và Azure Event Hubs vào giải pháp của bạn.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure or cloud computing it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Explore Azure Event Grid](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/)
+### [Khám phá Azure Event Grid](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/)
 
-Learn how to integrate Azure Event Grid in to your solution, implement access control to events, and how to route custom events to web endpoint by using Azure CLI.
+Tìm hiểu cách tích hợp Azure Event Grid vào giải pháp của bạn, triển khai kiểm soát truy cập vào các sự kiện và cách định tuyến các sự kiện tùy chỉnh đến điểm cuối web bằng cách sử dụng Azure CLI.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/1-introduction/)
-- [Explore Azure Event Grid](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/2-event-grid-overview/)
-- [Discover event schemas](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/3-event-grid-schema/)
-- [Explore event delivery durability](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/4-event-grid-delivery-retry/)
-- [Control access to events](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/5-authorize-access-event-grid/)
-- [Receive events by using webhooks](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/6-webhook-event-delivery/)
-- [Filter events](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/7-event-grid-filtering/)
-- [Exercise - Route custom events to web endpoint by using Azure CLI](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/8-event-grid-custom-events/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/9-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/10-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/1-introduction/)
+- [Khám phá Azure Event Grid](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/2-event-grid-overview/)
+- [Khám phá lược đồ sự kiện](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/3-event-grid-schema/)
+- [Khám phá độ bền phân phối sự kiện](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/4-event-grid-delivery-retry/)
+- [Kiểm soát quyền truy cập vào các sự kiện](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/5-authorize-access-event-grid/)
+- [Nhận sự kiện bằng cách sử dụng webhooks](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/6-webhook-event-delivery/)
+- [Lọc sự kiện](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/7-event-grid-filtering/)
+- [Bài tập - Định tuyến các sự kiện tùy chỉnh đến điểm cuối web bằng cách sử dụng Azure CLI](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/8-event-grid-custom-events/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/9-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/azure-event-grid/10-summary/)
 
-### [Explore Azure Event Hubs](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/)
+### [Khám phá Azure Event Hubs](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/)
 
-Learn how Azure Event Hubs captures events and how to scale your processing application.
+Tìm hiểu cách Azure Event Hubs thu thập các sự kiện và cách mở rộng quy mô ứng dụng xử lý của bạn.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/1-introduction/)
-- [Discover Azure Event Hubs](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/2-event-hubs-overview/)
-- [Explore Event Hubs Capture](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/3-event-hubs-capture/)
-- [Scale your processing application](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/4-event-processing/)
-- [Control access to events](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/5-event-hubs-authentication-authorization/)
-- [Perform common operations with the Event Hubs client library](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/6-event-hubs-programming-guide/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/1-introduction/)
+- [Khám phá Azure Event Hubs](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/2-event-hubs-overview/)
+- [Khám phá Event Hubs Capture](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/3-event-hubs-capture/)
+- [Mở rộng quy mô ứng dụng xử lý của bạn](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/4-event-processing/)
+- [Kiểm soát quyền truy cập vào các sự kiện](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/5-event-hubs-authentication-authorization/)
+- [Thực hiện các hoạt động phổ biến với thư viện máy khách Event Hubs](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/6-event-hubs-programming-guide/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/azure-event-hubs/8-summary/)
 
-## [Develop message-based solutions](https://learn.microsoft.com/en-us/training/paths/az-204-develop-message-based-solutions/)
+## [Phát triển các giải pháp dựa trên thông điệp](https://learn.microsoft.com/en-us/training/paths/az-204-develop-message-based-solutions/)
 
-Learn how to build applications with message-based architectures by integrating Azure Service Bus and Azure Queue Storage in to your solution.
+Tìm hiểu cách xây dựng các ứng dụng với kiến trúc dựa trên thông điệp bằng cách tích hợp Azure Service Bus và Azure Queue Storage vào giải pháp của bạn.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you are new to Azure or cloud computing it is recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Discover Azure message queues](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/)
+### [Khám phá hàng đợi tin nhắn Azure](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/)
 
-Learn how to integrate Azure Service Bus and Azure Queue storage in to your solution, and how to send and receive message by using .NET.
+Tìm hiểu cách tích hợp Azure Service Bus và Azure Queue storage vào giải pháp của bạn, và cách gửi và nhận thông điệp bằng cách sử dụng .NET.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/1-introduction/)
-- [Choose a message queue solution](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/2-choose-queue-solution/)
-- [Explore Azure Service Bus](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/3-azure-service-bus-overview/)
-- [Discover Service Bus queues, topics, and subscriptions](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/4-queues-topics-subscriptions/)
-- [Explore Service Bus message payloads and serialization](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/5-messages-payloads-serialization/)
-- [Exercise: Send and receive message from a Service Bus queue by using .NET.](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/6-send-receive-messages-service-bus/)
-- [Explore Azure Queue Storage](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/7-azure-queue-storage-overview/)
-- [Create and manage Azure Queue Storage and messages by using .NET](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/8-queue-storage-code-examples/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/9-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/10-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/1-introduction/)
+- [Chọn một giải pháp hàng đợi tin nhắn](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/2-choose-queue-solution/)
+- [Khám phá Azure Service Bus](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/3-azure-service-bus-overview/)
+- [Khám phá các hàng đợi, chủ đề và đăng ký của Service Bus](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/4-queues-topics-subscriptions/)
+- [Khám phá tải trọng thông điệp và tuần tự hóa của Service Bus](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/5-messages-payloads-serialization/)
+- [Bài tập: Gửi và nhận thông điệp từ một hàng đợi Service Bus bằng cách sử dụng .NET.](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/6-send-receive-messages-service-bus/)
+- [Khám phá Azure Queue Storage](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/7-azure-queue-storage-overview/)
+- [Tạo và quản lý Azure Queue Storage và các thông điệp bằng cách sử dụng .NET](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/8-queue-storage-code-examples/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/9-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/discover-azure-message-queue/10-summary/)
 
-## [Troubleshoot solutions by using Application Insights](https://learn.microsoft.com/en-us/training/paths/az-204-instrument-solutions-support-monitoring-logging/)
+## [Khắc phục sự cố giải pháp bằng cách sử dụng Application Insights](https://learn.microsoft.com/en-us/training/paths/az-204-instrument-solutions-support-monitoring-logging/)
 
-Learn how to instrument apps to enable Application Insights to monitor performance and help troubleshoot issues.
+Tìm hiểu cách đo lường các ứng dụng để bật Application Insights để giám sát hiệu suất và giúp khắc phục sự cố.
 
-Prerequisites:
+Điều kiện tiên quyết:
 
-- At least one year of experience developing scalable solutions through all phases of software development.
-- Have a base understanding of Azure and cloud concepts, services, and the Azure portal.
-- If you're new to Azure or cloud computing it's recommended you complete the AZ-900: Azure Fundamentals course.
+- Ít nhất một năm kinh nghiệm phát triển các giải pháp có thể mở rộng thông qua tất cả các giai đoạn phát triển phần mềm.
+- Có hiểu biết cơ bản về các khái niệm, dịch vụ Azure và đám mây, cũng như cổng thông tin Azure.
+- Nếu bạn mới làm quen với Azure hoặc điện toán đám mây, bạn nên hoàn thành khóa học AZ-900: Azure Fundamentals.
 
-### [Monitor app performance](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/)
+### [Giám sát hiệu suất ứng dụng](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/)
 
-Learn how to use the tools offered in Application Insights to enhance the performance and stability of your applications.
+Tìm hiểu cách sử dụng các công cụ được cung cấp trong Application Insights để nâng cao hiệu suất và sự ổn định của các ứng dụng của bạn.
 
-- [Introduction](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/1-introduction/)
-- [Explore Application Insights](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/2-application-insights-overview/)
-- [Discover log-based metrics](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/3-logs-based-metrics/)
-- [Instrument an app for monitoring](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/4-app-instrumentation/)
-- [Select an availability test](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/5-availability-tests/)
-- [Troubleshoot app performance by using Application Map](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/6-application-map/)
-- [Knowledge check](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/7-knowledge-check/)
-- [Summary](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/8-summary/)
+- [Giới thiệu](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/1-introduction/)
+- [Khám phá Application Insights](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/2-application-insights-overview/)
+- [Khám phá các chỉ số dựa trên nhật ký](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/3-logs-based-metrics/)
+- [Đo lường một ứng dụng để giám sát](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/4-app-instrumentation/)
+- [Chọn một bài kiểm tra tính khả dụng](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/5-availability-tests/)
+- [Khắc phục sự cố hiệu suất ứng dụng bằng cách sử dụng Application Map](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/6-application-map/)
+- [Kiểm tra kiến thức](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/7-knowledge-check/)
+- [Tóm tắt](https://learn.microsoft.com/en-us/training/modules/monitor-app-performance/8-summary/)

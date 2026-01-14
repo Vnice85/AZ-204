@@ -1,131 +1,131 @@
-# Explore Azure Service Bus
+# Khám phá Azure Service Bus
 
-Azure Service Bus is a fully managed enterprise message broker with message queues and publish-subscribe topics. Service Bus is used to decouple applications and services. Data is transferred between different applications and services using **messages**. A message is a container decorated with metadata, and contains data. The data can be any kind of information, including structured data encoded with the common formats such as the following ones: JSON, XML, Apache Avro, and Plain Text.
+Azure Service Bus là một hệ thống truyền tin doanh nghiệp được quản lý hoàn toàn với hàng đợi tin nhắn và chủ đề xuất bản-đăng ký. Service Bus được sử dụng để tách rời các ứng dụng và dịch vụ. Dữ liệu được truyền giữa các ứng dụng và dịch vụ khác nhau bằng cách sử dụng **tin nhắn**. Một tin nhắn là một vùng chứa được trang trí bằng siêu dữ liệu và chứa dữ liệu. Dữ liệu có thể là bất kỳ loại thông tin nào, bao gồm dữ liệu có cấu trúc được mã hóa bằng các định dạng phổ biến như sau: JSON, XML, Apache Avro và Plain Text.
 
-Some common messaging scenarios are:
+Một số kịch bản nhắn tin phổ biến là:
 
-- _Messaging_. Transfer business data, such as sales or purchase orders, journals, or inventory movements.
-- _Decouple applications_. Improve reliability and scalability of applications and services. Client and service don't have to be online at the same time.
-- _Topics and subscriptions_. Enable 1:n relationships between publishers and subscribers.
-- _Message sessions_. Implement workflows that require message ordering or message deferral.
+- _Nhắn tin_. Truyền dữ liệu kinh doanh, chẳng hạn như đơn đặt hàng hoặc mua hàng, nhật ký hoặc các chuyển động hàng tồn kho.
+- _Tách rời ứng dụng_. Cải thiện độ tin cậy và khả năng mở rộng của các ứng dụng và dịch vụ. Máy khách và dịch vụ không cần phải trực tuyến cùng lúc.
+- _Chủ đề và đăng ký_. Cho phép mối quan hệ 1:n giữa nhà xuất bản và người đăng ký.
+- _Phiên tin nhắn_. Triển khai các quy trình làm việc yêu cầu thứ tự tin nhắn hoặc trì hoãn tin nhắn.
 
-## Service Bus tiers
+## Các bậc của Service Bus
 
-Service Bus offers basic, standard, and premium tiers. The _premium_ tier of Service Bus Messaging addresses common customer requests around scale, performance, and availability for mission-critical applications. The premium tier is recommended for production scenarios. Although the feature sets are nearly identical, these two tiers of Service Bus Messaging are designed to serve different use cases. For more information on the available tiers, visit [Service Bus pricing](https://azure.microsoft.com/pricing/details/service-bus/).
+Service Bus cung cấp các bậc cơ bản, tiêu chuẩn và cao cấp. Bậc _cao cấp_ của Service Bus Messaging giải quyết các yêu cầu chung của khách hàng về quy mô, hiệu suất và tính khả dụng cho các ứng dụng quan trọng. Bậc cao cấp được khuyến nghị cho các kịch bản sản xuất. Mặc dù các bộ tính năng gần như giống hệt nhau, nhưng hai bậc này của Service Bus Messaging được thiết kế để phục vụ các trường hợp sử dụng khác nhau. Để biết thêm thông tin về các bậc có sẵn, hãy truy cập [định giá Service Bus](https://azure.microsoft.com/pricing/details/service-bus/).
 
-Some high-level differences between the premium and standard tiers are highlighted in the following table.
+Một số khác biệt cấp cao giữa các bậc cao cấp và tiêu chuẩn được nhấn mạnh trong bảng sau.
 
 | Premium                               | Standard                       |
 | ------------------------------------- | ------------------------------ |
-| High throughput                       | Variable throughput            |
-| Predictable performance               | Variable latency               |
-| Fixed pricing                         | Pay as you go variable pricing |
-| Ability to scale workload up and down | N/A                            |
-| Message size up to 100 MB             | Message size up to 256 KB      |
+| Thông lượng cao                       | Thông lượng biến đổi            |
+| Hiệu suất có thể dự đoán               | Độ trễ biến đổi               |
+| Định giá cố định                         | Định giá biến đổi theo mức sử dụng |
+| Khả năng mở rộng khối lượng công việc lên và xuống | N/A                            |
+| Kích thước tin nhắn lên đến 100 MB             | Kích thước tin nhắn lên đến 256 KB      |
 
-## Advanced features
+## Các tính năng nâng cao
 
-Service Bus includes advanced features that enable you to solve more complex messaging problems. The following table describes several of these features.
+Service Bus bao gồm các tính năng nâng cao cho phép bạn giải quyết các vấn đề nhắn tin phức tạp hơn. Bảng sau mô tả một số tính năng này.
 
-| Feature               | Description                                                                                                                                                                                                                                                 |
+| Tính năng               | Mô tả                                                                                                                                                                                                                                                 |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Message sessions      | To create a first-in, first-out (FIFO) guarantee in Service Bus, use sessions. Message sessions enable exclusive, ordered handling of unbounded sequences of related messages.                                                                              |
-| Autoforwarding        | The autoforwarding feature chains a queue or subscription to another queue or topic that is in the same namespace.                                                                                                                                          |
-| Dead-letter queue     | Service Bus supports a dead-letter queue (DLQ). A DLQ holds messages that can't be delivered to any receiver. Service Bus lets you remove messages from the DLQ and inspect them.                                                                           |
-| Scheduled delivery    | You can submit messages to a queue or topic for delayed processing. You can schedule a job to become available for processing by a system at a certain time.                                                                                                |
-| Message deferral      | A queue or subscription client can defer retrieval of a message until a later time. The message remains in the queue or subscription, but is set aside.                                                                                                     |
-| Transactions          | A transaction groups two or more operations together into an execution scope. Service Bus supports grouping operations against a single messaging entity within the scope of a single transaction. A message entity can be a queue, topic, or subscription. |
-| Filtering and actions | Subscribers can define which messages they want to receive from a topic. These messages are specified in the form of one or more named subscription rules.                                                                                                  |
-| Autodelete on idle    | Autodelete on idle enables you to specify an idle interval after which a queue is automatically deleted. The minimum duration is 5 minutes.                                                                                                                 |
-| Duplicate detection   | An error could cause the client to have a doubt about the outcome of a send operation. Duplicate detection enables the sender to resend the same message, or for the queue or topic to discard any duplicate copies.                                        |
-| Security protocols    | Service Bus supports security protocols such as Shared Access Signatures (SAS), Role Based Access Control (RBAC) and Managed identities for Azure resources.                                                                                                |
-| Geo-disaster recovery | When Azure regions or datacenters experience downtime, Geo-disaster recovery enables data processing to continue operating in a different region or datacenter.                                                                                             |
-| Security              | Service Bus supports standard AMQP 1.0 and HTTP/REST protocols.                                                                                                                                                                                             |
+| Phiên tin nhắn      | Để tạo một đảm bảo vào trước ra trước (FIFO) trong Service Bus, hãy sử dụng các phiên. Các phiên tin nhắn cho phép xử lý độc quyền, có thứ tự các chuỗi tin nhắn liên quan không giới hạn.                                                                              |
+| Tự động chuyển tiếp        | Tính năng tự động chuyển tiếp liên kết một hàng đợi hoặc đăng ký với một hàng đợi hoặc chủ đề khác nằm trong cùng một không gian tên.                                                                                                                                          |
+| Hàng đợi dead-letter     | Service Bus hỗ trợ một hàng đợi dead-letter (DLQ). Một DLQ chứa các tin nhắn không thể gửi đến bất kỳ người nhận nào. Service Bus cho phép bạn xóa tin nhắn khỏi DLQ và kiểm tra chúng.                                                                           |
+| Phân phối theo lịch    | Bạn có thể gửi tin nhắn đến một hàng đợi hoặc chủ đề để xử lý chậm trễ. Bạn có thể lên lịch một công việc để trở nên khả dụng cho hệ thống xử lý vào một thời điểm nhất định.                                                                                                |
+| Trì hoãn tin nhắn      | Một máy khách hàng đợi hoặc đăng ký có thể trì hoãn việc truy xuất một tin nhắn cho đến thời điểm sau. Tin nhắn vẫn nằm trong hàng đợi hoặc đăng ký, nhưng được đặt sang một bên.                                                                                                     |
+| Giao dịch          | Một giao dịch nhóm hai hoặc nhiều hoạt động lại với nhau trong một phạm vi thực thi. Service Bus hỗ trợ nhóm các hoạt động chống lại một thực thể nhắn tin duy nhất trong phạm vi một giao dịch duy nhất. Một thực thể tin nhắn có thể là một hàng đợi, chủ đề hoặc đăng ký. |
+| Lọc và hành động | Người đăng ký có thể định nghĩa những tin nhắn họ muốn nhận từ một chủ đề. Các tin nhắn này được chỉ định dưới dạng một hoặc nhiều quy tắc đăng ký được đặt tên.                                                                                                  |
+| Tự động xóa khi không hoạt động    | Tính năng tự động xóa khi không hoạt động cho phép bạn chỉ định một khoảng thời gian không hoạt động mà sau đó một hàng đợi sẽ tự động bị xóa. Thời lượng tối thiểu là 5 phút.                                                                                                                 |
+| Phát hiện trùng lặp   | Lỗi có thể khiến máy khách nghi ngờ về kết quả của một hoạt động gửi. Phát hiện trùng lặp cho phép người gửi gửi lại cùng một tin nhắn, hoặc hàng đợi hoặc chủ đề loại bỏ bất kỳ bản sao trùng lặp nào.                                        |
+| Các giao thức bảo mật    | Service Bus hỗ trợ các giao thức bảo mật như Shared Access Signatures (SAS), Role Based Access Control (RBAC) và danh tính được quản lý cho tài nguyên Azure.                                                                                                |
+| Phục hồi địa lý-thảm họa | Khi các khu vực hoặc trung tâm dữ liệu Azure gặp thời gian ngừng hoạt động, Phục hồi địa lý-thảm họa cho phép xử lý dữ liệu tiếp tục hoạt động ở một khu vực hoặc trung tâm dữ liệu khác.                                                                                             |
+| Bảo mật              | Service Bus hỗ trợ các giao thức AMQP 1.0 và HTTP/REST tiêu chuẩn.                                                                                                                                                                                             |
 
-## Compliance with standards and protocols
+## Tuân thủ các tiêu chuẩn và giao thức
 
-The primary wire protocol for Service Bus is [Advanced Messaging Queueing Protocol (AMQP) 1.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-overview), an open ISO/IEC standard. It allows customers to write applications that work against Service Bus and on-premises brokers such as ActiveMQ or RabbitMQ. The [AMQP protocol guide](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide) provides detailed information in case you want to build such an abstraction.
+Giao thức dây chính cho Service Bus là [Advanced Messaging Queueing Protocol (AMQP) 1.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-overview), một tiêu chuẩn mở ISO/IEC. Nó cho phép khách hàng viết các ứng dụng hoạt động trên Service Bus và các broker tại chỗ như ActiveMQ hoặc RabbitMQ. [Hướng dẫn giao thức AMQP](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-protocol-guide) cung cấp thông tin chi tiết trong trường hợp bạn muốn xây dựng một lớp trừu tượng như vậy.
 
-Service Bus Premium is fully compliant with the Java/Jakarta EE [Java Message Service (JMS) 2.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/how-to-use-java-message-service-20) API.
+Service Bus Premium hoàn toàn tương thích với API [Java Message Service (JMS) 2.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/how-to-use-java-message-service-20) của Java/Jakarta EE.
 
-## Client libraries
+## Thư viện máy khách
 
-Fully supported Service Bus client libraries are available via the Azure SDK.
+Các thư viện máy khách Service Bus được hỗ trợ đầy đủ có sẵn thông qua Azure SDK.
 
-- [Azure Service Bus for .NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/service-bus)
-- [Azure Service Bus libraries for Java](https://learn.microsoft.com/en-us/java/api/overview/azure/servicebus)
-- [Azure Service Bus provider for Java JMS 2.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/how-to-use-java-message-service-20)
-- [Azure Service Bus Modules for JavaScript and TypeScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/service-bus)
-- [Azure Service Bus libraries for Python](https://learn.microsoft.com/en-us/python/api/overview/azure/servicebus)
+- [Azure Service Bus cho .NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/service-bus)
+- [Thư viện Azure Service Bus cho Java](https://learn.microsoft.com/en-us/java/api/overview/azure/servicebus)
+- [Nhà cung cấp Azure Service Bus cho Java JMS 2.0](https://learn.microsoft.com/en-us/azure/service-bus-messaging/how-to-use-java-message-service-20)
+- [Các mô-đun Azure Service Bus cho JavaScript và TypeScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/service-bus)
+- [Thư viện Azure Service Bus cho Python](https://learn.microsoft.com/en-us/python/api/overview/azure/servicebus)
 
-## Discover Service Bus queues, topics, and subscriptions
+## Khám phá hàng đợi, chủ đề và đăng ký của Service Bus
 
-The messaging entities that form the core of the messaging capabilities in Service Bus are **queues**, **topics and subscriptions**, and rules/actions.
+Các thực thể nhắn tin tạo thành cốt lõi của khả năng nhắn tin trong Service Bus là **hàng đợi**, **chủ đề và đăng ký**, và các quy tắc/hành động.
 
-### Queues
+### Hàng đợi
 
-Queues offer **First In, First Out** (FIFO) message delivery to one or more competing consumers. That is, receivers typically receive and process messages in the order in which they were added to the queue. And, only one message consumer receives and processes each message. Because messages are stored durably in the queue, producers (senders) and consumers (receivers) don't have to process messages concurrently.
+Hàng đợi cung cấp khả năng phân phối tin nhắn **Vào trước, Ra trước** (FIFO) cho một hoặc nhiều người tiêu dùng cạnh tranh. Nghĩa là, người nhận thường nhận và xử lý tin nhắn theo thứ tự chúng được thêm vào hàng đợi. Và, chỉ một người tiêu dùng tin nhắn nhận và xử lý mỗi tin nhắn. Bởi vì tin nhắn được lưu trữ bền vững trong hàng đợi, các nhà sản xuất (người gửi) và người tiêu dùng (người nhận) không cần phải xử lý tin nhắn đồng thời.
 
-A related benefit is **load-leveling**, which enables producers and consumers to send and receive messages at different rates. In many applications, the system load varies over time. However, the processing time required for each unit of work is typically constant. Intermediating message producers and consumers with a queue means that the consuming application only has to be able to handle average load instead of peak load.
+Một lợi ích liên quan là **cân bằng tải**, cho phép các nhà sản xuất và người tiêu dùng gửi và nhận tin nhắn với các tốc độ khác nhau. Trong nhiều ứng dụng, tải hệ thống thay đổi theo thời gian. Tuy nhiên, thời gian xử lý cần thiết cho mỗi đơn vị công việc thường là không đổi. Việc trung gian hóa các nhà sản xuất và người tiêu dùng tin nhắn bằng một hàng đợi có nghĩa là ứng dụng tiêu thụ chỉ cần có khả năng xử lý tải trung bình thay vì tải cao điểm.
 
-Using queues to intermediate between message producers and consumers provides an inherent loose coupling between the components. Because producers and consumers aren't aware of each other, a consumer can be upgraded without having any effect on the producer.
+Sử dụng hàng đợi để trung gian giữa các nhà sản xuất và người tiêu dùng tin nhắn cung cấp một sự kết nối lỏng lẻo vốn có giữa các thành phần. Bởi vì các nhà sản xuất và người tiêu dùng không biết về nhau, một người tiêu dùng có thể được nâng cấp mà không ảnh hưởng đến nhà sản xuất.
 
-You can create queues using the Azure portal, PowerShell, CLI, or Resource Manager templates. Then, send and receive messages using clients written in C#, Java, Python, and JavaScript.
+Bạn có thể tạo hàng đợi bằng cách sử dụng cổng thông tin Azure, PowerShell, CLI hoặc các mẫu Resource Manager. Sau đó, gửi và nhận tin nhắn bằng cách sử dụng các máy khách được viết bằng C#, Java, Python và JavaScript.
 
-### Receive modes
+### Chế độ nhận
 
-You can specify two different modes in which Service Bus receives messages: **Receive and delete** or **Peek lock**.
+Bạn có thể chỉ định hai chế độ khác nhau trong đó Service Bus nhận tin nhắn: **Nhận và xóa** hoặc **Khóa xem trước**.
 
-#### Receive and delete
+#### Nhận và xóa
 
-In this mode, when Service Bus receives the request from the consumer, it marks the message as consumed and returns it to the consumer application. This mode is the simplest model. It works best for scenarios in which the application can tolerate not processing a message if a failure occurs. For example, consider a scenario in which the consumer issues the receive request and then crashes before processing it. As Service Bus marks the message as consumed, the application begins consuming messages upon restart. It misses the message that it consumed before the crash.
+Ở chế độ này, khi Service Bus nhận được yêu cầu từ người tiêu dùng, nó đánh dấu tin nhắn là đã tiêu thụ và trả về cho ứng dụng tiêu dùng. Chế độ này là mô hình đơn giản nhất. Nó hoạt động tốt nhất cho các kịch bản trong đó ứng dụng có thể chấp nhận việc không xử lý tin nhắn nếu xảy ra lỗi. Ví dụ, hãy xem xét một kịch bản trong đó người tiêu dùng phát hành yêu cầu nhận và sau đó gặp sự cố trước khi xử lý nó. Khi Service Bus đánh dấu tin nhắn là đã tiêu thụ, ứng dụng bắt đầu tiêu thụ tin nhắn khi khởi động lại. Nó bỏ lỡ tin nhắn mà nó đã tiêu thụ trước khi gặp sự cố.
 
-#### Peek lock
+#### Khóa xem trước
 
-In this mode, the receive operation becomes two-stage, which makes it possible to support applications that can't tolerate missing messages.
+Ở chế độ này, thao tác nhận trở thành hai giai đoạn, điều này giúp hỗ trợ các ứng dụng không thể chấp nhận việc thiếu tin nhắn.
 
-1. Finds the next message to be consumed, _locks_ it to prevent other consumers from receiving it, and then, return the message to the application.
-1. After the application finishes processing the message, it requests the Service Bus service to complete the second stage of the receive process. Then, the service **marks the message as consumed**.
+1. Tìm tin nhắn tiếp theo sẽ được tiêu thụ, _khóa_ nó để ngăn các người tiêu dùng khác nhận nó, và sau đó, trả tin nhắn về cho ứng dụng.
+1. Sau khi ứng dụng hoàn tất việc xử lý tin nhắn, nó yêu cầu dịch vụ Service Bus hoàn thành giai đoạn thứ hai của quy trình nhận. Sau đó, dịch vụ **đánh dấu tin nhắn là đã tiêu thụ**.
 
-If the application is unable to process the message for some reason, it can request the Service Bus service to **abandon** the message. Service Bus **unlocks** the message and makes it available to be received again, either by the same consumer or by another competing consumer. Secondly, there's a **timeout** associated with the lock. If the application fails to process the message before the lock timeout expires, Service Bus unlocks the message and makes it available to be received again.
+Nếu ứng dụng không thể xử lý tin nhắn vì một lý do nào đó, nó có thể yêu cầu dịch vụ Service Bus **hủy bỏ** tin nhắn. Service Bus **mở khóa** tin nhắn và làm cho nó có sẵn để được nhận lại, bởi cùng một người tiêu dùng hoặc bởi một người tiêu dùng cạnh tranh khác. Thứ hai, có một **thời gian chờ** liên quan đến khóa. Nếu ứng dụng không xử lý tin nhắn trước khi thời gian chờ khóa hết hạn, Service Bus sẽ mở khóa tin nhắn và làm cho nó có sẵn để được nhận lại.
 
-### Topics and subscriptions
+### Chủ đề và đăng ký
 
-A queue allows processing of a message by a single consumer. In contrast to queues, topics and subscriptions provide a one-to-many form of communication in a **publish and subscribe** pattern. It's useful for scaling to large numbers of recipients. Each published message is made available to each subscription registered with the topic. Publisher sends a message to a topic and one or more subscribers receive a copy of the message.
+Một hàng đợi cho phép xử lý một tin nhắn bởi một người tiêu dùng duy nhất. Ngược lại với hàng đợi, các chủ đề và đăng ký cung cấp một hình thức giao tiếp một-đến-nhiều trong một mô hình **xuất bản và đăng ký**. Nó hữu ích cho việc mở rộng quy mô đến số lượng lớn người nhận. Mỗi tin nhắn được xuất bản được cung cấp cho mỗi đăng ký được đăng ký với chủ đề. Nhà xuất bản gửi một tin nhắn đến một chủ đề và một hoặc nhiều người đăng ký nhận được một bản sao của tin nhắn.
 
-The subscriptions can use more filters to restrict the messages that they want to receive. Publishers send messages to a topic in the same way that they send messages to a queue. But, consumers don't receive messages directly from the topic. Instead, consumers receive messages from subscriptions of the topic. A topic subscription resembles a virtual queue that receives copies of the messages that are sent to the topic. Consumers receive messages from a subscription identically to the way they receive messages from a queue.
+Các đăng ký có thể sử dụng nhiều bộ lọc hơn để hạn chế các tin nhắn mà họ muốn nhận. Các nhà xuất bản gửi tin nhắn đến một chủ đề theo cùng một cách mà họ gửi tin nhắn đến một hàng đợi. Nhưng, người tiêu dùng không nhận tin nhắn trực tiếp từ chủ đề. Thay vào đó, người tiêu dùng nhận tin nhắn từ các đăng ký của chủ đề. Một đăng ký chủ đề giống như một hàng đợi ảo nhận các bản sao của các tin nhắn được gửi đến chủ đề. Người tiêu dùng nhận tin nhắn từ một đăng ký giống hệt cách họ nhận tin nhắn từ một hàng đợi.
 
-The message-sending functionality of a queue maps directly to a topic and its message-receiving functionality maps to a subscription. Among other things, this feature means that subscriptions support the same patterns described earlier in this section regarding queues: competing consumer, temporal decoupling, load leveling, and load balancing.
+Chức năng gửi tin nhắn của một hàng đợi ánh xạ trực tiếp đến một chủ đề và chức năng nhận tin nhắn của nó ánh xạ đến một đăng ký. Trong số những thứ khác, tính năng này có nghĩa là các đăng ký hỗ trợ các mô hình tương tự đã được mô tả trước đó trong phần này liên quan đến hàng đợi: người tiêu dùng cạnh tranh, tách rời tạm thời, cân bằng tải và cân bằng tải.
 
-## Rules and actions
+## Các quy tắc và hành động
 
-In many scenarios, messages that have specific characteristics must be processed in different ways. To enable this processing, you can configure subscriptions to find messages that have desired properties and then perform certain modifications to those properties. While Service Bus subscriptions see all messages sent to the topic, you can only copy a subset of those messages to the virtual subscription queue. This filtering is accomplished using subscription filters. Such modifications are called **filter actions**. When a subscription is created, you can supply a filter expression that operates on the properties of the message. The properties can be both the system properties (for example, **Label**) and custom application properties (for example, **StoreName**.) The SQL filter expression is optional in this case. Without a SQL filter expression, any filter action defined on a subscription is performed on all the messages for that subscription.
+Trong nhiều kịch bản, các tin nhắn có đặc điểm cụ thể phải được xử lý theo những cách khác nhau. Để kích hoạt quá trình xử lý này, bạn có thể cấu hình các đăng ký để tìm các tin nhắn có thuộc tính mong muốn và sau đó thực hiện một số sửa đổi cho các thuộc tính đó. Mặc dù các đăng ký Service Bus thấy tất cả các tin nhắn được gửi đến chủ đề, bạn chỉ có thể sao chép một tập hợp con các tin nhắn đó vào hàng đợi đăng ký ảo. Việc lọc này được thực hiện bằng cách sử dụng các bộ lọc đăng ký. Các sửa đổi như vậy được gọi là **hành động bộ lọc**. Khi một đăng ký được tạo, bạn có thể cung cấp một biểu thức bộ lọc hoạt động trên các thuộc tính của tin nhắn. Các thuộc tính có thể là cả thuộc tính hệ thống (ví dụ: **Label**) và thuộc tính ứng dụng tùy chỉnh (ví dụ: **StoreName**.) Biểu thức bộ lọc SQL là tùy chọn trong trường hợp này. Không có biểu thức bộ lọc SQL, bất kỳ hành động bộ lọc nào được định nghĩa trên một đăng ký đều được thực hiện trên tất cả các tin nhắn cho đăng ký đó.
 
-## Explore Service Bus message payloads and serialization
+## Khám phá tải trọng tin nhắn và tuần tự hóa của Service Bus
 
-Messages carry a payload and metadata. The metadata is in the form of key-value pair properties, and describes the payload, and gives handling instructions to Service Bus and applications. Occasionally, that metadata alone is sufficient to carry the information that the sender wants to communicate to receivers, and the payload remains empty.
+Các tin nhắn mang theo một tải trọng và siêu dữ liệu. Siêu dữ liệu dưới dạng các thuộc tính cặp khóa-giá trị, mô tả tải trọng và cung cấp hướng dẫn xử lý cho Service Bus và các ứng dụng. Đôi khi, chỉ riêng siêu dữ liệu đó đã đủ để mang thông tin mà người gửi muốn truyền đạt cho người nhận, và tải trọng vẫn trống.
 
-The object model of the official Service Bus clients for .NET and Java maps to and from the wire protocols Service Bus supports.
+Mô hình đối tượng của các máy khách Service Bus chính thức cho .NET và Java ánh xạ đến và từ các giao thức dây mà Service Bus hỗ trợ.
 
-A Service Bus message consists of a binary payload section that Service Bus never handles in any form on the service-side, and two sets of properties. The _broker properties_ are system defined. These predefined properties either control message-level functionality inside the broker, or they map to common and standardized metadata items. The _user properties_ are a collection of key-value pairs defined and set by the application.
+Một tin nhắn Service Bus bao gồm một phần tải trọng nhị phân mà Service Bus không bao giờ xử lý dưới bất kỳ hình thức nào ở phía dịch vụ, và hai tập hợp các thuộc tính. Các _thuộc tính broker_ được định nghĩa bởi hệ thống. Các thuộc tính được định nghĩa trước này kiểm soát chức năng cấp tin nhắn bên trong broker, hoặc chúng ánh xạ đến các mục siêu dữ liệu phổ biến và tiêu chuẩn hóa. Các _thuộc tính người dùng_ là một bộ sưu tập các cặp khóa-giá trị được định nghĩa và đặt bởi ứng dụng.
 
-### Message routing and correlation
+### Định tuyến và tương quan tin nhắn
 
-A subset of the broker properties, specifically `To`, `ReplyTo`, `ReplyToSessionId`, `MessageId`, `CorrelationId`, and `SessionId`, help applications route messages to particular destinations. The following patterns describe the routing:
+Một tập hợp con các thuộc tính broker, cụ thể là `To`, `ReplyTo`, `ReplyToSessionId`, `MessageId`, `CorrelationId` và `SessionId`, giúp các ứng dụng định tuyến tin nhắn đến các đích cụ thể. Các mẫu sau đây mô tả việc định tuyến:
 
-- **Simple request/reply**: A publisher sends a message into a queue and expects a reply from the message consumer. The publisher owns a queue to receive the replies. The address of that queue is contained in the `ReplyTo` property of the outbound message. When the consumer responds, it copies the `MessageId` of the handled message into the `CorrelationId` property of the reply message and delivers the message to the destination indicated by the `ReplyTo` property. One message can yield multiple replies, depending on the application context.
-- **Multicast request/reply**: As a variation of the prior pattern, a publisher sends the message into a topic and multiple subscribers become eligible to consume the message. Each of the subscribers might respond in the fashion described previously. If `ReplyTo` points to a topic, such a set of discovery responses can be distributed to an audience.
-- **Multiplexing**: This session feature enables multiplexing of streams of related messages through a single queue or subscription such that each session (or group) of related messages, identified by matching `SessionId` values, are routed to a specific receiver while the receiver holds the session under lock. Learn more about the details of sessions [here](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions).
-- **Multiplexed request/reply:** This session feature enables multiplexed replies, allowing several publishers to share a reply queue. By setting `ReplyToSessionId`, the publisher can instruct one or more consumers to copy that value into the `SessionId` property of the reply message. The publishing queue or topic doesn't need to be session-aware. When the message is sent the publisher can wait for a session with the given `SessionId` to materialize on the queue by conditionally accepting a session receiver.
+- **Yêu cầu/phản hồi đơn giản**: Một nhà xuất bản gửi một tin nhắn vào một hàng đợi và mong đợi một phản hồi từ người tiêu dùng tin nhắn. Nhà xuất bản sở hữu một hàng đợi để nhận các phản hồi. Địa chỉ của hàng đợi đó nằm trong thuộc tính `ReplyTo` của tin nhắn đi. Khi người tiêu dùng phản hồi, nó sao chép `MessageId` của tin nhắn đã xử lý vào thuộc tính `CorrelationId` của tin nhắn phản hồi và gửi tin nhắn đến đích được chỉ định bởi thuộc tính `ReplyTo`. Một tin nhắn có thể tạo ra nhiều phản hồi, tùy thuộc vào ngữ cảnh ứng dụng.
+- **Yêu cầu/phản hồi đa hướng**: Là một biến thể của mẫu trước, một nhà xuất bản gửi tin nhắn vào một chủ đề và nhiều người đăng ký trở nên đủ điều kiện để tiêu thụ tin nhắn. Mỗi người đăng ký có thể phản hồi theo cách đã mô tả trước đó. Nếu `ReplyTo` trỏ đến một chủ đề, một tập hợp các phản hồi khám phá như vậy có thể được phân phối cho một đối tượng.
+- **Ghép kênh**: Tính năng phiên này cho phép ghép kênh các luồng tin nhắn liên quan thông qua một hàng đợi hoặc đăng ký duy nhất sao cho mỗi phiên (hoặc nhóm) các tin nhắn liên quan, được xác định bằng cách khớp các giá trị `SessionId`, được định tuyến đến một người nhận cụ thể trong khi người nhận giữ phiên dưới khóa. Tìm hiểu thêm về chi tiết các phiên [tại đây](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions).
+- **Yêu cầu/phản hồi ghép kênh:** Tính năng phiên này cho phép các phản hồi ghép kênh, cho phép nhiều nhà xuất bản chia sẻ một hàng đợi phản hồi. Bằng cách đặt `ReplyToSessionId`, nhà xuất bản có thể hướng dẫn một hoặc nhiều người tiêu dùng sao chép giá trị đó vào thuộc tính `SessionId` của tin nhắn phản hồi. Hàng đợi hoặc chủ đề xuất bản không cần phải nhận biết phiên. Khi tin nhắn được gửi, nhà xuất bản có thể đợi một phiên với `SessionId` đã cho xuất hiện trên hàng đợi bằng cách chấp nhận một cách có điều kiện một người nhận phiên.
 
-Routing inside of a Service Bus namespace uses autoforward chaining and topic subscription rules. Routing across namespaces can be performed using Azure LogicApps. The `To` property is reserved for future use. Applications that implement routing should do so based on user properties and not lean on the `To` property; however, doing so now won't cause compatibility issues.
+Định tuyến bên trong một không gian tên Service Bus sử dụng chuỗi tự động chuyển tiếp và các quy tắc đăng ký chủ đề. Định tuyến giữa các không gian tên có thể được thực hiện bằng cách sử dụng Azure LogicApps. Thuộc tính `To` được dành riêng cho việc sử dụng trong tương lai. Các ứng dụng triển khai định tuyến nên làm như vậy dựa trên các thuộc tính người dùng và không dựa vào thuộc tính `To`; tuy nhiên, việc làm như vậy bây giờ sẽ không gây ra vấn đề tương thích.
 
-### Payload serialization
+### Tuần tự hóa tải trọng
 
-When in transit or stored inside of Service Bus, the payload is always an opaque, binary block. The `ContentType` property enables applications to describe the payload, with the suggested format for the property values being a MIME content-type description according to IETF RFC2045; for example, `application/json;charset=utf-8`.
+Khi đang truyền hoặc được lưu trữ bên trong Service Bus, tải trọng luôn là một khối nhị phân, không rõ ràng. Thuộc tính `ContentType` cho phép các ứng dụng mô tả tải trọng, với định dạng được đề xuất cho các giá trị thuộc tính là mô tả loại nội dung MIME theo IETF RFC2045; ví dụ: `application/json;charset=utf-8`.
 
-Unlike the Java or .NET Standard variants, the .NET Framework version of the Service Bus API supports creating `BrokeredMessage` instances by passing arbitrary .NET objects into the constructor.
+Không giống như các biến thể Java hoặc .NET Standard, phiên bản .NET Framework của Service Bus API hỗ trợ tạo các phiên bản `BrokeredMessage` bằng cách truyền các đối tượng .NET tùy ý vào hàm tạo.
 
-The legacy SBMP protocol serializes objects with the default binary serializer, or with a serializer that is externally supplied. The AMQP protocol serializes objects into an AMQP object. The receiver can retrieve those objects with the `GetBody<T>()` method, supplying the expected type. With AMQP, the objects are serialized into an AMQP graph of `ArrayList` and `IDictionary<string,object>` objects, and any AMQP client can decode them.
+Giao thức SBMP cũ tuần tự hóa các đối tượng bằng bộ tuần tự hóa nhị phân mặc định, hoặc bằng bộ tuần tự hóa được cung cấp bên ngoài. Giao thức AMQP tuần tự hóa các đối tượng thành một đối tượng AMQP. Người nhận có thể truy xuất các đối tượng đó bằng phương thức `GetBody<T>()`, cung cấp loại mong muốn. Với AMQP, các đối tượng được tuần tự hóa thành một đồ thị AMQP của các đối tượng `ArrayList` và `IDictionary<string,object>`, và bất kỳ máy khách AMQP nào cũng có thể giải mã chúng.
 
-While this hidden serialization magic is convenient, if applications should take explicit control of object serialization and turn their object graphs into streams before including them into a message, they should do the reverse operation on the receiver side. While AMQP has a powerful binary encoding model, it's tied to the AMQP messaging ecosystem and HTTP clients have trouble decoding such payloads.
+Mặc dù điều kỳ diệu tuần tự hóa ẩn này tiện lợi, nhưng nếu các ứng dụng nên kiểm soát rõ ràng việc tuần tự hóa đối tượng và chuyển đồ thị đối tượng của chúng thành luồng trước khi bao gồm chúng vào một thông điệp, chúng nên thực hiện thao tác ngược lại ở phía người nhận. Mặc dù AMQP có một mô hình mã hóa nhị phân mạnh mẽ, nó gắn liền với hệ sinh thái nhắn tin AMQP và các máy khách HTTP gặp khó khăn trong việc giải mã các tải trọng như vậy.

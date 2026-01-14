@@ -1,108 +1,108 @@
-# Managed Identities
+# Danh tính được quản lý
 
-## Implement managed identities
+## Triển khai danh tính được quản lý
 
-A common challenge for developers is the management of secrets and credentials used to secure communication between different components making up a solution. Managed identities eliminate the need for developers to manage credentials.
+Một thách thức chung đối với các nhà phát triển là việc quản lý các bí mật và thông tin xác thực được sử dụng để bảo mật giao tiếp giữa các thành phần khác nhau tạo nên một giải pháp. Danh tính được quản lý loại bỏ nhu cầu các nhà phát triển phải quản lý thông tin xác thực.
 
-### Explore managed identities
+### Khám phá danh tính được quản lý
 
-While developers can securely store the secrets in Azure Key Vault, services need a way to access Azure Key Vault. Managed identities provide an automatically managed identity in Microsoft Entra ID for applications to use when connecting to resources that support Microsoft Entra authentication. Applications can use managed identities to obtain Microsoft Entra tokens without having to manage any credentials.
+Trong khi các nhà phát triển có thể lưu trữ bí mật một cách an toàn trong Azure Key Vault, các dịch vụ cần một cách để truy cập Azure Key Vault. Danh tính được quản lý cung cấp một danh tính được quản lý tự động trong Microsoft Entra ID để các ứng dụng sử dụng khi kết nối với các tài nguyên hỗ trợ xác thực Microsoft Entra. Các ứng dụng có thể sử dụng danh tính được quản lý để lấy mã thông báo Microsoft Entra mà không cần phải quản lý bất kỳ thông tin xác thực nào.
 
-#### Types of managed identities
+#### Các loại danh tính được quản lý
 
-There are two types of managed identities:
+Có hai loại danh tính được quản lý:
 
-- A **system-assigned managed identity** is enabled directly on an Azure service instance. When the identity is enabled, Azure creates an identity for the instance in the Microsoft Entra tenant trusted by the subscription of the instance. After the identity is created, the credentials are provisioned onto the instance. The lifecycle of a system-assigned identity is directly tied to the Azure service instance that it's enabled on. If the instance is deleted, Azure automatically cleans up the credentials and the identity in Microsoft Entra ID.
-- A **user-assigned managed identity** is created as a standalone Azure resource. Through a create process, Azure creates an identity in the Microsoft Entra tenant that's trusted by the subscription in use. After the identity is created, the identity can be assigned to one or more Azure service instances. The lifecycle of a user-assigned identity is managed separately from the lifecycle of the Azure service instances to which it's assigned.
+- Một **danh tính được quản lý do hệ thống gán** được bật trực tiếp trên một phiên bản dịch vụ Azure. Khi danh tính được bật, Azure tạo một danh tính cho phiên bản trong đối tượng thuê Microsoft Entra được tin cậy bởi đăng ký của phiên bản đó. Sau khi danh tính được tạo, thông tin xác thực được cấp phát cho phiên bản. Vòng đời của một danh tính do hệ thống gán được gắn trực tiếp với phiên bản dịch vụ Azure mà nó được bật. Nếu phiên bản bị xóa, Azure tự động dọn dẹp thông tin xác thực và danh tính trong Microsoft Entra ID.
+- Một **danh tính được quản lý do người dùng gán** được tạo dưới dạng một tài nguyên Azure độc lập. Thông qua một quy trình tạo, Azure tạo một danh tính trong đối tượng thuê Microsoft Entra được tin cậy bởi đăng ký đang sử dụng. Sau khi danh tính được tạo, danh tính có thể được gán cho một hoặc nhiều phiên bản dịch vụ Azure. Vòng đời của một danh tính do người dùng gán được quản lý riêng biệt với vòng đời của các phiên bản dịch vụ Azure mà nó được gán.
 
-Internally, managed identities are service principals of a special type, which are locked to only be used with Azure resources. When the managed identity is deleted, the corresponding service principal is automatically removed.
+Về mặt nội bộ, danh tính được quản lý là các hiệu trưởng dịch vụ có một loại đặc biệt, bị khóa để chỉ được sử dụng với các tài nguyên Azure. Khi danh tính được quản lý bị xóa, hiệu trưởng dịch vụ tương ứng sẽ tự động bị xóa.
 
-#### Characteristics of managed identities
+#### Đặc điểm của danh tính được quản lý
 
-The following table highlights some of the key differences between the two types of managed identities.
+Bảng sau làm nổi bật một số khác biệt chính giữa hai loại danh tính được quản lý.
 
-| Property                       | System-assigned managed identity                                                                                                                                  | User-assigned managed identity                                                                              |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Creation                       | Created as part of an Azure resource (for example, an Azure virtual machine or Azure App Service)                                                                 | Created as a stand-alone Azure resource                                                                     |
-| Lifecycle                      | Shared lifecycle with the Azure resource that the managed identity is created with. When the parent resource is deleted, the managed identity is deleted as well. | Independent life-cycle. Must be explicitly deleted.                                                         |
-| Sharing across Azure resources | Can't be shared, it can only be associated with a single Azure resource.                                                                                          | Can be shared. The same user-assigned managed identity can be associated with more than one Azure resource. |
+| Thuộc tính                        | Danh tính được quản lý do hệ thống gán                                                                                                        | Danh tính được quản lý do người dùng gán                                                                                   |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Tạo                               | Được tạo như một phần của tài nguyên Azure (ví dụ: một máy ảo Azure hoặc Azure App Service)                                                   | Được tạo dưới dạng một tài nguyên Azure độc lập                                                                            |
+| Vòng đời                          | Chia sẻ vòng đời với tài nguyên Azure mà danh tính được quản lý được tạo cùng. Khi tài nguyên cha bị xóa, danh tính được quản lý cũng bị xóa. | Vòng đời độc lập. Phải được xóa một cách rõ ràng.                                                                          |
+| Chia sẻ giữa các tài nguyên Azure | Không thể chia sẻ, nó chỉ có thể được liên kết với một tài nguyên Azure duy nhất.                                                             | Có thể chia sẻ. Cùng một danh tính được quản lý do người dùng gán có thể được liên kết với nhiều hơn một tài nguyên Azure. |
 
-Following are common use cases for managed identities:
+Sau đây là các trường hợp sử dụng phổ biến cho danh tính được quản lý:
 
-- System-assigned managed identity
+- Danh tính được quản lý do hệ thống gán
 
-  - Workloads contained within a single Azure resource.
-  - Workloads needing independent identities.
-  - For example, an application that runs on a single virtual machine.
+  - Khối lượng công việc chứa trong một tài nguyên Azure duy nhất.
+  - Khối lượng công việc cần danh tính độc lập.
+  - Ví dụ, một ứng dụng chạy trên một máy ảo duy nhất.
 
-- User-assigned managed identity
+- Danh tính được quản lý do người dùng gán
 
-  - Workloads that run on multiple resources and can share a single identity.
-  - Workloads needing preauthorization to a secure resource, as part of a provisioning flow.
-  - Workloads where resources are recycled frequently, but permissions should stay consistent.
-  - For example, a workload where multiple virtual machines need to access the same resource.
+  - Khối lượng công việc chạy trên nhiều tài nguyên và có thể chia sẻ một danh tính duy nhất.
+  - Khối lượng công việc cần ủy quyền trước cho một tài nguyên an toàn, như một phần của quy trình cấp phép.
+  - Khối lượng công việc nơi các tài nguyên được tái chế thường xuyên, nhưng các quyền phải nhất quán.
+  - Ví dụ, một khối lượng công việc nơi nhiều máy ảo cần truy cập cùng một tài nguyên.
 
-#### When to use managed identities
+#### Khi nào nên sử dụng danh tính được quản lý
 
-The following image gives an overview of the scenarios that support using managed identities. For example, you can use managed identities if you want to build an app using Azure App Services that accesses Azure Storage without having to manage any credentials.
+Hình ảnh sau đây cung cấp một cái nhìn tổng quan về các kịch bản hỗ trợ sử dụng danh tính được quản lý. Ví dụ, bạn có thể sử dụng danh tính được quản lý nếu bạn muốn xây dựng một ứng dụng sử dụng Azure App Services truy cập Azure Storage mà không cần phải quản lý bất kỳ thông tin xác thực nào.
 
 ![Image showing a list of sources that gain access to targets through Microsoft Entra ID.](https://learn.microsoft.com/en-us/training/wwl-azure/implement-managed-identities/media/managed-identities-use-case.png)
 
-#### What Azure services support managed identities?
+#### Các dịch vụ Azure nào hỗ trợ danh tính được quản lý?
 
-Managed identities for Azure resources can be used to authenticate to services that support Microsoft Entra authentication. For a list of Azure services that support the managed identities for Azure resources feature, visit [Services that support managed identities for Azure resources](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-msi).
+Danh tính được quản lý cho tài nguyên Azure có thể được sử dụng để xác thực với các dịch vụ hỗ trợ xác thực Microsoft Entra. Để có danh sách các dịch vụ Azure hỗ trợ tính năng danh tính được quản lý cho tài nguyên Azure, hãy truy cập [Các dịch vụ hỗ trợ danh tính được quản lý cho tài nguyên Azure](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-msi).
 
-The rest of this module uses Azure virtual machines in the examples, but the same concepts and similar actions can be applied to any resource in Azure that supports Microsoft Entra authentication.
+Phần còn lại của mô-đun này sử dụng các máy ảo Azure trong các ví dụ, nhưng các khái niệm tương tự và các hành động tương tự có thể được áp dụng cho bất kỳ tài nguyên nào trong Azure hỗ trợ xác thực Microsoft Entra.
 
-### Discover the managed identities authentication flow
+### Khám phá luồng xác thực của danh tính được quản lý
 
-In this unit, you learn how managed identities work with Azure virtual machines. Below are the flows detailing how the two types of managed identities work with an Azure virtual machine.
+Trong đơn vị này, bạn sẽ tìm hiểu cách các danh tính được quản lý hoạt động với các máy ảo Azure. Dưới đây là các luồng chi tiết cách hai loại danh tính được quản lý hoạt động với một máy ảo Azure.
 
-#### How a system-assigned managed identity works with an Azure virtual machine
+#### Cách một danh tính được quản lý do hệ thống gán hoạt động với một máy ảo Azure
 
-1. Azure Resource Manager receives a request to enable the system-assigned managed identity on a virtual machine.
+1. Azure Resource Manager nhận một yêu cầu để bật danh tính được quản lý do hệ thống gán trên một máy ảo.
 
-1. Azure Resource Manager creates a service principal in Microsoft Entra ID for the identity of the virtual machine. The service principal is created in the Microsoft Entra tenant that's trusted by the subscription.
+1. Azure Resource Manager tạo một hiệu trưởng dịch vụ trong Microsoft Entra ID cho danh tính của máy ảo. Hiệu trưởng dịch vụ được tạo trong đối tượng thuê Microsoft Entra được tin cậy bởi đăng ký.
 
-1. Azure Resource Manager configures the identity on the virtual machine by updating the Azure Instance Metadata Service identity endpoint with the service principal client ID and certificate.
+1. Azure Resource Manager cấu hình danh tính trên máy ảo bằng cách cập nhật điểm cuối Azure Instance Metadata Service với ID máy khách và chứng chỉ của hiệu trưởng dịch vụ.
 
-1. After the virtual machine has an identity, use the service principal information to grant the virtual machine access to Azure resources. To call Azure Resource Manager, use role-based access control in Microsoft Entra ID to assign the appropriate role to the virtual machine service principal. To call Key Vault, grant your code access to the specific secret or key in Key Vault.
+1. Sau khi máy ảo có một danh tính, hãy sử dụng thông tin hiệu trưởng dịch vụ để cấp quyền truy cập của máy ảo vào các tài nguyên Azure. Để gọi Azure Resource Manager, hãy sử dụng kiểm soát truy cập dựa trên vai trò trong Microsoft Entra ID để gán vai trò thích hợp cho hiệu trưởng dịch vụ của máy ảo. Để gọi Key Vault, hãy cấp quyền truy cập mã của bạn vào bí mật hoặc khóa cụ thể trong Key Vault.
 
-1. Your code that's running on the virtual machine can request a token from the Azure Instance Metadata service endpoint, accessible only from within the virtual machine: `http://169.254.169.254/metadata/identity/oauth2/token`
+1. Mã của bạn đang chạy trên máy ảo có thể yêu cầu mã thông báo từ điểm cuối dịch vụ Azure Instance Metadata, chỉ có thể truy cập từ bên trong máy ảo: `http://169.254.169.254/metadata/identity/oauth2/token`
 
-1. A call is made to Microsoft Entra ID to request an access token (as specified in step 5) by using the client ID and certificate configured in step 3. Microsoft Entra ID returns a JSON Web Token (JWT) access token.
+1. Một lệnh gọi được thực hiện đến Microsoft Entra ID để yêu cầu mã thông báo truy cập (như được chỉ định trong bước 5) bằng cách sử dụng ID máy khách và chứng chỉ được cấu hình trong bước 3. Microsoft Entra ID trả về một mã thông báo truy cập JSON Web Token (JWT).
 
-1. YYour code sends the access token on a call to a service that supports Microsoft Entra authentication.
+1. Mã của bạn gửi mã thông báo truy cập trong một lệnh gọi đến một dịch vụ hỗ trợ xác thực Microsoft Entra.
 
-#### How a user-assigned managed identity works with an Azure virtual machine
+#### Cách một danh tính được quản lý do người dùng gán hoạt động với một máy ảo Azure
 
-1. Azure Resource Manager receives a request to create a user-assigned managed identity.
+1. Azure Resource Manager nhận một yêu cầu để tạo một danh tính được quản lý do người dùng gán.
 
-1. Azure Resource Manager creates a service principal in Microsoft Entra ID for the user-assigned managed identity. The service principal is created in the Microsoft Entra tenant that's trusted by the subscription.
+1. Azure Resource Manager tạo một hiệu trưởng dịch vụ trong Microsoft Entra ID cho danh tính được quản lý do người dùng gán. Hiệu trưởng dịch vụ được tạo trong đối tượng thuê Microsoft Entra được tin cậy bởi đăng ký.
 
-1. Azure Resource Manager receives a request to configure the user-assigned managed identity on a virtual machine and updates the Azure Instance Metadata Service identity endpoint with the user-assigned managed identity service principal client ID and certificate.
+1. Azure Resource Manager nhận một yêu cầu để cấu hình danh tính được quản lý do người dùng gán trên một máy ảo và cập nhật điểm cuối danh tính Azure Instance Metadata Service với ID máy khách và chứng chỉ của hiệu trưởng dịch vụ danh tính được quản lý do người dùng gán.
 
-1. After the user-assigned managed identity is created, use the service principal information to grant the identity access to Azure resources. To call Azure Resource Manager, use role-based access control in Microsoft Entra ID to assign the appropriate role to the service principal of the user-assigned identity. To call Key Vault, grant your code access to the specific secret or key in Key Vault.
+1. Sau khi danh tính được quản lý do người dùng gán được tạo, hãy sử dụng thông tin hiệu trưởng dịch vụ để cấp quyền truy cập của danh tính vào các tài nguyên Azure. Để gọi Azure Resource Manager, hãy sử dụng kiểm soát truy cập dựa trên vai trò trong Microsoft Entra ID để gán vai trò thích hợp cho hiệu trưởng dịch vụ của danh tính được gán người dùng. Để gọi Key Vault, hãy cấp quyền truy cập mã của bạn vào bí mật hoặc khóa cụ thể trong Key Vault.
 
-   :information_source: You can also do this step before step 3.
+   :information_source: Bạn cũng có thể thực hiện bước này trước bước 3.
 
-1. Your code that's running on the virtual machine can request a token from the Azure Instance Metadata Service identity endpoint, accessible only from within the virtual machine: `http://169.254.169.254/metadata/identity/oauth2/token`
+1. Mã của bạn đang chạy trên máy ảo có thể yêu cầu mã thông báo từ điểm cuối danh tính Dịch vụ siêu dữ liệu phiên bản Azure, chỉ có thể truy cập từ bên trong máy ảo: `http://169.254.169.254/metadata/identity/oauth2/token`
 
-1. A call is made to Microsoft Entra ID to request an access token (as specified in step 5) by using the client ID and certificate configured in step 3. Microsoft Entra ID returns a JSON Web Token (JWT) access token.
+1. Một lệnh gọi được thực hiện đến Microsoft Entra ID để yêu cầu mã thông báo truy cập (như được chỉ định trong bước 5) bằng cách sử dụng ID máy khách và chứng chỉ được cấu hình trong bước 3. Microsoft Entra ID trả về một mã thông báo truy cập JSON Web Token (JWT).
 
-1. Your code sends the access token on a call to a service that supports Microsoft Entra authentication.
+1. Mã của bạn gửi mã thông báo truy cập trong một lệnh gọi đến một dịch vụ hỗ trợ xác thực Microsoft Entra.
 
-### Configure managed identities
+### Cấu hình danh tính được quản lý
 
-You can configure an Azure virtual machine with a managed identity during, or after, the creation of the virtual machine. CLI examples showing the commands for both system- and user-assigned identities are used in this unit.
+Bạn có thể cấu hình một máy ảo Azure với một danh tính được quản lý trong hoặc sau khi tạo máy ảo. Các ví dụ CLI hiển thị các lệnh cho cả danh tính do hệ thống gán và do người dùng gán được sử dụng trong đơn vị này.
 
-#### System-assigned managed identity
+#### Danh tính được quản lý do hệ thống gán
 
-To create, or enable, an Azure virtual machine with the system-assigned managed identity your account needs the **Virtual Machine Contributor** role assignment. No other Microsoft Entra directory role assignments are required.
+Để tạo, hoặc bật, một máy ảo Azure với danh tính được quản lý do hệ thống gán, tài khoản của bạn cần vai trò **Người đóng góp máy ảo**. Không yêu cầu thêm vai trò thư mục Microsoft Entra nào khác.
 
-##### Enable system-assigned managed identity during creation of an Azure virtual machine
+##### Bật danh tính được quản lý do hệ thống gán trong quá trình tạo máy ảo Azure
 
-The following example creates a virtual machine named myVM with a system-assigned managed identity, as requested by the `--assign-identity` parameter, with the specified `--role` and `--scope`. The `--admin-username` and `--admin-password` parameters specify the administrative user name and password account for virtual machine sign-in. Update these values as appropriate for your environment:
+Ví dụ sau tạo một máy ảo có tên myVM với một danh tính được quản lý do hệ thống gán, như được yêu cầu bởi tham số `--assign-identity`, với `--role` và `--scope` được chỉ định. Các tham số `--admin-username` và `--admin-password` chỉ định tên người dùng và mật khẩu quản trị viên để đăng nhập máy ảo. Cập nhật các giá trị này cho phù hợp với môi trường của bạn:
 
 ```sh
 az vm create --resource-group myResourceGroup \
@@ -115,34 +115,34 @@ az vm create --resource-group myResourceGroup \
     --admin-password myPassword12
 ```
 
-##### Enable system-assigned managed identity on an existing Azure virtual machine
+##### Bật danh tính được quản lý do hệ thống gán trên một máy ảo Azure hiện có
 
-Use the `az vm identity assign` command to assign the system-assigned identity to an existing virtual machine:
+Sử dụng lệnh `az vm identity assign` để gán danh tính do hệ thống gán cho một máy ảo hiện có:
 
 ```sh
 az vm identity assign -g myResourceGroup -n myVm
 ```
 
-#### User-assigned managed identity
+#### Danh tính được quản lý do người dùng gán
 
-To assign a user-assigned identity to a virtual machine during its creation, your account needs the **Virtual Machine Contributor** and **Managed Identity Operator** role assignments. No other Microsoft Entra directory role assignments are required.
+Để gán một danh tính do người dùng gán cho một máy ảo trong quá trình tạo của nó, tài khoản của bạn cần vai trò **Người đóng góp máy ảo** và **Người vận hành danh tính được quản lý**. Không yêu cầu vai trò thư mục Microsoft Entra nào khác.
 
-Enabling user-assigned managed identities is a two-step process:
+Việc bật danh tính được quản lý do người dùng gán là một quy trình hai bước:
 
-1. Create the user-assigned identity
-1. Assign the identity to a virtual machine
+1. Tạo danh tính do người dùng gán
+2. Gán danh tính cho một máy ảo
 
-##### Create a user-assigned identity
+##### Tạo một danh tính do người dùng gán
 
-Create a user-assigned managed identity using `az identity create`. The `-g` parameter specifies the resource group where the user-assigned managed identity is created, and the `-n` parameter specifies its name.
+Tạo một danh tính được quản lý do người dùng gán bằng cách sử dụng `az identity create`. Tham số `-g` chỉ định nhóm tài nguyên nơi danh tính được quản lý do người dùng gán được tạo và tham số `-n` chỉ định tên của nó.
 
 ```sh
 az identity create -g myResourceGroup -n myUserAssignedIdentity
 ```
 
-##### Assign a user-assigned managed identity during the creation of an Azure virtual machine
+##### Gán một danh tính được quản lý do người dùng gán trong quá trình tạo máy ảo Azure
 
-The following example creates a virtual machine associated with the new user-assigned identity, as specified by the `--assign-identity` parameter, with the given `--role` and `--scope`.
+Ví dụ sau tạo một máy ảo được liên kết với danh tính do người dùng gán mới, như được chỉ định bởi tham số `--assign-identity`, với `--role` và `--scope` đã cho.
 
 ```sh
 az vm create \
@@ -156,9 +156,9 @@ az vm create \
 --scope <SUBSCRIPTION>
 ```
 
-##### Assign a user-assigned managed identity to an existing Azure virtual machine
+##### Gán một danh tính được quản lý do người dùng gán cho một máy ảo Azure hiện có
 
-Assign the user-assigned identity to your virtual machine using `az vm identity assign`.
+Gán danh tính do người dùng gán cho máy ảo của bạn bằng cách sử dụng `az vm identity assign`.
 
 ```sh
 az vm identity assign \
@@ -167,55 +167,55 @@ az vm identity assign \
     --identities <USER ASSIGNED IDENTITY>
 ```
 
-#### Azure SDKs with managed identities for Azure resources support
+#### Các SDK Azure với hỗ trợ danh tính được quản lý cho tài nguyên Azure
 
-Azure supports multiple programming platforms through a series of [Azure SDKs](https://azure.microsoft.com/downloads). Several of them have been updated to support managed identities for Azure resources, and provide corresponding samples to demonstrate usage.
+Azure hỗ trợ nhiều nền tảng lập trình thông qua một loạt các [SDK Azure](https://azure.microsoft.com/downloads). Một số trong số chúng đã được cập nhật để hỗ trợ danh tính được quản lý cho tài nguyên Azure và cung cấp các mẫu tương ứng để minh họa cách sử dụng.
 
-| SDK     | Sample                                                                                                                                                                                    |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| .NET    | [Manage resource from a virtual machine enabled with managed identities for Azure resources enabled](https://github.com/Azure-Samples/aad-dotnet-manage-resources-from-vm-with-msi)       |
-| Java    | [Manage storage from a virtual machine enabled with managed identities for Azure resources](https://github.com/Azure-Samples/compute-java-manage-resources-from-vm-with-msi-in-aad-group) |
-| Node.js | [Create a virtual machine with system-assigned managed identity enabled](https://azure.microsoft.com/resources/samples/compute-node-msi-vm/)                                              |
-| Python  | [Create a virtual machine with system-assigned managed identity enabled](https://azure.microsoft.com/resources/samples/compute-python-msi-vm/)                                            |
-| Ruby    | [Create Azure virtual machine with a system-assigned identity enabled](https://github.com/Azure-Samples/compute-ruby-msi-vm/)                                                             |
+| SDK     | Mẫu                                                                                                                                                                                |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| .NET    | [Quản lý tài nguyên từ một máy ảo được bật danh tính được quản lý cho tài nguyên Azure](https://github.com/Azure-Samples/aad-dotnet-manage-resources-from-vm-with-msi)             |
+| Java    | [Quản lý lưu trữ từ một máy ảo được bật danh tính được quản lý cho tài nguyên Azure](https://github.com/Azure-Samples/compute-java-manage-resources-from-vm-with-msi-in-aad-group) |
+| Node.js | [Tạo một máy ảo với danh tính được quản lý do hệ thống gán được bật](https://azure.microsoft.com/resources/samples/compute-node-msi-vm/)                                           |
+| Python  | [Tạo một máy ảo với danh tính được quản lý do hệ thống gán được bật](https://azure.microsoft.com/resources/samples/compute-python-msi-vm/)                                         |
+| Ruby    | [Tạo máy ảo Azure với danh tính được gán hệ thống được bật](https://github.com/Azure-Samples/compute-ruby-msi-vm/)                                                                 |
 
-### Acquire an access token
+### Lấy mã thông báo truy cập
 
-A client application can request managed identities for Azure resources app-only access token for accessing a given resource. The token is based on the managed identities for Azure resources service principal. The recommended method is to use the `DefaultAzureCredential`.
+Một ứng dụng máy khách có thể yêu cầu mã thông báo truy cập chỉ dành cho ứng dụng của danh tính được quản lý cho tài nguyên Azure để truy cập một tài nguyên nhất định. Mã thông báo dựa trên hiệu trưởng dịch vụ của danh tính được quản lý cho tài nguyên Azure. Phương pháp khuyến nghị là sử dụng `DefaultAzureCredential`.
 
-The Azure Identity library supports a `DefaultAzureCredential` type. `DefaultAzureCredential` automatically attempts to authenticate via multiple mechanisms, including environment variables or an interactive sign-in. The credential type can be used in your development environment using your own credentials. It can also be used in your production Azure environment using a managed identity. No code changes are required when you deploy your application.
+Thư viện Azure Identity hỗ trợ loại `DefaultAzureCredential`. `DefaultAzureCredential` tự động cố gắng xác thực thông qua nhiều cơ chế, bao gồm các biến môi trường hoặc đăng nhập tương tác. Loại thông tin xác thực có thể được sử dụng trong môi trường phát triển của bạn bằng cách sử dụng thông tin xác thực của riêng bạn. Nó cũng có thể được sử dụng trong môi trường Azure sản xuất của bạn bằng cách sử dụng một danh tính được quản lý. Không cần thay đổi mã khi bạn triển khai ứng dụng của mình.
 
-:information_source: `DefaultAzureCredential` is intended to simplify getting started with the SDK by handling common scenarios with reasonable default behaviors. Developers who want more control or whose scenario isn't served by the default settings should use other credential types.
+:information_source: `DefaultAzureCredential` nhằm mục đích đơn giản hóa việc bắt đầu với SDK bằng cách xử lý các kịch bản phổ biến với các hành vi mặc định hợp lý. Các nhà phát triển muốn kiểm soát nhiều hơn hoặc kịch bản của họ không được phục vụ bởi các cài đặt mặc định nên sử dụng các loại thông tin xác thực khác.
 
-The `DefaultAzureCredential` attempts to authenticate via the following mechanisms, in this order, stopping when one succeeds:
+`DefaultAzureCredential` cố gắng xác thực thông qua các cơ chế sau, theo thứ tự này, dừng lại khi một cơ chế thành công:
 
-1. **Environment** - The `DefaultAzureCredential` reads account information specified via environment variables and use it to authenticate.
-1. **Managed Identity** - If the application is deployed to an Azure host with Managed Identity enabled, the `DefaultAzureCredential` authenticates with that account.
-1. **Visual Studio** - If the developer has authenticated via Visual Studio, the `DefaultAzureCredential` authenticates with that account.
-1. **Azure CLI** - If the developer has authenticated an account via the Azure CLI `az login` command, the `DefaultAzureCredential` authenticates with that account. Visual Studio Code users can authenticate their development environment using the Azure CLI.
-1. **Azure PowerShell** - If the developer has authenticated an account via the Azure PowerShell `Connect-AzAccount` command, the `DefaultAzureCredential` authenticates with that account.
-1. **Interactive browser** - If enabled, the `DefaultAzureCredential` will interactively authenticate the developer via the current system's default browser. By default, this credential type is disabled.
+1. **Môi trường** - `DefaultAzureCredential` đọc thông tin tài khoản được chỉ định thông qua các biến môi trường và sử dụng nó để xác thực.
+1. **Danh tính được quản lý** - Nếu ứng dụng được triển khai đến một máy chủ Azure có bật Danh tính được quản lý, `DefaultAzureCredential` sẽ xác thực với tài khoản đó.
+1. **Visual Studio** - Nếu nhà phát triển đã xác thực thông qua Visual Studio, `DefaultAzureCredential` sẽ xác thực với tài khoản đó.
+1. **Azure CLI** - Nếu nhà phát triển đã xác thực một tài khoản thông qua lệnh `az login` của Azure CLI, `DefaultAzureCredential` sẽ xác thực với tài khoản đó. Người dùng Visual Studio Code có thể xác thực môi trường phát triển của họ bằng Azure CLI.
+1. **Azure PowerShell** - Nếu nhà phát triển đã xác thực một tài khoản thông qua lệnh `Connect-AzAccount` của Azure PowerShell, `DefaultAzureCredential` sẽ xác thực với tài khoản đó.
+1. **Trình duyệt tương tác** - Nếu được bật, `DefaultAzureCredential` sẽ tương tác xác thực nhà phát triển thông qua trình duyệt mặc định của hệ thống hiện tại. Theo mặc định, loại thông tin xác thực này bị tắt.
 
-#### Examples
+#### Ví dụ
 
-The following examples use the Azure Identity SDK that can be added to a project with this command:
+Các ví dụ sau đây sử dụng Azure Identity SDK có thể được thêm vào một dự án bằng lệnh này:
 
 ```sh
 dotnet add package Azure.Identity
 ```
 
-##### Authenticate with DefaultAzureCredential
+##### Xác thực với DefaultAzureCredential
 
-This example demonstrates authenticating the `SecretClient` from the [Azure.Security.KeyVault.Secrets](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/keyvault/Azure.Security.KeyVault.Secrets) client library using the `DefaultAzureCredential`.
+Ví dụ này minh họa việc xác thực `SecretClient` từ thư viện máy khách [Azure.Security.KeyVault.Secrets](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/keyvault/Azure.Security.KeyVault.Secrets) bằng cách sử dụng `DefaultAzureCredential`.
 
 ```csharp
 // Create a secret client using the DefaultAzureCredential
 var client = new SecretClient(new Uri("https://myvault.vault.azure.net/"), new DefaultAzureCredential());
 ```
 
-##### Specify a user-assigned managed identity with `DefaultAzureCredential`
+##### Chỉ định danh tính được quản lý do người dùng gán với `DefaultAzureCredential`
 
-This example demonstrates configuring the `DefaultAzureCredential` to authenticate a user-assigned identity when deployed to an Azure host. It then authenticates a `BlobClient` from the [Azure.Storage.Blobs](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/storage/Azure.Storage.Blobs) client library with credential.
+Ví dụ này minh họa việc cấu hình `DefaultAzureCredential` để xác thực một danh tính do người dùng gán khi được triển khai đến một máy chủ Azure. Sau đó, nó xác thực một `BlobClient` từ thư viện máy khách [Azure.Storage.Blobs](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/storage/Azure.Storage.Blobs) bằng thông tin xác thực.
 
 ```csharp
 // When deployed to an azure host, the default azure credential will authenticate the specified user assigned managed identity.
@@ -226,9 +226,9 @@ var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions { 
 var blobClient = new BlobClient(new Uri("https://myaccount.blob.core.windows.net/mycontainer/myblob"), credential);
 ```
 
-##### Define a custom authentication flow with `ChainedTokenCredential`
+##### Định nghĩa một luồng xác thực tùy chỉnh với `ChainedTokenCredential`
 
-While the `DefaultAzureCredential` is generally the quickest way to get started developing applications for Azure, more advanced users may want to customize the credentials considered when authenticating. The `ChainedTokenCredential` enables users to combine multiple credential instances to define a customized chain of credentials. This example demonstrates creating a `ChainedTokenCredential` which attempts to authenticate using managed identity, and fall back to authenticating via the Azure CLI if managed identity is unavailable in the current environment. The credential is then used to authenticate an `EventHubProducerClient` from the [Azure.Messaging.EventHubs](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/eventhub/Azure.Messaging.EventHubs) client library.
+Trong khi `DefaultAzureCredential` thường là cách nhanh nhất để bắt đầu phát triển ứng dụng cho Azure, người dùng nâng cao hơn có thể muốn tùy chỉnh các thông tin xác thực được xem xét khi xác thực. `ChainedTokenCredential` cho phép người dùng kết hợp nhiều phiên bản thông tin xác thực để định nghĩa một chuỗi thông tin xác thực tùy chỉnh. Ví dụ này minh họa việc tạo một `ChainedTokenCredential` cố gắng xác thực bằng danh tính được quản lý, và quay lại xác thực thông qua Azure CLI nếu danh tính được quản lý không khả dụng trong môi trường hiện tại. Thông tin xác thực sau đó được sử dụng để xác thực một `EventHubProducerClient` từ thư viện máy khách [Azure.Messaging.EventHubs](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Identity_1.8.2/sdk/eventhub/Azure.Messaging.EventHubs).
 
 ```csharp
 // Authenticate using managed identity if it is available; otherwise use the Azure CLI to authenticate.

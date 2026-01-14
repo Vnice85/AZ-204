@@ -1,79 +1,79 @@
 # Azure App Configuration
 
-## Implement Azure App Configuration
+## Triển khai Azure App Configuration
 
-Azure App Configuration provides a service to centrally manage application settings and feature flags.
+Azure App Configuration cung cấp một dịch vụ để quản lý tập trung các cài đặt ứng dụng và cờ tính năng.
 
-### Explore the Azure App Configuration service
+### Khám phá dịch vụ Azure App Configuration
 
-Azure App Configuration provides a service to centrally manage application settings and feature flags. Modern programs, especially programs running in a cloud, generally have many components that are distributed in nature. Spreading configuration settings across these components can lead to hard-to-troubleshoot errors during an application deployment. Use App Configuration to store all the settings for your application and secure their accesses in one place.
+Azure App Configuration cung cấp một dịch vụ để quản lý tập trung các cài đặt ứng dụng và cờ tính năng. Các chương trình hiện đại, đặc biệt là các chương trình chạy trên đám mây, thường có nhiều thành phần được phân phối tự nhiên. Việc phân tán các cài đặt cấu hình trên các thành phần này có thể dẫn đến các lỗi khó khắc phục trong quá trình triển khai ứng dụng. Sử dụng App Configuration để lưu trữ tất cả các cài đặt cho ứng dụng của bạn và bảo mật quyền truy cập của chúng ở một nơi.
 
-App Configuration offers the following benefits:
+App Configuration cung cấp các lợi ích sau:
 
-- A fully managed service that can be set up in minutes
-- Flexible key representations and mappings
-- Tagging with labels
-- Point-in-time replay of settings
-- Dedicated UI for feature flag management
-- Comparison of two sets of configurations on custom-defined dimensions
-- Enhanced security through Azure-managed identities
-- Encryption of sensitive information at rest and in transit
-- Native integration with popular frameworks
+- Một dịch vụ được quản lý hoàn toàn có thể được thiết lập trong vài phút
+- Biểu diễn và ánh xạ khóa linh hoạt
+- Gắn thẻ với các nhãn
+- Phát lại cài đặt tại một thời điểm nhất định
+- Giao diện người dùng chuyên dụng để quản lý cờ tính năng
+- So sánh hai bộ cấu hình trên các thứ nguyên do người dùng định nghĩa
+- Tăng cường bảo mật thông qua các danh tính do Azure quản lý
+- Mã hóa thông tin nhạy cảm ở trạng thái nghỉ và đang truyền
+- Tích hợp gốc với các framework phổ biến
 
-App Configuration complements Azure Key Vault, which is used to store application secrets. App Configuration makes it easier to implement the following scenarios:
+App Configuration bổ sung cho Azure Key Vault, được sử dụng để lưu trữ các bí mật ứng dụng. App Configuration giúp triển khai các kịch bản sau dễ dàng hơn:
 
-- Centralize management and distribution of hierarchical configuration data for different environments and geographies
-- Dynamically change application settings without the need to redeploy or restart an application
-- Control feature availability in real-time
+- Tập trung quản lý và phân phối dữ liệu cấu hình phân cấp cho các môi trường và khu vực địa lý khác nhau
+- Thay đổi động các cài đặt ứng dụng mà không cần triển khai lại hoặc khởi động lại ứng dụng
+- Kiểm soát tính khả dụng của tính năng trong thời gian thực
 
-#### Use App Configuration
+#### Sử dụng App Configuration
 
-The easiest way to add an App Configuration store to your application is through a client library that Microsoft provides. Based on the programming language and framework, the following best methods are available to you.
+Cách dễ nhất để thêm một kho App Configuration vào ứng dụng của bạn là thông qua một thư viện máy khách do Microsoft cung cấp. Dựa trên ngôn ngữ lập trình và framework, các phương pháp tốt nhất sau đây có sẵn cho bạn.
 
-| Programming Language and Framework | How to Connect                                                                                                                                             |
+| Ngôn ngữ lập trình và Framework | Cách kết nối                                                                                                                                             |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | .NET                               | App Configuration [provider](https://learn.microsoft.com/en-us/dotnet/api/Microsoft.Extensions.Configuration.AzureAppConfiguration) for .NET               |
 | ASP.NET Core                       | App Configuration [provider](https://learn.microsoft.com/en-us/dotnet/api/Microsoft.Extensions.Configuration.AzureAppConfiguration) for .NET               |
-| .NET Framework and ASP.NET         | App Configuration [builder](https://github.com/aspnet/MicrosoftConfigurationBuilders/blob/main/README.md#azureappconfigurationbuilder) for .NET            |
+| .NET Framework và ASP.NET         | App Configuration [builder](https://github.com/aspnet/MicrosoftConfigurationBuilders/blob/main/README.md#azureappconfigurationbuilder) for .NET            |
 | Java Spring                        | App Configuration [provider](https://microsoft.github.io/spring-cloud-azure/docs/azure-app-configuration/2.9.0/reference/html/index.html) for Spring Cloud |
 | JavaScript/Node.js                 | App Configuration [provider](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/appconfiguration/app-configuration) for JavaScript                    |
 | Python                             | App Configuration [provider](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/appconfiguration/azure-appconfiguration) for Python               |
-| Others                             | App Configuration [REST API](https://learn.microsoft.com/en-us/rest/api/appconfiguration/)                                                                 |
+| Khác                             | App Configuration [REST API](https://learn.microsoft.com/en-us/rest/api/appconfiguration/)                                                                 |
 
-### Create paired keys and values
+### Tạo các cặp khóa và giá trị
 
-Azure App Configuration stores configuration data as key-value pairs.
+Azure App Configuration lưu trữ dữ liệu cấu hình dưới dạng các cặp khóa-giá trị.
 
-#### Keys
+#### Khóa
 
-Keys serve as the name for key-value pairs and are used to store and retrieve corresponding values. It's a common practice to organize keys into a hierarchical namespace by using a character delimiter, such as `/` or `:`. Use a convention that's best suited for your application. App Configuration treats keys as a whole. It doesn't parse keys to figure out how their names are structured or enforce any rule on them.
+Khóa đóng vai trò là tên cho các cặp khóa-giá trị và được sử dụng để lưu trữ và truy xuất các giá trị tương ứng. Một thực hành phổ biến là tổ chức các khóa thành một không gian tên phân cấp bằng cách sử dụng một dấu phân cách ký tự, chẳng hạn như `/` hoặc `:`. Sử dụng một quy ước phù hợp nhất với ứng dụng của bạn. App Configuration coi các khóa là một tổng thể. Nó không phân tích cú pháp các khóa để tìm ra cách cấu trúc tên của chúng hoặc thực thi bất kỳ quy tắc nào đối với chúng.
 
-Here's an example of key names structured into a hierarchy based on component services:
+Đây là một ví dụ về các tên khóa được cấu trúc thành một hệ thống phân cấp dựa trên các dịch vụ thành phần:
 
 ```txt
 AppName:Service1:ApiEndpoint
 AppName:Service2:ApiEndpoint
 ```
 
-The use of configuration data within application frameworks might dictate specific naming schemes for key-values. For example, Java's Spring Cloud framework defines `Environment` resources that supply settings to a Spring application. These resources are parameterized by variables that include _application name_ and _profile_. Keys for Spring Cloud-related configuration data typically start with these two elements separated by a delimiter.
+Việc sử dụng dữ liệu cấu hình trong các framework ứng dụng có thể quy định các lược đồ đặt tên cụ thể cho các giá trị khóa. Ví dụ, framework Spring Cloud của Java định nghĩa các tài nguyên `Environment` cung cấp các cài đặt cho một ứng dụng Spring. Các tài nguyên này được tham số hóa bởi các biến bao gồm _tên ứng dụng_ và _hồ sơ_. Các khóa cho dữ liệu cấu hình liên quan đến Spring Cloud thường bắt đầu bằng hai yếu tố này được phân tách bởi một dấu phân cách.
 
-Keys stored in App Configuration are case-sensitive, unicode-based strings. The keys `app1` and `App1` are distinct in an App Configuration store. Keep this in mind when you use configuration settings within an application because some frameworks handle configuration keys case-insensitively.
+Các khóa được lưu trữ trong App Configuration là các chuỗi phân biệt chữ hoa chữ thường, dựa trên unicode. Các khóa `app1` và `App1` là khác biệt trong một kho App Configuration. Hãy ghi nhớ điều này khi bạn sử dụng các cài đặt cấu hình trong một ứng dụng vì một số framework xử lý các khóa cấu hình không phân biệt chữ hoa chữ thường.
 
-You can use any unicode character in key names entered into App Configuration except for `*`, `,`, and `\`. These characters are reserved. If you need to include a reserved character, you must escape it by using `\{Reserved Character}`. There's a combined size limit of 10,000 characters on a key-value pair. This limit includes all characters in the key, its value, and all associated optional attributes. Within this limit, you can have many hierarchical levels for keys.
+Bạn có thể sử dụng bất kỳ ký tự unicode nào trong tên khóa được nhập vào App Configuration ngoại trừ `*`, `,`, và `\`. Các ký tự này được dành riêng. Nếu bạn cần bao gồm một ký tự dành riêng, bạn phải thoát nó bằng cách sử dụng `\{Ký tự dành riêng}`. Có một giới hạn kích thước kết hợp là 10.000 ký tự trên một cặp khóa-giá trị. Giới hạn này bao gồm tất cả các ký tự trong khóa, giá trị của nó, và tất cả các thuộc tính tùy chọn liên quan. Trong giới hạn này, bạn có thể có nhiều cấp phân cấp cho các khóa.
 
-##### Design key namespaces
+##### Thiết kế không gian tên khóa
 
-There are two general approaches to naming keys used for configuration data: flat or hierarchical. These methods are similar from an application usage standpoint, but hierarchical naming offers many advantages:
+Có hai cách tiếp cận chung để đặt tên các khóa được sử dụng cho dữ liệu cấu hình: phẳng hoặc phân cấp. Các phương pháp này tương tự nhau từ quan điểm sử dụng ứng dụng, nhưng việc đặt tên phân cấp mang lại nhiều lợi thế:
 
-- Easier to read. Instead of one long sequence of characters, delimiters in a hierarchical key name function as spaces in a sentence.
-- Easier to manage. A key name hierarchy represents logical groups of configuration data.
-- Easier to use. It's simpler to write a query that pattern-matches keys in a hierarchical structure and retrieves only a portion of configuration data.
+- Dễ đọc hơn. Thay vì một chuỗi ký tự dài, các dấu phân cách trong một tên khóa phân cấp hoạt động như các khoảng trắng trong một câu.
+- Dễ quản lý hơn. Một hệ thống phân cấp tên khóa đại diện cho các nhóm logic của dữ liệu cấu hình.
+- Dễ sử dụng hơn. Việc viết một truy vấn khớp mẫu các khóa trong một cấu trúc phân cấp và chỉ truy xuất một phần dữ liệu cấu hình sẽ đơn giản hơn.
 
-##### Label keys
+##### Gắn nhãn các khóa
 
-Key-values in App Configuration can optionally have a label attribute. Labels are used to differentiate key-values with the same key. A key _app1_ with labels _A_ and _B_ forms two separate keys in an App Configuration store. By default, a key-value has no label. To explicitly reference a key-value without a label, use `\0` (URL encoded as `%00`).
+Các giá trị khóa trong App Configuration có thể tùy chọn có một thuộc tính nhãn. Các nhãn được sử dụng để phân biệt các giá trị khóa có cùng một khóa. Một khóa _app1_ với các nhãn _A_ và _B_ tạo thành hai khóa riêng biệt trong một kho App Configuration. Theo mặc định, một giá trị khóa không có nhãn. Để tham chiếu rõ ràng đến một giá trị khóa không có nhãn, hãy sử dụng `\0` (được mã hóa URL là `%00`).
 
-Label provides a convenient way to create variants of a key. A common use of labels is to specify multiple environments for the same key:
+Nhãn cung cấp một cách thuận tiện để tạo các biến thể của một khóa. Một cách sử dụng phổ biến của các nhãn là để chỉ định nhiều môi trường cho cùng một khóa:
 
 ```txt
 Key = AppName:DbEndpoint & Label = Test
@@ -81,42 +81,42 @@ Key = AppName:DbEndpoint & Label = Staging
 Key = AppName:DbEndpoint & Label = Production
 ```
 
-##### Version key values
+##### Phiên bản giá trị khóa
 
-App Configuration doesn't version key values automatically as they're modified. Use labels as a way to create multiple versions of a key value. For example, you can input an application version number or a Git commit ID in labels to identify key values associated with a particular software build.
+App Configuration không tự động phiên bản các giá trị khóa khi chúng được sửa đổi. Sử dụng các nhãn như một cách để tạo nhiều phiên bản của một giá trị khóa. Ví dụ, bạn có thể nhập một số phiên bản ứng dụng hoặc một ID commit Git trong các nhãn để xác định các giá trị khóa được liên kết với một bản dựng phần mềm cụ thể.
 
-##### Query key values
+##### Truy vấn giá trị khóa
 
-Each key-value is uniquely identified by its key plus a label that can be `\0`. You query an App Configuration store for key-values by specifying a pattern. The App Configuration store returns all key-values that match the pattern including their corresponding values and attributes.
+Mỗi giá trị khóa được xác định duy nhất bởi khóa của nó cộng với một nhãn có thể là `\0`. Bạn truy vấn một kho App Configuration cho các giá trị khóa bằng cách chỉ định một mẫu. Kho App Configuration trả về tất cả các giá trị khóa khớp với mẫu bao gồm các giá trị và thuộc tính tương ứng của chúng.
 
-#### Values
+#### Giá trị
 
-Values assigned to keys are also unicode strings. You can use all unicode characters for values. There's an optional user-defined content type associated with each value. Use this attribute to store information, for example an encoding scheme, about a value that helps your application to process it properly.
+Các giá trị được gán cho các khóa cũng là các chuỗi unicode. Bạn có thể sử dụng tất cả các ký tự unicode cho các giá trị. Có một loại nội dung do người dùng định nghĩa tùy chọn được liên kết với mỗi giá trị. Sử dụng thuộc tính này để lưu trữ thông tin, ví dụ như một lược đồ mã hóa, về một giá trị giúp ứng dụng của bạn xử lý nó một cách chính xác.
 
-Configuration data stored in an App Configuration store, which includes all keys and values, is encrypted at rest and in transit. App Configuration isn't a replacement solution for Azure Key Vault. Don't store application secrets in it.
+Dữ liệu cấu hình được lưu trữ trong một kho App Configuration, bao gồm tất cả các khóa và giá trị, được mã hóa khi nghỉ và đang truyền. App Configuration không phải là một giải pháp thay thế cho Azure Key Vault. Không lưu trữ các bí mật ứng dụng trong đó.
 
-### Manage application features
+### Quản lý các tính năng ứng dụng
 
-Feature management is a modern software-development practice that decouples feature release from code deployment and enables quick changes to feature availability on demand. It uses a technique called feature flags (also known as feature toggles, feature switches, and so on) to dynamically administer a feature's lifecycle.
+Quản lý tính năng là một thực hành phát triển phần mềm hiện đại giúp tách rời việc phát hành tính năng khỏi việc triển khai mã và cho phép thay đổi nhanh chóng tính khả dụng của tính năng theo yêu cầu. Nó sử dụng một kỹ thuật gọi là cờ tính năng (còn được gọi là công tắc tính năng, chuyển đổi tính năng, v.v.) để quản lý động vòng đời của một tính năng.
 
-#### Basic concepts
+#### Các khái niệm cơ bản
 
-Here are several new terms related to feature management:
+Dưới đây là một số thuật ngữ mới liên quan đến quản lý tính năng:
 
-- **Feature flag**: A feature flag is a variable with a binary state of on or off. The feature flag also has an associated code block. The state of the feature flag triggers whether the code block runs or not.
-- **Feature manager**: A feature manager is an application package that handles the lifecycle of all the feature flags in an application. The feature manager typically provides extra functionality, such as caching feature flags and updating their states.
-- **Filter**: A filter is a rule for evaluating the state of a feature flag. A user group, a device or browser type, a geographic location, and a time window are all examples of what a filter can represent.
+- **Cờ tính năng**: Cờ tính năng là một biến có trạng thái nhị phân là bật hoặc tắt. Cờ tính năng cũng có một khối mã liên quan. Trạng thái của cờ tính năng sẽ kích hoạt việc khối mã có chạy hay không.
+- **Trình quản lý tính năng**: Trình quản lý tính năng là một gói ứng dụng xử lý vòng đời của tất cả các cờ tính năng trong một ứng dụng. Trình quản lý tính năng thường cung cấp chức năng bổ sung, chẳng hạn như lưu trữ cờ tính năng và cập nhật trạng thái của chúng.
+- **Bộ lọc**: Bộ lọc là một quy tắc để đánh giá trạng thái của một cờ tính năng. Một nhóm người dùng, một loại thiết bị hoặc trình duyệt, một vị trí địa lý và một cửa sổ thời gian đều là những ví dụ về những gì một bộ lọc có thể đại diện.
 
-An effective implementation of feature management consists of at least two components working in concert:
+Một triển khai hiệu quả của quản lý tính năng bao gồm ít nhất hai thành phần hoạt động phối hợp:
 
-- An application that makes use of feature flags.
-- A separate repository that stores the feature flags and their current states.
+- Một ứng dụng sử dụng các cờ tính năng.
+- Một kho lưu trữ riêng biệt lưu trữ các cờ tính năng và trạng thái hiện tại của chúng.
 
-How these components interact is illustrated in the following examples.
+Cách các thành phần này tương tác được minh họa trong các ví dụ sau.
 
-#### Feature flag usage in code
+#### Sử dụng cờ tính năng trong mã
 
-The basic pattern for implementing feature flags in an application is simple. You can think of a feature flag as a Boolean state variable used with an `if` conditional statement in your code:
+Mô hình cơ bản để triển khai cờ tính năng trong một ứng dụng là đơn giản. Bạn có thể coi một cờ tính năng như một biến trạng thái Boolean được sử dụng với một câu lệnh điều kiện `if` trong mã của bạn:
 
 ```csharp
 if (featureFlag) {
@@ -124,19 +124,19 @@ if (featureFlag) {
 }
 ```
 
-In this case, if `featureFlag` is set to `True`, the enclosed code block is executed; otherwise, it's skipped. You can set the value of `featureFlag` statically, as in the following code example:
+Trong trường hợp này, nếu `featureFlag` được đặt thành `True`, khối mã được đính kèm sẽ được thực thi; nếu không, nó sẽ bị bỏ qua. Bạn có thể đặt giá trị của `featureFlag` một cách tĩnh, như trong ví dụ mã sau:
 
 ```csharp
 bool featureFlag = true;
 ```
 
-You can also evaluate the flag's state based on certain rules:
+Bạn cũng có thể đánh giá trạng thái của cờ dựa trên các quy tắc nhất định:
 
 ```csharp
 bool featureFlag = isBetaUser();
 ```
 
-You can extend the conditional to set application behavior for either state:
+Bạn có thể mở rộng điều kiện để đặt hành vi ứng dụng cho một trong hai trạng thái:
 
 ```csharp
 if (featureFlag) {
@@ -146,13 +146,13 @@ if (featureFlag) {
 }
 ```
 
-#### Feature flag declaration
+#### Khai báo cờ tính năng
 
-Each feature flag has two parts: a name and a list of one or more filters that are used to evaluate if a feature's state is on (that is, when its value is `True`). A filter defines a use case for when a feature should be turned on.
+Mỗi cờ tính năng có hai phần: một tên và một danh sách một hoặc nhiều bộ lọc được sử dụng để đánh giá xem trạng thái của một tính năng có đang bật hay không (nghĩa là, khi giá trị của nó là `True`). Một bộ lọc định nghĩa một trường hợp sử dụng khi một tính năng nên được bật.
 
-When a feature flag has multiple filters, the filter list is traversed in order until one of the filters determines the feature should be enabled. At that point, the feature flag is _on_, and any remaining filter results are skipped. If no filter indicates the feature should be enabled, the feature flag is _off_.
+Khi một cờ tính năng có nhiều bộ lọc, danh sách bộ lọc được duyệt theo thứ tự cho đến khi một trong các bộ lọc xác định tính năng nên được bật. Tại thời điểm đó, cờ tính năng là _bật_, và bất kỳ kết quả bộ lọc còn lại nào cũng bị bỏ qua. Nếu không có bộ lọc nào chỉ ra rằng tính năng nên được bật, cờ tính năng là _tắt_.
 
-The feature manager supports _appsettings.json_ as a configuration source for feature flags. The following example shows how to set up feature flags in a JSON file:
+Trình quản lý tính năng hỗ trợ _appsettings.json_ làm nguồn cấu hình cho các cờ tính năng. Ví dụ sau đây cho thấy cách thiết lập các cờ tính năng trong một tệp JSON:
 
 ```jsonc
 "FeatureManagement": {
@@ -171,53 +171,53 @@ The feature manager supports _appsettings.json_ as a configuration source for fe
 }
 ```
 
-#### Feature flag repository
+#### Kho lưu trữ cờ tính năng
 
-To use feature flags effectively, you need to externalize all the feature flags used in an application. This approach allows you to change feature flag states without modifying and redeploying the application itself.
+Để sử dụng các cờ tính năng một cách hiệu quả, bạn cần phải bên ngoài hóa tất cả các cờ tính năng được sử dụng trong một ứng dụng. Cách tiếp cận này cho phép bạn thay đổi trạng thái cờ tính năng mà không cần sửa đổi và triển khai lại chính ứng dụng đó.
 
-Azure App Configuration is designed to be a centralized repository for feature flags. You can use it to define different kinds of feature flags and manipulate their states quickly and confidently. You can then use the App Configuration libraries for various programming language frameworks to easily access these feature flags from your application.
+Azure App Configuration được thiết kế để trở thành một kho lưu trữ tập trung cho các cờ tính năng. Bạn có thể sử dụng nó để định nghĩa các loại cờ tính năng khác nhau và thao tác trạng thái của chúng một cách nhanh chóng và tự tin. Sau đó, bạn có thể sử dụng các thư viện App Configuration cho các framework ngôn ngữ lập trình khác nhau để dễ dàng truy cập các cờ tính năng này từ ứng dụng của bạn.
 
-### Secure app configuration data
+### Bảo mật dữ liệu cấu hình ứng dụng
 
-#### Encrypt configuration data by using customer-managed keys
+#### Mã hóa dữ liệu cấu hình bằng cách sử dụng các khóa do khách hàng quản lý
 
-Azure App Configuration encrypts sensitive information at rest using a 256-bit AES encryption key provided by Microsoft. Every App Configuration instance has its own encryption key managed by the service and used to encrypt sensitive information. Sensitive information includes the values found in key-value pairs. When customer-managed key capability is enabled, App Configuration uses a managed identity assigned to the App Configuration instance to authenticate with Microsoft Entra ID. The managed identity then calls Azure Key Vault and wraps the App Configuration instance's encryption key. The wrapped encryption key is then stored and the unwrapped encryption key is cached within App Configuration for one hour. App Configuration refreshes the unwrapped version of the App Configuration instance's encryption key hourly. This ensures availability under normal operating conditions.
+Azure App Configuration mã hóa thông tin nhạy cảm khi nghỉ bằng cách sử dụng khóa mã hóa AES 256-bit do Microsoft cung cấp. Mỗi phiên bản App Configuration có khóa mã hóa riêng do dịch vụ quản lý và được sử dụng để mã hóa thông tin nhạy cảm. Thông tin nhạy cảm bao gồm các giá trị được tìm thấy trong các cặp khóa-giá trị. Khi khả năng khóa do khách hàng quản lý được bật, App Configuration sử dụng một danh tính được quản lý được gán cho phiên bản App Configuration để xác thực với Microsoft Entra ID. Danh tính được quản lý sau đó gọi Azure Key Vault và bao bọc khóa mã hóa của phiên bản App Configuration. Khóa mã hóa được bao bọc sau đó được lưu trữ và khóa mã hóa không được bao bọc được lưu vào bộ nhớ đệm trong App Configuration trong một giờ. App Configuration làm mới phiên bản không được bao bọc của khóa mã hóa của phiên bản App Configuration hàng giờ. Điều này đảm bảo tính khả dụng trong điều kiện hoạt động bình thường.
 
-##### Enable customer-managed key capability
+##### Bật khả năng khóa do khách hàng quản lý
 
-The following components are required to successfully enable the customer-managed key capability for Azure App Configuration:
+Các thành phần sau đây là cần thiết để bật thành công khả năng khóa do khách hàng quản lý cho Azure App Configuration:
 
-- Standard tier Azure App Configuration instance
-- Azure Key Vault with soft-delete and purge-protection features enabled
-- An RSA or RSA-HSM key within the Key Vault: The key must not be expired, it must be enabled, and it must have both wrap and unwrap capabilities enabled
+- Phiên bản Azure App Configuration bậc Standard
+- Azure Key Vault với các tính năng soft-delete và purge-protection được bật
+- Một khóa RSA hoặc RSA-HSM trong Key Vault: Khóa không được hết hạn, phải được bật và phải có cả khả năng wrap và unwrap được bật
 
-Once these resources are configured, two steps remain to allow Azure App Configuration to use the Key Vault key:
+Sau khi các tài nguyên này được định cấu hình, còn lại hai bước để cho phép Azure App Configuration sử dụng khóa Key Vault:
 
-- Assign a managed identity to the Azure App Configuration instance
-- Grant the identity `GET`, `WRAP`, and `UNWRAP` permissions in the target Key Vault's access policy.
+- Gán một danh tính được quản lý cho phiên bản Azure App Configuration
+- Cấp quyền `GET`, `WRAP`, và `UNWRAP` cho danh tính trong chính sách truy cập của Key Vault mục tiêu.
 
-#### Use private endpoints for Azure App Configuration
+#### Sử dụng các điểm cuối riêng tư cho Azure App Configuration
 
-You can use private endpoints for Azure App Configuration to allow clients on a virtual network to securely access data over a private link. The private endpoint uses an IP address from the virtual network address space for your App Configuration store. Network traffic between the clients on the virtual network and the App Configuration store traverses over the virtual network using a private link on the Microsoft backbone network, eliminating exposure to the public internet.
+Bạn có thể sử dụng các điểm cuối riêng tư cho Azure App Configuration để cho phép các máy khách trên một mạng ảo truy cập dữ liệu một cách an toàn qua một liên kết riêng. Điểm cuối riêng tư sử dụng một địa chỉ IP từ không gian địa chỉ mạng ảo cho kho App Configuration của bạn. Lưu lượng mạng giữa các máy khách trên mạng ảo và kho App Configuration đi qua mạng ảo bằng cách sử dụng một liên kết riêng trên mạng xương sống của Microsoft, loại bỏ việc tiếp xúc với internet công cộng.
 
-Using private endpoints for your App Configuration store enables you to:
+Việc sử dụng các điểm cuối riêng tư cho kho App Configuration của bạn cho phép bạn:
 
-- Secure your application configuration details by configuring the firewall to block all connections to App Configuration on the public endpoint.
-- Increase security for the virtual network ensuring data doesn't escape.
-- Securely connect to the App Configuration store from on-premises networks that connect to the virtual network using VPN or ExpressRoutes with private-peering.
+- Bảo mật chi tiết cấu hình ứng dụng của bạn bằng cách định cấu hình tường lửa để chặn tất cả các kết nối đến App Configuration trên điểm cuối công cộng.
+- Tăng cường bảo mật cho mạng ảo đảm bảo dữ liệu không thoát ra ngoài.
+- Kết nối an toàn đến kho App Configuration từ các mạng tại chỗ kết nối với mạng ảo bằng VPN hoặc ExpressRoutes với private-peering.
 
-#### Managed identities
+#### Danh tính được quản lý
 
-A managed identity from Microsoft Entra ID allows Azure App Configuration to easily access other Microsoft Entra ID-protected resources, such as Azure Key Vault. The identity is managed by the Azure platform. It doesn't require you to provision or rotate any secrets.
+Một danh tính được quản lý từ Microsoft Entra ID cho phép Azure App Configuration dễ dàng truy cập các tài nguyên được bảo vệ khác của Microsoft Entra ID, chẳng hạn như Azure Key Vault. Danh tính được quản lý bởi nền tảng Azure. Nó không yêu cầu bạn phải cung cấp hoặc xoay vòng bất kỳ bí mật nào.
 
-Your application can be granted two types of identities:
+Ứng dụng của bạn có thể được cấp hai loại danh tính:
 
-- A **system-assigned identity** is tied to your configuration store. It's deleted if your configuration store is deleted. A configuration store can only have one system-assigned identity.
-- A **user-assigned identity** is a standalone Azure resource that can be assigned to your configuration store. A configuration store can have multiple user-assigned identities.
+- Một **danh tính do hệ thống gán** được gắn với kho cấu hình của bạn. Nó sẽ bị xóa nếu kho cấu hình của bạn bị xóa. Một kho cấu hình chỉ có thể có một danh tính do hệ thống gán.
+- Một **danh tính do người dùng gán** là một tài nguyên Azure độc lập có thể được gán cho kho cấu hình của bạn. Một kho cấu hình có thể có nhiều danh tính do người dùng gán.
 
-##### Add a system-assigned identity
+##### Thêm một danh tính do hệ thống gán
 
-To set up a managed identity using the Azure CLI, use the `az appconfig identity assign` command against an existing configuration store. The following Azure CLI example creates a system-assigned identity for an Azure App Configuration store named `myTestAppConfigStore`.
+Để thiết lập một danh tính được quản lý bằng Azure CLI, hãy sử dụng lệnh `az appconfig identity assign` đối với một kho cấu hình hiện có. Ví dụ Azure CLI sau đây tạo một danh tính do hệ thống gán cho một kho Azure App Configuration có tên `myTestAppConfigStore`.
 
 ```sh
 az appconfig identity assign \
@@ -225,17 +225,17 @@ az appconfig identity assign \
     --resource-group myResourceGroup
 ```
 
-##### Add a user-assigned identity
+##### Thêm một danh tính do người dùng gán
 
-Creating an App Configuration store with a user-assigned identity requires that you create the identity and then assign its resource identifier to your store. The following Azure CLI examples create a user-assigned identity called `myUserAssignedIdentity` and assign it to an Azure App Configuration store named `myTestAppConfigStore`.
+Việc tạo một kho App Configuration với một danh tính do người dùng gán yêu cầu bạn tạo danh tính và sau đó gán định danh tài nguyên của nó cho kho của bạn. Các ví dụ Azure CLI sau đây tạo một danh tính do người dùng gán có tên `myUserAssignedIdentity` và gán nó cho một kho Azure App Configuration có tên `myTestAppConfigStore`.
 
-Create an identity using the `az identity create` command:
+Tạo một danh tính bằng lệnh `az identity create`:
 
 ```sh
 az identity create --resource-group myResourceGroup --name myUserAssignedIdentity
 ```
 
-Assign the new user-assigned identity to the `myTestAppConfigStore` configuration store:
+Gán danh tính do người dùng gán mới cho kho cấu hình `myTestAppConfigStore`:
 
 ```sh
 az appconfig identity assign --name myTestAppConfigStore \

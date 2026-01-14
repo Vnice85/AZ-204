@@ -1,38 +1,38 @@
-# Explore Azure Queue Storage
+# Khám phá Azure Queue Storage
 
-Azure Queue Storage is a service for storing large numbers of messages. You access messages from anywhere in the world via authenticated calls using HTTP or HTTPS. A queue message can be up to 64 KB in size. A queue may contain millions of messages, up to the total capacity limit of a storage account. Queues are commonly used to create a backlog of work to process asynchronously.
+Azure Queue Storage là một dịch vụ để lưu trữ một số lượng lớn thông điệp. Bạn truy cập thông điệp từ bất cứ đâu trên thế giới thông qua các cuộc gọi được xác thực bằng HTTP hoặc HTTPS. Một thông điệp hàng đợi có thể có kích thước lên đến 64 KB. Một hàng đợi có thể chứa hàng triệu thông điệp, lên đến giới hạn tổng dung lượng của một tài khoản lưu trữ. Hàng đợi thường được sử dụng để tạo một danh sách công việc tồn đọng để xử lý không đồng bộ.
 
-The Queue service contains the following components:
+Dịch vụ hàng đợi chứa các thành phần sau:
 
 ![Image showing components of the queue service](https://learn.microsoft.com/en-us/training/wwl-azure/discover-azure-message-queue/media/queue-storage-service-components.png)
 
-- **URL format**: Queues are addressable using the URL format `https://<storage account>.queue.core.windows.net/<queue>`. For example, the following URL addresses a queue in the diagram above `https://myaccount.queue.core.windows.net/images-to-download`
-- **Storage account**: All access to Azure Storage is done through a storage account.
-- **Queue**: A queue contains a set of messages. All messages must be in a queue. The queue name must be all lowercase.
-- **Message**: A message, in any format, of up to 64 KB. For version 2017-07-29 or later, the maximum time-to-live can be any positive number, or -1 indicating that the message doesn't expire. If this parameter is omitted, the default time-to-live is seven days.
+- **Định dạng URL**: Các hàng đợi có thể định địa chỉ bằng cách sử dụng định dạng URL `https://<tài khoản lưu trữ>.queue.core.windows.net/<hàng đợi>`. Ví dụ, URL sau định địa chỉ một hàng đợi trong sơ đồ trên `https://myaccount.queue.core.windows.net/images-to-download`
+- **Tài khoản lưu trữ**: Tất cả quyền truy cập vào Azure Storage được thực hiện thông qua một tài khoản lưu trữ.
+- **Hàng đợi**: Một hàng đợi chứa một tập hợp các thông điệp. Tất cả các thông điệp phải nằm trong một hàng đợi. Tên hàng đợi phải là tất cả chữ thường.
+- **Thông điệp**: Một thông điệp, ở bất kỳ định dạng nào, có kích thước lên đến 64 KB. Đối với phiên bản 2017-07-29 trở lên, thời gian tồn tại tối đa có thể là bất kỳ số dương nào, hoặc -1 cho biết thông điệp không hết hạn. Nếu tham số này bị bỏ qua, thời gian tồn tại mặc định là bảy ngày.
 
-## Create and manage Azure Queue Storage and messages by using .NET
+## Tạo và quản lý Azure Queue Storage và các thông điệp bằng cách sử dụng .NET
 
-In this unit we're covering how to create queues and manage messages in Azure Queue Storage by showing code snippets from a .NET project.
+Trong đơn vị này, chúng tôi sẽ đề cập đến cách tạo hàng đợi và quản lý thông điệp trong Azure Queue Storage bằng cách hiển thị các đoạn mã từ một dự án .NET.
 
-The code examples rely on the following NuGet packages:
+Các ví dụ mã dựa vào các gói NuGet sau:
 
-- [Azure.Core library for .NET](https://www.nuget.org/packages/azure.core/): This package provides shared primitives, abstractions, and helpers for modern .NET Azure SDK client libraries.
-- [Azure.Storage.Common client library for .NET](https://www.nuget.org/packages/azure.storage.common/): This package provides infrastructure shared by the other Azure Storage client libraries.
-- [Azure.Storage.Queues client library for .NET](https://www.nuget.org/packages/azure.storage.queues/): This package enables working with Azure Queue Storage for storing messages that accessed by a client.
-- [System.Configuration.ConfigurationManager library for .NET](https://www.nuget.org/packages/system.configuration.configurationmanager/): This package provides access to configuration files for client applications.
+- [Thư viện Azure.Core cho .NET](https://www.nuget.org/packages/azure.core/): Gói này cung cấp các nguyên thủy, trừu tượng và các hàm trợ giúp được chia sẻ cho các thư viện máy khách Azure SDK .NET hiện đại.
+- [Thư viện máy khách Azure.Storage.Common cho .NET](https://www.nuget.com/packages/azure.storage.common/): Gói này cung cấp cơ sở hạ tầng được chia sẻ bởi các thư viện máy khách Azure Storage khác.
+- [Thư viện máy khách Azure.Storage.Queues cho .NET](https://www.nuget.com/packages/azure.storage.queues/): Gói này cho phép làm việc với Azure Queue Storage để lưu trữ các thông điệp được truy cập bởi một máy khách.
+- [Thư viện System.Configuration.ConfigurationManager cho .NET](https://www.nuget.org/packages/system.configuration.configurationmanager/): Gói này cung cấp quyền truy cập vào các tệp cấu hình cho các ứng dụng máy khách.
 
-### Create the Queue service client
+### Tạo máy khách dịch vụ hàng đợi
 
-The `QueueClient` class enables you to retrieve queues stored in Queue storage. Here's one way to create the service client:
+Lớp `QueueClient` cho phép bạn truy xuất các hàng đợi được lưu trữ trong Queue storage. Dưới đây là một cách để tạo máy khách dịch vụ:
 
 ```csharp
 QueueClient queueClient = new QueueClient(connectionString, queueName);
 ```
 
-### Create a queue
+### Tạo một hàng đợi
 
-This example shows how to create a queue if it doesn't already exist:
+Ví dụ này cho thấy cách tạo một hàng đợi nếu nó chưa tồn tại:
 
 ```csharp
 // Get the connection string from app settings
@@ -45,9 +45,9 @@ QueueClient queueClient = new QueueClient(connectionString, queueName);
 queueClient.CreateIfNotExists();
 ```
 
-### Insert a message into a queue
+### Chèn một thông điệp vào một hàng đợi
 
-To insert a message into an existing queue, call the `SendMessage` method. A message can be either a string (in UTF-8 format) or a byte array. The following code creates a queue (if it doesn't exist) and inserts a message:
+Để chèn một thông điệp vào một hàng đợi hiện có, hãy gọi phương thức `SendMessage`. Một thông điệp có thể là một chuỗi (ở định dạng UTF-8) hoặc một mảng byte. Đoạn mã sau tạo một hàng đợi (nếu nó chưa tồn tại) và chèn một thông điệp:
 
 ```csharp
 // Get the connection string from app settings
@@ -66,9 +66,9 @@ if (queueClient.Exists())
 }
 ```
 
-### Peek at the next message
+### Xem trước thông điệp tiếp theo
 
-You can peek at the messages in the queue without removing them from the queue by calling the `PeekMessages` method. If you don't pass a value for the `maxMessages` parameter, the default is to peek at one message.
+Bạn có thể xem trước các thông điệp trong hàng đợi mà không cần xóa chúng khỏi hàng đợi bằng cách gọi phương thức `PeekMessages`. Nếu bạn không truyền giá trị cho tham số `maxMessages`, mặc định là xem trước một thông điệp.
 
 ```csharp
 // Get the connection string from app settings
@@ -84,9 +84,9 @@ if (queueClient.Exists())
 }
 ```
 
-### Change the contents of a queued message
+### Thay đổi nội dung của một thông điệp trong hàng đợi
 
-You can change the contents of a message in-place in the queue. If the message represents a work task, you could use this feature to update the status of the work task. The following code updates the queue message with new contents, and sets the visibility timeout to extend another 60 seconds. This saves the state of work associated with the message, and gives the client another minute to continue working on the message.
+Bạn có thể thay đổi nội dung của một thông điệp ngay tại chỗ trong hàng đợi. Nếu thông điệp đại diện cho một tác vụ công việc, bạn có thể sử dụng tính năng này để cập nhật trạng thái của tác vụ công việc. Đoạn mã sau cập nhật thông điệp hàng đợi với nội dung mới và đặt thời gian chờ hiển thị để kéo dài thêm 60 giây. Điều này lưu trữ trạng thái công việc liên quan đến thông điệp và cho máy khách thêm một phút để tiếp tục làm việc trên thông điệp.
 
 ```csharp
 // Get the connection string from app settings
@@ -110,9 +110,9 @@ if (queueClient.Exists())
 }
 ```
 
-### Dequeue the next message
+### Loại bỏ thông điệp tiếp theo khỏi hàng đợi
 
-Dequeue a message from a queue in two steps. When you call `ReceiveMessages`, you get the next message in a queue. A message returned from `ReceiveMessages` becomes invisible to any other code reading messages from this queue. By default, this message stays invisible for 30 seconds. To finish removing the message from the queue, you must also call `DeleteMessage`. This two-step process of removing a message assures that if your code fails to process a message due to hardware or software failure, another instance of your code can get the same message and try again. Your code calls `DeleteMessage` right after the message has been processed.
+Loại bỏ một thông điệp khỏi hàng đợi trong hai bước. Khi bạn gọi `ReceiveMessages`, bạn nhận được thông điệp tiếp theo trong một hàng đợi. Một thông điệp được trả về từ `ReceiveMessages` trở nên vô hình đối với bất kỳ mã nào khác đọc thông điệp từ hàng đợi này. Theo mặc định, thông điệp này vẫn vô hình trong 30 giây. Để hoàn tất việc xóa thông điệp khỏi hàng đợi, bạn cũng phải gọi `DeleteMessage`. Quá trình xóa thông điệp hai bước này đảm bảo rằng nếu mã của bạn không xử lý được thông điệp do lỗi phần cứng hoặc phần mềm, một phiên bản khác của mã của bạn có thể nhận được cùng một thông điệp và thử lại. Mã của bạn gọi `DeleteMessage` ngay sau khi thông điệp đã được xử lý.
 
 ```csharp
 // Get the connection string from app settings
@@ -135,9 +135,9 @@ if (queueClient.Exists())
 }
 ```
 
-### Get the queue length
+### Lấy độ dài hàng đợi
 
-You can get an estimate of the number of messages in a queue. The `GetProperties` method returns queue properties including the message count. The `ApproximateMessagesCount` property contains the approximate number of messages in the queue. This number isn't lower than the actual number of messages in the queue, but could be higher.
+Bạn có thể ước tính số lượng thông điệp trong một hàng đợi. Phương thức `GetProperties` trả về các thuộc tính hàng đợi bao gồm số lượng thông điệp. Thuộc tính `ApproximateMessagesCount` chứa số lượng thông điệp gần đúng trong hàng đợi. Con số này không thấp hơn số lượng thông điệp thực tế trong hàng đợi, nhưng có thể cao hơn.
 
 ```csharp
 /// Instantiate a QueueClient which will be used to manipulate the queue
@@ -156,9 +156,9 @@ if (queueClient.Exists())
 }
 ```
 
-### Delete a queue
+### Xóa một hàng đợi
 
-To delete a queue and all the messages contained in it, call the `Delete` method on the queue object.
+Để xóa một hàng đợi và tất cả các thông điệp chứa trong đó, hãy gọi phương thức `Delete` trên đối tượng hàng đợi.
 
 ```csharp
 /// Get the connection string from app settings

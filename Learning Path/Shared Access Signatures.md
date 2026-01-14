@@ -1,95 +1,95 @@
-# Implement shared access signatures
+# Triển khai shared access signatures
 
-A shared access signature (SAS) is a URI that grants restricted access rights to Azure Storage resources. You can provide a shared access signature to clients that you want to grant delegate access to certain storage account resources.
+Shared access signature (SAS) là một URI cấp quyền truy cập bị hạn chế vào các tài nguyên Azure Storage. Bạn có thể cung cấp shared access signature cho các máy khách mà bạn muốn cấp quyền truy cập ủy quyền vào một số tài nguyên tài khoản lưu trữ nhất định.
 
-## Discover shared access signatures
+## Khám phá shared access signatures
 
-A shared access signature (SAS) is a signed URI that points to one or more storage resources and includes a token that contains a special set of query parameters. The token indicates how the resources may be accessed by the client. One of the query parameters, the signature, is constructed from the SAS parameters and signed with the key that was used to create the SAS. This signature is used by Azure Storage to authorize access to the storage resource.
+Shared access signature (SAS) là một URI đã ký trỏ đến một hoặc nhiều tài nguyên lưu trữ và bao gồm một mã thông báo chứa một tập hợp các tham số truy vấn đặc biệt. Mã thông báo cho biết cách tài nguyên có thể được truy cập bởi máy khách. Một trong các tham số truy vấn, chữ ký, được xây dựng từ các tham số SAS và được ký bằng khóa được sử dụng để tạo SAS. Chữ ký này được Azure Storage sử dụng để ủy quyền truy cập vào tài nguyên lưu trữ.
 
-### Types of shared access signatures
+### Các loại shared access signatures
 
-Azure Storage supports three types of shared access signatures:
+Azure Storage hỗ trợ ba loại shared access signatures:
 
-- **User delegation SAS**: A user delegation SAS is secured with Microsoft Entra credentials and also by the permissions specified for the SAS. A user delegation SAS applies to Blob storage only.
-- **Service SAS**: A service SAS is secured with the storage account key. A service SAS delegates access to a resource in the following Azure Storage services: Blob storage, Queue storage, Table storage, or Azure Files.
-- **Account SAS**: An account SAS is secured with the storage account key. An account SAS delegates access to resources in one or more of the storage services. All of the operations available via a service or user delegation SAS are also available via an account SAS.
+- **User delegation SAS**: User delegation SAS được bảo mật bằng thông tin xác thực Microsoft Entra và cả bằng các quyền được chỉ định cho SAS. User delegation SAS chỉ áp dụng cho Blob storage.
+- **Service SAS**: Service SAS được bảo mật bằng khóa tài khoản lưu trữ. Service SAS ủy quyền truy cập vào một tài nguyên trong các dịch vụ Azure Storage sau: Blob storage, Queue storage, Table storage hoặc Azure Files.
+- **Account SAS**: Account SAS được bảo mật bằng khóa tài khoản lưu trữ. Account SAS ủy quyền truy cập vào các tài nguyên trong một hoặc nhiều dịch vụ lưu trữ. Tất cả các hoạt động có sẵn thông qua service hoặc user delegation SAS cũng có sẵn thông qua account SAS.
 
-:information_source: Microsoft recommends that you use Microsoft Entra credentials when possible as a security best practice, rather than using the account key, which can be more easily compromised. When your application design requires shared access signatures for access to Blob storage, use Microsoft Entra credentials to create a user delegation SAS when possible for superior security
+:information_source: Microsoft khuyến nghị bạn sử dụng thông tin xác thực Microsoft Entra khi có thể như một thực tiễn bảo mật tốt nhất, thay vì sử dụng khóa tài khoản, có thể dễ bị xâm phạm hơn. Khi thiết kế ứng dụng của bạn yêu cầu shared access signatures để truy cập Blob storage, hãy sử dụng thông tin xác thực Microsoft Entra để tạo user delegation SAS khi có thể để có bảo mật vượt trội.
 
-### How shared access signatures work
+### Cách thức hoạt động của shared access signatures
 
-When you use a SAS to access data stored in Azure Storage, you need two components. The first is a URI to the resource you want to access. The second part is a SAS token that you've created to authorize access to that resource.
+Khi bạn sử dụng SAS để truy cập dữ liệu được lưu trữ trong Azure Storage, bạn cần hai thành phần. Đầu tiên là một URI đến tài nguyên bạn muốn truy cập. Phần thứ hai là một mã thông báo SAS mà bạn đã tạo để ủy quyền truy cập vào tài nguyên đó.
 
-In a single URI, such as `https://medicalrecords.blob.core.windows.net/patient-images/patient-116139-nq8z7f.jpg?sp=r&st=2020-01-20T11:42:32Z&se=2020-01-20T19:42:32Z&spr=https&sv=2019-02-02&sr=b&sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D`, you can separate the URI from the SAS token as follows:
+Trong một URI duy nhất, chẳng hạn như `https://medicalrecords.blob.core.windows.net/patient-images/patient-116139-nq8z7f.jpg?sp=r&st=2020-01-20T11:42:32Z&se=2020-01-20T19:42:32Z&spr=https&sv=2019-02-02&sr=b&sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D`, bạn có thể tách URI khỏi mã thông báo SAS như sau:
 
 - **URI**: `https://medicalrecords.blob.core.windows.net/patient-images/patient-116139-nq8z7f.jpg?`
-- **SAS token**: `sp=r&st=2020-01-20T11:42:32Z&se=2020-01-20T19:42:32Z&spr=https&sv=2019-02-02&sr=b&sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D`
+- **Mã thông báo SAS**: `sp=r&st=2020-01-20T11:42:32Z&se=2020-01-20T19:42:32Z&spr=https&sv=2019-02-02&sr=b&sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D`
 
-The SAS token itself is made up of several components.
+Mã thông báo SAS tự nó được tạo thành từ nhiều thành phần.
 
-| Component                                            | Description                                                                                                                                                                                                    |
+| Thành phần                                            | Mô tả                                                                                                                                                                                                    |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sp=r                                                 | Controls the access rights. The values can be a for add, c for create, d for delete, l for list, r for read, or w for write. This example is read only. The example sp=acdlrw grants all the available rights. |
-| st=2020-01-20T11:42:32Z                              | The date and time when access starts.                                                                                                                                                                          |
-| se=2020-01-20T19:42:32Z                              | The date and time when access ends. This example grants eight hours of access.                                                                                                                                 |
-| sv=2019-02-02                                        | The version of the storage API to use.                                                                                                                                                                         |
-| sr=b                                                 | The kind of storage being accessed. In this example, b is for blob.                                                                                                                                            |
-| sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D | The cryptographic signature.                                                                                                                                                                                   |
+| sp=r                                                 | Kiểm soát quyền truy cập. Các giá trị có thể là a để thêm, c để tạo, d để xóa, l để liệt kê, r để đọc, hoặc w để ghi. Ví dụ này là chỉ đọc. Ví dụ sp=acdlrw cấp tất cả các quyền có sẵn. |
+| st=2020-01-20T11:42:32Z                              | Ngày và giờ khi quyền truy cập bắt đầu.                                                                                                                                                                          |
+| se=2020-01-20T19:42:32Z                              | Ngày và giờ khi quyền truy cập kết thúc. Ví dụ này cấp tám giờ truy cập.                                                                                                                                 |
+| sv=2019-02-02                                        | Phiên bản của API lưu trữ để sử dụng.                                                                                                                                                                         |
+| sr=b                                                 | Loại lưu trữ đang được truy cập. Trong ví dụ này, b là cho blob.                                                                                                                                            |
+| sig=SrW1HZ5Nb6MbRzTbXCaPm%2BJiSEn15tC91Y4umMPwVZs%3D | Chữ ký mã hóa.                                                                                                                                                                                   |
 
-### Best practices
+### Các phương pháp hay nhất
 
-To reduce the potential risks of using a SAS, Microsoft provides some guidance:
+Để giảm thiểu các rủi ro tiềm ẩn khi sử dụng SAS, Microsoft cung cấp một số hướng dẫn:
 
-- To securely distribute a SAS and prevent man-in-the-middle attacks, always use HTTPS.
-- The most secure SAS is a user delegation SAS. Use it wherever possible because it removes the need to store your storage account key in code. You must use Microsoft Entra ID to manage credentials. This option might not be possible for your solution.
-- Try to set your expiration time to the smallest useful value. If a SAS key becomes compromised, it can be exploited for only a short time.
-- Apply the rule of minimum-required privileges. Only grant the access that's required. For example, in your app, read-only access is sufficient.
-- There are some situations where a SAS isn't the correct solution. When there's an unacceptable risk of using a SAS, create a middle-tier service to manage users and their access to storage.
+- Để phân phối SAS một cách an toàn và ngăn chặn các cuộc tấn công trung gian (man-in-the-middle attacks), hãy luôn sử dụng HTTPS.
+- SAS an toàn nhất là user delegation SAS. Hãy sử dụng nó bất cứ khi nào có thể vì nó loại bỏ nhu cầu lưu trữ khóa tài khoản lưu trữ của bạn trong mã. Bạn phải sử dụng Microsoft Entra ID để quản lý thông tin xác thực. Tùy chọn này có thể không khả thi cho giải pháp của bạn.
+- Cố gắng đặt thời gian hết hạn của bạn thành giá trị hữu ích nhỏ nhất. Nếu khóa SAS bị xâm phạm, nó chỉ có thể bị khai thác trong một thời gian ngắn.
+- Áp dụng quy tắc về các đặc quyền tối thiểu cần thiết. Chỉ cấp quyền truy cập cần thiết. Ví dụ, trong ứng dụng của bạn, quyền truy cập chỉ đọc là đủ.
+- Có một số tình huống mà SAS không phải là giải pháp đúng. Khi có một rủi ro không thể chấp nhận được khi sử dụng SAS, hãy tạo một dịch vụ tầng giữa để quản lý người dùng và quyền truy cập của họ vào bộ nhớ.
 
-## Choose when to use shared access signatures
+## Chọn thời điểm sử dụng shared access signatures
 
-Use a SAS when you want to provide secure access to resources in your storage account to any client who doesn't otherwise have permissions to those resources.
+Sử dụng SAS khi bạn muốn cung cấp quyền truy cập an toàn vào các tài nguyên trong tài khoản lưu trữ của mình cho bất kỳ máy khách nào không có quyền đối với các tài nguyên đó.
 
-A common scenario where a SAS is useful is a service where users read and write their own data to your storage account. In a scenario where a storage account stores user data, there are two typical design patterns:
+Một kịch bản phổ biến mà SAS hữu ích là một dịch vụ nơi người dùng đọc và ghi dữ liệu của riêng họ vào tài khoản lưu trữ của bạn. Trong một kịch bản mà tài khoản lưu trữ lưu trữ dữ liệu người dùng, có hai mẫu thiết kế điển hình:
 
-- Clients upload and download data via a front-end proxy service, which performs authentication. This front-end proxy service has the advantage of allowing validation of business rules, but for large amounts of data or high-volume transactions, creating a service that can scale to match demand may be expensive or difficult.
+- Máy khách tải lên và tải xuống dữ liệu thông qua một dịch vụ proxy front-end, dịch vụ này thực hiện xác thực. Dịch vụ proxy front-end này có lợi thế là cho phép xác thực các quy tắc nghiệp vụ, nhưng đối với lượng lớn dữ liệu hoặc giao dịch khối lượng cao, việc tạo một dịch vụ có thể mở rộng quy mô để đáp ứng nhu cầu có thể tốn kém hoặc khó khăn.
 
   ![Scenario diagram: Front-end proxy service](https://learn.microsoft.com/en-us/training/wwl-azure/implement-shared-access-signatures/media/storage-proxy-service.png)
 
-- A lightweight service authenticates the client as needed and then generates a SAS. Once the client application receives the SAS, they can access storage account resources directly with the permissions defined by the SAS and for the interval allowed by the SAS. The SAS mitigates the need for routing all data through the front-end proxy service.
+- Một dịch vụ nhẹ xác thực máy khách khi cần thiết và sau đó tạo một SAS. Khi ứng dụng máy khách nhận được SAS, họ có thể truy cập trực tiếp các tài nguyên tài khoản lưu trữ với các quyền được định nghĩa bởi SAS và trong khoảng thời gian được SAS cho phép. SAS giảm thiểu nhu cầu định tuyến tất cả dữ liệu thông qua dịch vụ proxy front-end.
 
   ![Scenario diagram: SAS provider service](https://learn.microsoft.com/en-us/training/wwl-azure/implement-shared-access-signatures/media/storage-provider-service.png)
 
-Many real-world services may use a hybrid of these two approaches. For example, some data might be processed and validated via the front-end proxy, while other data is saved and/or read directly using SAS.
+Nhiều dịch vụ trong thế giới thực có thể sử dụng một sự kết hợp giữa hai cách tiếp cận này. Ví dụ, một số dữ liệu có thể được xử lý và xác thực thông qua proxy front-end, trong khi dữ liệu khác được lưu và/hoặc đọc trực tiếp bằng SAS.
 
-Additionally, a SAS is required to authorize access to the source object in a copy operation in certain scenarios:
+Ngoài ra, SAS là bắt buộc để ủy quyền truy cập vào đối tượng nguồn trong một hoạt động sao chép trong một số kịch bản:
 
-- When you copy a blob to another blob that resides in a different storage account, you must use a SAS to authorize access to the source blob. You can optionally use a SAS to authorize access to the destination blob as well.
+- Khi bạn sao chép một blob sang một blob khác nằm trong một tài khoản lưu trữ khác, bạn phải sử dụng SAS để ủy quyền truy cập vào blob nguồn. Bạn có thể tùy chọn sử dụng SAS để ủy quyền truy cập vào blob đích.
 
-- When you copy a file to another file that resides in a different storage account, you must use a SAS to authorize access to the source file. You can optionally use a SAS to authorize access to the destination file as well.
+- Khi bạn sao chép một tệp sang một tệp khác nằm trong một tài khoản lưu trữ khác, bạn phải sử dụng SAS để ủy quyền truy cập vào tệp nguồn. Bạn có thể tùy chọn sử dụng SAS để ủy quyền truy cập vào tệp đích.
 
-- When you copy a blob to a file, or a file to a blob, you must use a SAS to authorize access to the source object, even if the source and destination objects reside within the same storage account.
+- Khi bạn sao chép một blob sang một tệp, hoặc một tệp sang một blob, bạn phải sử dụng SAS để ủy quyền truy cập vào đối tượng nguồn, ngay cả khi đối tượng nguồn và đích nằm trong cùng một tài khoản lưu trữ.
 
-## Explore stored access policies
+## Khám phá các chính sách truy cập được lưu trữ
 
-A stored access policy provides an extra level of control over service-level shared access signatures (SAS) on the server side. Establishing a stored access policy groups SAS and provides more restrictions for signatures that are bound by the policy. You can use a stored access policy to change the start time, expiry time, or permissions for a signature, or to revoke it after it has been issued.
+Chính sách truy cập được lưu trữ cung cấp thêm một cấp độ kiểm soát đối với các shared access signatures (SAS) cấp dịch vụ ở phía máy chủ. Việc thiết lập một chính sách truy cập được lưu trữ nhóm các SAS lại và cung cấp nhiều hạn chế hơn cho các chữ ký bị ràng buộc bởi chính sách. Bạn có thể sử dụng chính sách truy cập được lưu trữ để thay đổi thời gian bắt đầu, thời gian hết hạn hoặc quyền cho một chữ ký, hoặc để thu hồi nó sau khi nó đã được cấp.
 
-The following storage resources support stored access policies:
+Các tài nguyên lưu trữ sau đây hỗ trợ các chính sách truy cập được lưu trữ:
 
-- Blob containers
-- File shares
-- Queues
-- Tables
+- Vùng chứa blob
+- Chia sẻ tệp
+- Hàng đợi
+- Bảng
 
-### Creating a stored access policy
+### Tạo một chính sách truy cập được lưu trữ
 
-The access policy for a SAS consists of the start time, expiry time, and permissions for the signature. You can specify all of these parameters on the signature URI and none within the stored access policy; all on the stored access policy and none on the URI; or some combination of the two. However, you can't specify a given parameter on both the SAS token and the stored access policy.
+Chính sách truy cập cho một SAS bao gồm thời gian bắt đầu, thời gian hết hạn và quyền cho chữ ký. Bạn có thể chỉ định tất cả các tham số này trên URI chữ ký và không có tham số nào trong chính sách truy cập được lưu trữ; tất cả trên chính sách truy cập được lưu trữ và không có tham số nào trên URI; hoặc một số kết hợp của hai. Tuy nhiên, bạn không thể chỉ định một tham số đã cho trên cả mã thông báo SAS và chính sách truy cập được lưu trữ.
 
-To create or modify a stored access policy, call the `Set ACL` operation for the resource (see [Set Container ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-container-acl), [Set Queue ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-queue-acl), [Set Table ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-table-acl), or [Set Share ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-share-acl)) with a request body that specifies the terms of the access policy. The body of the request includes a unique signed identifier of your choosing, up to 64 characters in length, and the optional parameters of the access policy, as follows:
+Để tạo hoặc sửa đổi một chính sách truy cập được lưu trữ, hãy gọi hoạt động `Set ACL` cho tài nguyên (xem [Set Container ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-container-acl), [Set Queue ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-queue-acl), [Set Table ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-table-acl), hoặc [Set Share ACL](https://learn.microsoft.com/en-us/rest/api/storageservices/set-share-acl)) với một phần thân yêu cầu chỉ định các điều khoản của chính sách truy cập. Phần thân của yêu cầu bao gồm một định danh đã ký duy nhất do bạn chọn, có độ dài tối đa 64 ký tự và các tham số tùy chọn của chính sách truy cập, như sau:
 
-:information_source: When you establish a stored access policy on a container, table, queue, or share, it may take up to 30 seconds to take effect. During this time requests against a SAS associated with the stored access policy may fail with status code 403 (Forbidden), until the access policy becomes active. Table entity range restrictions (`startpk`, `startrk`, `endpk`, and `endrk`) cannot be specified in a stored access policy.
+:information_source: Khi bạn thiết lập chính sách truy cập được lưu trữ trên một vùng chứa, bảng, hàng đợi hoặc chia sẻ, có thể mất tới 30 giây để có hiệu lực. Trong thời gian này, các yêu cầu chống lại một SAS được liên kết với chính sách truy cập được lưu trữ có thể thất bại với mã trạng thái 403 (Forbidden), cho đến khi chính sách truy cập trở nên hoạt động. Các hạn chế phạm vi thực thể bảng (`startpk`, `startrk`, `endpk`, và `endrk`) không thể được chỉ định trong một chính sách truy cập được lưu trữ.
 
-Following are examples of creating a stored access policy by using C# .NET and the Azure CLI.
+Sau đây là các ví dụ về việc tạo một chính sách truy cập được lưu trữ bằng cách sử dụng C# .NET và Azure CLI.
 
 ```csharp
 BlobSignedIdentifier identifier = new BlobSignedIdentifier
@@ -111,15 +111,17 @@ az storage container policy create \
     --container-name <container name> \
     --start <start time UTC datetime> \
     --expiry <expiry time UTC datetime> \
-    --permissions <(a)dd, (c)reate, (d)elete, (l)ist, (r)ead, or (w)rite> \
+    --permissions <(a)dd, (c)reate, (d)elete, (l)ist, (r)ead, or (w)write> \
     --account-key <storage account key> \
     --account-name <storage account name> \
 ```
 
-### Modifying or revoking a stored access policy
+### Sửa đổi hoặc thu hồi chính sách truy cập được lưu trữ
 
-To modify the parameters of the stored access policy you can call the access control list operation for the resource type to replace the existing policy. For example, if your existing policy grants read and write permissions to a resource, you can modify it to grant only read permissions for all future requests.
+Để sửa đổi các tham số của chính sách truy cập được lưu trữ, bạn có thể gọi hoạt động danh sách kiểm soát truy cập cho loại tài nguyên để thay thế chính sách hiện có. Ví dụ, nếu chính sách hiện có của bạn cấp quyền đọc và ghi vào một tài nguyên, bạn có thể sửa đổi nó để chỉ cấp quyền đọc cho tất cả các yêu cầu trong tương lai.
 
-To revoke a stored access policy you can delete it, rename it by changing the signed identifier, or change the expiry time to a value in the past. Changing the signed identifier breaks the associations between any existing signatures and the stored access policy. Changing the expiry time to a value in the past causes any associated signatures to expire. Deleting or modifying the stored access policy immediately affects all of the SAS associated with it.
+Để thu hồi một chính sách truy cập được lưu trữ, bạn có thể xóa nó, đổi tên nó bằng cách thay đổi định danh đã ký, hoặc thay đổi thời gian hết hạn thành một giá trị trong quá khứ. Việc thay đổi định danh đã ký làm phá vỡ các liên kết giữa bất kỳ chữ ký hiện có nào và chính sách truy cập được lưu trữ. Việc thay đổi thời gian hết hạn thành một giá trị trong quá khứ khiến bất kỳ chữ ký liên quan nào hết hạn. Việc xóa hoặc sửa đổi chính sách truy cập được lưu trữ ngay lập tức ảnh hưởng đến tất cả các SAS liên quan đến nó.
 
-To remove a single access policy, call the resource's `Set ACL` operation, passing in the set of signed identifiers that you wish to maintain on the container. To remove all access policies from the resource, call the `Set ACL` operation with an empty request body.
+Để xóa một chính sách truy cập duy nhất, hãy gọi hoạt động `Set ACL` của tài nguyên, truyền vào tập hợp các định danh đã ký mà bạn muốn duy trì trên container. Để xóa tất cả các chính sách truy cập khỏi tài nguyên, hãy gọi hoạt động `Set ACL` với một phần thân yêu cầu trống.
+
+```

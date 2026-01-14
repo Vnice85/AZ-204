@@ -1,110 +1,110 @@
 # Azure Key Vault
 
-## Implement Azure Key Vault
+## Triển khai Azure Key Vault
 
-Azure Key Vault is a cloud service for securely storing and accessing secrets. A secret is anything that you want to tightly control access to, such as API keys, passwords, certificates, or cryptographic keys.
+Azure Key Vault là một dịch vụ đám mây để lưu trữ và truy cập các bí mật một cách an toàn. Một bí mật là bất cứ điều gì bạn muốn kiểm soát chặt chẽ quyền truy cập, chẳng hạn như khóa API, mật khẩu, chứng chỉ hoặc khóa mã hóa.
 
-### Explore Azure Key Vault
+### Khám phá Azure Key Vault
 
-The Azure Key Vault service supports two types of containers: vaults and managed hardware security module(HSM) pools. Vaults support storing software and HSM-backed keys, secrets, and certificates. Managed HSM pools only support HSM-backed keys.
+Dịch vụ Azure Key Vault hỗ trợ hai loại vùng chứa: vaults và managed hardware security module (HSM) pools. Vaults hỗ trợ lưu trữ các khóa, bí mật và chứng chỉ được hỗ trợ bằng phần mềm và HSM. Managed HSM pools chỉ hỗ trợ các khóa được hỗ trợ bằng HSM.
 
-Azure Key Vault helps solve the following problems:
+Azure Key Vault giúp giải quyết các vấn đề sau:
 
-- **Secrets Management**: Azure Key Vault can be used to Securely store and tightly control access to tokens, passwords, certificates, API keys, and other secrets
+- **Quản lý bí mật**: Azure Key Vault có thể được sử dụng để lưu trữ an toàn và kiểm soát chặt chẽ quyền truy cập vào các mã thông báo, mật khẩu, chứng chỉ, khóa API và các bí mật khác
 
-- **Key Management**: Azure Key Vault can also be used as a Key Management solution. Azure Key Vault makes it easy to create and control the encryption keys used to encrypt your data.
+- **Quản lý khóa**: Azure Key Vault cũng có thể được sử dụng như một giải pháp Quản lý khóa. Azure Key Vault giúp dễ dàng tạo và kiểm soát các khóa mã hóa được sử dụng để mã hóa dữ liệu của bạn.
 
-- **Certificate Management**: Azure Key Vault is also a service that lets you easily provision, manage, and deploy public and private Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificates for use with Azure and your internal connected resources.
+- **Quản lý chứng chỉ**: Azure Key Vault cũng là một dịch vụ cho phép bạn dễ dàng cung cấp, quản lý và triển khai các chứng chỉ SSL/TLS (Secure Sockets Layer/Transport Layer Security) công khai và riêng tư để sử dụng với Azure và các tài nguyên được kết nối nội bộ của bạn.
 
-Azure Key Vault has two service tiers: Standard, which encrypts with a software key, and a Premium tier, which includes hardware security module(HSM)-protected keys. To see a comparison between the Standard and Premium tiers, see the [Azure Key Vault pricing page](https://azure.microsoft.com/pricing/details/key-vault/).
+Azure Key Vault có hai bậc dịch vụ: Standard, mã hóa bằng khóa phần mềm và bậc Premium, bao gồm các khóa được bảo vệ bằng mô-đun bảo mật phần cứng (HSM). Để xem so sánh giữa các bậc Standard và Premium, hãy xem [trang định giá Azure Key Vault](https://azure.microsoft.com/pricing/details/key-vault/).
 
-#### Key benefits of using Azure Key Vault
+#### Lợi ích chính của việc sử dụng Azure Key Vault
 
-- **Centralized application secrets**: Centralizing storage of application secrets in Azure Key Vault allows you to control their distribution. For example, instead of storing the connection string in the app's code you can store it securely in Key Vault. Your applications can securely access the information they need by using URIs. These URIs allow the applications to retrieve specific versions of a secret.
-- **Securely store secrets and keys**: Access to a key vault requires proper authentication and authorization before a caller (user or application) can get access. Authentication is done via Microsoft Entra ID. Authorization may be done via Azure role-based access control (Azure RBAC) or Key Vault access policy. Azure RBAC can be used for both management of the vaults and to access data stored in a vault, while key vault access policy can only be used when attempting to access data stored in a vault. Azure Key Vaults may be either software-protected or, with the Azure Key Vault Premium tier, hardware-protected by hardware security modules (HSMs).
-- **Monitor access and use**: You can monitor activity by enabling logging for your vaults. You have control over your logs and you may secure them by restricting access and you may also delete logs that you no longer need. Azure Key Vault can be configured to:
+- **Các bí mật ứng dụng tập trung**: Tập trung lưu trữ các bí mật ứng dụng trong Azure Key Vault cho phép bạn kiểm soát việc phân phối chúng. Ví dụ, thay vì lưu trữ chuỗi kết nối trong mã của ứng dụng, bạn có thể lưu trữ nó một cách an toàn trong Key Vault. Các ứng dụng của bạn có thể truy cập thông tin cần thiết một cách an toàn bằng cách sử dụng các URI. Các URI này cho phép các ứng dụng truy xuất các phiên bản cụ thể của một bí mật.
+- **Lưu trữ bí mật và khóa an toàn**: Quyền truy cập vào một key vault yêu cầu xác thực và ủy quyền thích hợp trước khi người gọi (người dùng hoặc ứng dụng) có thể có quyền truy cập. Xác thực được thực hiện thông qua Microsoft Entra ID. Ủy quyền có thể được thực hiện thông qua kiểm soát truy cập dựa trên vai trò của Azure (Azure RBAC) hoặc chính sách truy cập Key Vault. Azure RBAC có thể được sử dụng cho cả quản lý các vault và để truy cập dữ liệu được lưu trữ trong một vault, trong khi chính sách truy cập key vault chỉ có thể được sử dụng khi cố gắng truy cập dữ liệu được lưu trữ trong một vault. Azure Key Vaults có thể được bảo vệ bằng phần mềm hoặc, với bậc Azure Key Vault Premium, được bảo vệ bằng phần cứng bởi các mô-đun bảo mật phần cứng (HSM).
+- **Giám sát quyền truy cập và sử dụng**: Bạn có thể giám sát hoạt động bằng cách bật ghi nhật ký cho các vault của mình. Bạn có quyền kiểm soát nhật ký của mình và bạn có thể bảo mật chúng bằng cách hạn chế quyền truy cập và bạn cũng có thể xóa nhật ký mà bạn không còn cần. Azure Key Vault có thể được cấu hình để:
 
-  - Archive to a storage account.
-  - Stream to an event hub.
-  - Send the logs to Azure Monitor logs.
+  - Lưu trữ vào một tài khoản lưu trữ.
+  - Truyền trực tuyến đến một event hub.
+  - Gửi nhật ký đến nhật ký Azure Monitor.
 
-- **Simplified administration of application secrets**: Security information must be secured, it must follow a life cycle, and it must be highly available. Azure Key Vault simplifies the process of meeting these requirements by:
+- **Đơn giản hóa quản trị bí mật ứng dụng**: Thông tin bảo mật phải được bảo mật, nó phải tuân theo một vòng đời và nó phải có tính sẵn sàng cao. Azure Key Vault đơn giản hóa quá trình đáp ứng các yêu cầu này bằng cách:
 
-  - Removing the need for in-house knowledge of Hardware Security Modules
-  - Scaling up on short notice to meet your organization’s usage spikes.
-  - Replicating the contents of your Key Vault within a region and to a secondary region. Data replication ensures high availability and takes away the need of any action from the administrator to trigger the failover.
-  - Providing standard Azure administration options via the portal, Azure CLI and PowerShell.
-  - Automating certain tasks on certificates that you purchase from Public CAs, such as enrollment and renewal.
+  - Loại bỏ nhu cầu về kiến thức nội bộ về các mô-đun bảo mật phần cứng
+  - Mở rộng quy mô kịp thời để đáp ứng các mức sử dụng cao điểm của tổ chức bạn.
+  - Sao chép nội dung của Key Vault của bạn trong một khu vực và đến một khu vực thứ cấp. Sao chép dữ liệu đảm bảo tính sẵn sàng cao và loại bỏ nhu cầu về bất kỳ hành động nào từ quản trị viên để kích hoạt chuyển đổi dự phòng.
+  - Cung cấp các tùy chọn quản trị Azure tiêu chuẩn thông qua cổng thông tin, Azure CLI và PowerShell.
+  - Tự động hóa một số tác vụ trên các chứng chỉ mà bạn mua từ các CA công khai, chẳng hạn như đăng ký và gia hạn.
 
-### Discover Azure Key Vault best practices
+### Khám phá các phương pháp hay nhất của Azure Key Vault
 
-Azure Key Vault is a tool for securely storing and accessing secrets. A secret is anything that you want to tightly control access to, such as API keys, passwords, or certificates. A vault is logical group of secrets.
+Azure Key Vault là một công cụ để lưu trữ và truy cập các bí mật một cách an toàn. Một bí mật là bất cứ điều gì bạn muốn kiểm soát chặt chẽ quyền truy cập, chẳng hạn như khóa API, mật khẩu hoặc chứng chỉ. Một vault là một nhóm bí mật logic.
 
-#### Authentication
+#### Xác thực
 
-To do any operations with Key Vault, you first need to authenticate to it. There are three ways to authenticate to Key Vault:
+Để thực hiện bất kỳ hoạt động nào với Key Vault, trước tiên bạn cần xác thực với nó. Có ba cách để xác thực với Key Vault:
 
-- **Managed identities for Azure resources**: When you deploy an app on a virtual machine in Azure, you can assign an identity to your virtual machine that has access to Key Vault. You can also assign identities to other Azure resources. The benefit of this approach is that the app or service isn't managing the rotation of the first secret. Azure automatically rotates the service principal client secret associated with the identity. We recommend this approach as a best practice.
-- **Service principal and certificate**: You can use a service principal and an associated certificate that has access to Key Vault. We don't recommend this approach because the application owner or developer must rotate the certificate.
-- **Service principal and secret**: Although you can use a service principal and a secret to authenticate to Key Vault, we don't recommend it. It's hard to automatically rotate the bootstrap secret that's used to authenticate to Key Vault.
+- **Danh tính được quản lý cho tài nguyên Azure**: Khi bạn triển khai một ứng dụng trên một máy ảo trong Azure, bạn có thể gán một danh tính cho máy ảo của mình có quyền truy cập vào Key Vault. Bạn cũng có thể gán danh tính cho các tài nguyên Azure khác. Lợi ích của cách tiếp cận này là ứng dụng hoặc dịch vụ không quản lý việc xoay vòng bí mật đầu tiên. Azure tự động xoay vòng bí mật máy khách của hiệu trưởng dịch vụ được liên kết với danh tính. Chúng tôi khuyến nghị cách tiếp cận này là một phương pháp hay nhất.
+- **Hiệu trưởng dịch vụ và chứng chỉ**: Bạn có thể sử dụng một hiệu trưởng dịch vụ và một chứng chỉ liên quan có quyền truy cập vào Key Vault. Chúng tôi không khuyến nghị cách tiếp cận này vì chủ sở hữu hoặc nhà phát triển ứng dụng phải xoay vòng chứng chỉ.
+- **Hiệu trưởng dịch vụ và bí mật**: Mặc dù bạn có thể sử dụng một hiệu trưởng dịch vụ và một bí mật để xác thực với Key Vault, chúng tôi không khuyến nghị. Khó để tự động xoay vòng bí mật khởi động được sử dụng để xác thực với Key Vault.
 
-#### Encryption of data in transit
+#### Mã hóa dữ liệu đang truyền
 
-Azure Key Vault enforces Transport Layer Security (TLS) protocol to protect data when it’s traveling between Azure Key Vault and clients. Clients negotiate a TLS connection with Azure Key Vault. TLS provides strong authentication, message privacy, and integrity (enabling detection of message tampering, interception, and forgery), interoperability, algorithm flexibility, and ease of deployment and use.
+Azure Key Vault thực thi giao thức Transport Layer Security (TLS) để bảo vệ dữ liệu khi nó di chuyển giữa Azure Key Vault và các máy khách. Các máy khách thương lượng kết nối TLS với Azure Key Vault. TLS cung cấp xác thực mạnh mẽ, quyền riêng tư và tính toàn vẹn của thông điệp (cho phép phát hiện giả mạo, chặn và giả mạo thông điệp), khả năng tương tác, tính linh hoạt của thuật toán và dễ dàng triển khai và sử dụng.
 
-Perfect Forward Secrecy (PFS) protects connections between customers’ client systems and Microsoft cloud services by unique keys. Connections also use RSA-based 2,048-bit encryption key lengths. This combination makes it difficult for someone to intercept and access data that is in transit.
+Perfect Forward Secrecy (PFS) bảo vệ các kết nối giữa hệ thống máy khách của khách hàng và các dịch vụ đám mây của Microsoft bằng các khóa duy nhất. Các kết nối cũng sử dụng độ dài khóa mã hóa 2.048 bit dựa trên RSA. Sự kết hợp này làm cho việc ai đó chặn và truy cập dữ liệu đang truyền trở nên khó khăn.
 
-#### Azure Key Vault best practices
+#### Các phương pháp hay nhất của Azure Key Vault
 
-- **Use separate key vaults**: Recommended using a vault per application per environment (Development, Pre-Production and Production). This pattern helps you not share secrets across environments and also reduces the threat if there is a breach.
-- **Control access to your vault**: Key Vault data is sensitive and business critical, you need to secure access to your key vaults by allowing only authorized applications and users.
-- **Backup**: Create regular back ups of your vault on update/delete/create of objects within a Vault.
-- **Logging**: Be sure to turn on logging and alerts.
-- **Recovery options**: Turn on [soft-delete](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview) and purge protection if you want to guard against force deletion of the secret.
+- **Sử dụng các key vault riêng biệt**: Nên sử dụng một vault cho mỗi ứng dụng cho mỗi môi trường (Phát triển, Tiền sản xuất và Sản xuất). Mô hình này giúp bạn không chia sẻ bí mật giữa các môi trường và cũng giảm mối đe dọa nếu có một vi phạm.
+- **Kiểm soát quyền truy cập vào vault của bạn**: Dữ liệu Key Vault nhạy cảm và quan trọng đối với doanh nghiệp, bạn cần bảo mật quyền truy cập vào các key vault của mình bằng cách chỉ cho phép các ứng dụng và người dùng được ủy quyền.
+- **Sao lưu**: Tạo các bản sao lưu thường xuyên của vault của bạn khi cập nhật/xóa/tạo các đối tượng trong một Vault.
+- **Ghi nhật ký**: Đảm bảo bật ghi nhật ký và cảnh báo.
+- **Các tùy chọn phục hồi**: Bật [soft-delete](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview) và purge protection nếu bạn muốn bảo vệ chống lại việc xóa bí mật một cách bắt buộc.
 
-### Authenticate to Azure Key Vault
+### Xác thực với Azure Key Vault
 
-Authentication with Key Vault works with Microsoft Entra ID, which is responsible for authenticating the identity of any given security principal.
+Xác thực với Key Vault hoạt động với Microsoft Entra ID, chịu trách nhiệm xác thực danh tính của bất kỳ hiệu trưởng bảo mật nào.
 
-For applications, there are two ways to obtain a service principal:
+Đối với các ứng dụng, có hai cách để lấy một hiệu trưởng dịch vụ:
 
-- Enable a system-assigned **managed identity** for the application. With managed identity, Azure internally manages the application's service principal and automatically authenticates the application with other Azure services. Managed identity is available for applications deployed to various services.
-- If you can't use managed identity, you instead register the application with your Microsoft Entra tenant. Registration also creates a second application object that identifies the app across all tenants.
+- Bật một **danh tính được quản lý** do hệ thống gán cho ứng dụng. Với danh tính được quản lý, Azure nội bộ quản lý hiệu trưởng dịch vụ của ứng dụng và tự động xác thực ứng dụng với các dịch vụ Azure khác. Danh tính được quản lý có sẵn cho các ứng dụng được triển khai cho các dịch vụ khác nhau.
+- Nếu bạn không thể sử dụng danh tính được quản lý, bạn thay vào đó đăng ký ứng dụng với đối tượng thuê Microsoft Entra của bạn. Đăng ký cũng tạo ra một đối tượng ứng dụng thứ hai xác định ứng dụng trên tất cả các đối tượng thuê.
 
-:information_source: It is recommended to use a system-assigned managed identity.
+:information_source: Nên sử dụng danh tính được quản lý do hệ thống gán.
 
-The following is information on authenticating to Key Vault without using a managed identity.
+Sau đây là thông tin về xác thực với Key Vault mà không sử dụng danh tính được quản lý.
 
-#### Authentication to Key Vault in application code
+#### Xác thực với Key Vault trong mã ứng dụng
 
-Key Vault SDK is using Azure Identity client library, which allows seamless authentication to Key Vault across environments with same code. The table below provides information on the Azure Identity client libraries:
+SDK Key Vault đang sử dụng thư viện máy khách Azure Identity, cho phép xác thực liền mạch với Key Vault trên các môi trường với cùng một mã. Bảng dưới đây cung cấp thông tin về các thư viện máy khách Azure Identity:
 
 | .NET                                                                                                   | Python                                                                                                   | Java                                                                                                 | JavaScript                                                                                                       |
 | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | [Azure Identity SDK .NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme) | [Azure Identity SDK Python](https://learn.microsoft.com/en-us/python/api/overview/azure/identity-readme) | [Azure Identity SDK Java](https://learn.microsoft.com/en-us/java/api/overview/azure/identity-readme) | [Azure Identity SDK JavaScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/identity-readme) |
 
-#### Authentication to Key Vault with REST
+#### Xác thực với Key Vault bằng REST
 
-Access tokens must be sent to the service using the HTTP Authorization header:
+Các mã thông báo truy cập phải được gửi đến dịch vụ bằng cách sử dụng tiêu đề HTTP Authorization:
 
 ```http
 PUT /keys/MYKEY?api-version=<api_version>  HTTP/1.1
 Authorization: Bearer <access_token>
 ```
 
-When an access token isn't supplied, or when a token isn't accepted by the service, an `HTTP 401` error is returned to the client and will include the `WWW-Authenticate` header, for example:
+Khi một mã thông báo truy cập không được cung cấp, hoặc khi một mã thông báo không được dịch vụ chấp nhận, một lỗi `HTTP 401` được trả về cho máy khách và sẽ bao gồm tiêu đề `WWW-Authenticate`, ví dụ:
 
 ```http
 401 Not Authorized
 WWW-Authenticate: Bearer authorization="…", resource="…"
 ```
 
-The parameters on the `WWW-Authenticate` header are:
+Các tham số trên tiêu đề `WWW-Authenticate` là:
 
-- authorization: The address of the OAuth2 authorization service that may be used to obtain an access token for the request.
-- resource: The name of the resource (`https://vault.azure.net`) to use in the authorization request.
+- authorization: Địa chỉ của dịch vụ ủy quyền OAuth2 có thể được sử dụng để lấy mã thông báo truy cập cho yêu cầu.
+- resource: Tên của tài nguyên (`https://vault.azure.net`) để sử dụng trong yêu cầu ủy quyền.
 
-Other resources
+Các tài nguyên khác
 
-- [Azure Key Vault developer's guide](https://learn.microsoft.com/en-us/azure/key-vault/general/developers-guide)
-- [Azure Key Vault availability and redundancy](https://learn.microsoft.com/en-us/azure/key-vault/general/disaster-recovery-guidance)
+- [Hướng dẫn dành cho nhà phát triển Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/developers-guide)
+- [Tính sẵn sàng và dự phòng của Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/disaster-recovery-guidance)

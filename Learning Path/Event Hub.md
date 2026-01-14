@@ -1,164 +1,164 @@
 # Azure Event Hubs
 
-## Overview
+## Tổng quan
 
-Azure Event Hubs is a big data streaming platform and event ingestion service. It can receive and process millions of events per second. Data sent to an event hub can be transformed and stored by using any real-time analytics provider or batching/storage adapters.
+Azure Event Hubs là một nền tảng truyền dữ liệu lớn và dịch vụ tiếp nhận sự kiện. Nó có thể nhận và xử lý hàng triệu sự kiện mỗi giây. Dữ liệu được gửi đến một trung tâm sự kiện có thể được chuyển đổi và lưu trữ bằng cách sử dụng bất kỳ nhà cung cấp phân tích thời gian thực nào hoặc các bộ điều hợp xử lý hàng loạt/lưu trữ.
 
-### Discover Azure Event Hubs
+### Khám phá Azure Event Hubs
 
-Azure Event Hubs is a native data-streaming service in the cloud that can stream millions of events per second, with low latency, from any source to any destination. Event Hubs is compatible with Apache Kafka. It enables you to run existing Kafka workloads without any code changes.
+Azure Event Hubs là một dịch vụ truyền dữ liệu gốc trên đám mây có thể truyền hàng triệu sự kiện mỗi giây, với độ trễ thấp, từ bất kỳ nguồn nào đến bất kỳ đích nào. Event Hubs tương thích với Apache Kafka. Nó cho phép bạn chạy các khối lượng công việc Kafka hiện có mà không cần thay đổi mã.
 
-With Event Hubs, you can ingest, buffer, store, and process your stream in real time to get actionable insights. Event Hubs uses a partitioned consumer model. It enables multiple applications to process the stream concurrently and lets you control the speed of processing. Event Hubs also integrates with Azure Functions for serverless architectures.
+Với Event Hubs, bạn có thể nhập, đệm, lưu trữ và xử lý luồng của mình trong thời gian thực để có được thông tin chi tiết có thể hành động. Event Hubs sử dụng mô hình người tiêu dùng phân vùng. Nó cho phép nhiều ứng dụng xử lý luồng đồng thời và cho phép bạn kiểm soát tốc độ xử lý. Event Hubs cũng tích hợp với Azure Functions cho các kiến trúc không máy chủ.
 
-A broad ecosystem is available for the industry-standard AMQP 1.0 protocol. SDKs are available in languages like .NET, Java, Python, and JavaScript, so you can start processing your streams from Event Hubs. All supported client languages provide low-level integration.
+Một hệ sinh thái rộng lớn có sẵn cho giao thức AMQP 1.0 tiêu chuẩn công nghiệp. Các SDK có sẵn trong các ngôn ngữ như .NET, Java, Python và JavaScript, vì vậy bạn có thể bắt đầu xử lý luồng của mình từ Event Hubs. Tất cả các ngôn ngữ máy khách được hỗ trợ đều cung cấp tích hợp cấp thấp.
 
-#### Key capabilities
+#### Các khả năng chính
 
-Learn about the key capabilities of Azure Event Hubs in the following sections.
+Tìm hiểu về các khả năng chính của Azure Event Hubs trong các phần sau.
 
-##### Apache Kafka on Azure Event Hubs
+##### Apache Kafka trên Azure Event Hubs
 
-Event Hubs is a multi-protocol event streaming engine that natively supports Advanced Message Queuing Protocol (AMQP), Apache Kafka, and HTTPS protocols. Because it supports Apache Kafka, you can bring Kafka workloads to Event Hubs without making any code changes. You don't need to set up, configure, or manage your own Kafka clusters or use a Kafka-as-a-service offering that's not native to Azure.
+Event Hubs là một công cụ truyền sự kiện đa giao thức hỗ trợ nguyên bản các giao thức Advanced Message Queuing Protocol (AMQP), Apache Kafka và HTTPS. Vì nó hỗ trợ Apache Kafka, bạn có thể đưa các khối lượng công việc Kafka đến Event Hubs mà không cần thay đổi mã. Bạn không cần phải thiết lập, cấu hình hoặc quản lý các cụm Kafka của riêng bạn hoặc sử dụng một dịch vụ Kafka dưới dạng dịch vụ không phải gốc của Azure.
 
-##### Schema Registry in Event Hubs
+##### Đăng ký lược đồ trong Event Hubs
 
-Azure Schema Registry in Event Hubs provides a centralized repository for managing schemas of event streaming applications. Schema Registry comes free with every Event Hubs namespace. It integrates with your Kafka applications or Event Hubs SDK-based applications.
+Azure Schema Registry trong Event Hubs cung cấp một kho lưu trữ tập trung để quản lý các lược đồ của các ứng dụng truyền sự kiện. Schema Registry miễn phí với mỗi không gian tên Event Hubs. Nó tích hợp với các ứng dụng Kafka của bạn hoặc các ứng dụng dựa trên SDK của Event Hubs.
 
-##### Real-time processing of streaming events with Stream Analytics
+##### Xử lý sự kiện truyền trực tuyến trong thời gian thực với Stream Analytics
 
-Event Hubs integrates with Azure Stream Analytics to enable real-time stream processing. With the built-in no-code editor, you can develop a Stream Analytics job by using drag-and-drop functionality, without writing any code.
+Event Hubs tích hợp với Azure Stream Analytics để cho phép xử lý luồng thời gian thực. Với trình chỉnh sửa không mã tích hợp sẵn, bạn có thể phát triển một công việc Stream Analytics bằng cách sử dụng chức năng kéo và thả, mà không cần viết bất kỳ mã nào.
 
-Alternatively, developers can use the SQL-based Stream Analytics query language to perform real-time stream processing and take advantage of a wide range of functions for analyzing streaming data.
+Ngoài ra, các nhà phát triển có thể sử dụng ngôn ngữ truy vấn Stream Analytics dựa trên SQL để thực hiện xử lý luồng thời gian thực và tận dụng một loạt các chức năng để phân tích dữ liệu luồng.
 
-#### Key concepts
+#### Các khái niệm chính
 
-Event Hubs contains the following key components:
+Event Hubs chứa các thành phần chính sau:
 
-- **Producer applications**: These applications can ingest data to an event hub by using Event Hubs SDKs or any Kafka producer client.
-- **Namespace**: The management container for one or more event hubs or Kafka topics. The management tasks such as allocating streaming capacity, configuring network security, and enabling geo-disaster recovery are handled at the namespace level.
-- **Event Hubs/Kafka topic**: In Event Hubs, you can organize events into an event hub or a Kafka topic. It's an append-only distributed log, which can comprise one or more partitions.
-- **Partitions**: They're used to scale an event hub. They're like lanes in a freeway. If you need more streaming throughput, you can add more partitions.
-- **Consumer applications**: These applications can consume data by seeking through the event log and maintaining consumer offset. Consumers can be Kafka consumer clients or Event Hubs SDK clients.
-- **Consumer group**: This logical group of consumer instances reads data from an event hub or Kafka topic. It enables multiple consumers to read the same streaming data in an event hub independently at their own pace and with their own offsets.
+- **Các ứng dụng sản xuất**: Các ứng dụng này có thể nhập dữ liệu vào một event hub bằng cách sử dụng các SDK của Event Hubs hoặc bất kỳ máy khách Kafka producer nào.
+- **Không gian tên**: Vùng chứa quản lý cho một hoặc nhiều event hub hoặc Kafka topic. Các tác vụ quản lý như phân bổ dung lượng luồng, cấu hình bảo mật mạng và bật khôi phục địa lý-thảm họa được xử lý ở cấp độ không gian tên.
+- **Event Hubs/Kafka topic**: Trong Event Hubs, bạn có thể tổ chức các sự kiện thành một event hub hoặc một Kafka topic. Nó là một nhật ký phân tán chỉ thêm vào, có thể bao gồm một hoặc nhiều phân vùng.
+- **Các phân vùng**: Chúng được sử dụng để mở rộng quy mô một event hub. Chúng giống như các làn đường trên một đường cao tốc. Nếu bạn cần thông lượng truyền dữ liệu nhiều hơn, bạn có thể thêm nhiều phân vùng hơn.
+- **Các ứng dụng tiêu dùng**: Các ứng dụng này có thể tiêu thụ dữ liệu bằng cách tìm kiếm trong nhật ký sự kiện và duy trì offset của người tiêu dùng. Các người tiêu dùng có thể là máy khách Kafka consumer hoặc máy khách SDK của Event Hubs.
+- **Nhóm người tiêu dùng**: Nhóm logic của các phiên bản người tiêu dùng này đọc dữ liệu từ một event hub hoặc Kafka topic. Nó cho phép nhiều người tiêu dùng đọc cùng một dữ liệu truyền trực tuyến trong một event hub một cách độc lập theo tốc độ của riêng họ và với các offset của riêng họ.
 
-### Explore Event Hubs Capture
+### Khám phá Event Hubs Capture
 
-Azure Event Hubs enables you to automatically capture the streaming data in Event Hubs in an Azure Blob storage or Azure Data Lake Storage account of your choice, with the added flexibility of specifying a time or size interval. Setting up Capture is fast, there are no administrative costs to run it, and it scales automatically with Event Hubs throughput units in the standard tier or processing units in the premium tier.
+Azure Event Hubs cho phép bạn tự động thu thập dữ liệu luồng trong Event Hubs vào một tài khoản Azure Blob storage hoặc Azure Data Lake Storage mà bạn chọn, với sự linh hoạt bổ sung trong việc chỉ định một khoảng thời gian hoặc kích thước. Thiết lập Capture rất nhanh, không có chi phí quản trị để chạy nó, và nó tự động thay đổi quy mô với các đơn vị thông lượng của Event Hubs ở bậc tiêu chuẩn hoặc các đơn vị xử lý ở bậc cao cấp.
 
 ![Image showing capturing of Event Hubs data into Azure Storage or Azure Data Lake Storage](https://learn.microsoft.com/en-us/training/wwl-azure/azure-event-hubs/media/event-hubs-capture.png)
 
-Event Hubs Capture enables you to process real-time and batch-based pipelines on the same stream. This means you can build solutions that grow with your needs over time.
+Event Hubs Capture cho phép bạn xử lý các đường ống thời gian thực và dựa trên hàng loạt trên cùng một luồng. Điều này có nghĩa là bạn có thể xây dựng các giải pháp phát triển theo nhu cầu của bạn theo thời gian.
 
-#### How Event Hubs Capture works
+#### Cách thức hoạt động của Event Hubs Capture
 
-Event Hubs is a time-retention durable buffer for telemetry ingress, similar to a distributed log. The key to scaling in Event Hubs is the partitioned consumer model. Each partition is an independent segment of data and is consumed independently. Over time this data ages off, based on the configurable retention period. As a result, a given event hub never gets "too full."
+Event Hubs là một bộ đệm bền vững theo thời gian cho việc nhập dữ liệu đo lường từ xa, tương tự như một nhật ký phân tán. Chìa khóa để mở rộng quy mô trong Event Hubs là mô hình người tiêu dùng phân vùng. Mỗi phân vùng là một phân đoạn dữ liệu độc lập và được tiêu thụ độc lập. Theo thời gian, dữ liệu này cũ đi, dựa trên thời gian lưu giữ có thể cấu hình. Kết quả là, một event hub nhất định không bao giờ "quá đầy".
 
-Event Hubs Capture enables you to specify your own Azure Blob storage account and container, or Azure Data Lake Store account, which are used to store the captured data. These accounts can be in the same region as your event hub or in another region, adding to the flexibility of the Event Hubs Capture feature.
+Event Hubs Capture cho phép bạn chỉ định tài khoản Azure Blob storage và container của riêng bạn, hoặc tài khoản Azure Data Lake Store, được sử dụng để lưu trữ dữ liệu đã thu thập. Các tài khoản này có thể ở cùng khu vực với event hub của bạn hoặc ở một khu vực khác, tăng thêm tính linh hoạt của tính năng Event Hubs Capture.
 
-Captured data is written in Apache Avro format: a compact, fast, binary format that provides rich data structures with inline schema. This format is widely used in the Hadoop ecosystem, Stream Analytics, and Azure Data Factory. More information about working with Avro is available later in this article.
+Dữ liệu đã thu thập được ghi ở định dạng Apache Avro: một định dạng nhị phân nhỏ gọn, nhanh chóng, cung cấp các cấu trúc dữ liệu phong phú với lược đồ nội tuyến. Định dạng này được sử dụng rộng rãi trong hệ sinh thái Hadoop, Stream Analytics và Azure Data Factory. Thông tin thêm về cách làm việc với Avro có sẵn sau trong bài viết này.
 
-#### Capture windowing
+#### Cửa sổ thu thập
 
-Event Hubs Capture enables you to set up a window to control capturing. This window is a minimum size and time configuration with a "first wins policy," meaning that the first trigger encountered causes a capture operation. Each partition captures independently and writes a completed block blob at the time of capture, named for the time at which the capture interval was encountered. The storage naming convention is as follows:
+Event Hubs Capture cho phép bạn thiết lập một cửa sổ để kiểm soát việc thu thập. Cửa sổ này là một cấu hình kích thước và thời gian tối thiểu với một "chính sách ưu tiên cái đầu tiên", nghĩa là trình kích hoạt đầu tiên gặp phải sẽ gây ra một hoạt động thu thập. Mỗi phân vùng thu thập độc lập và ghi một block blob hoàn chỉnh tại thời điểm thu thập, được đặt tên theo thời gian mà khoảng thời gian thu thập được gặp phải. Quy ước đặt tên lưu trữ như sau:
 
 ```txt
 {Namespace}/{EventHub}/{PartitionId}/{Year}/{Month}/{Day}/{Hour}/{Minute}/{Second}
 ```
 
-Note the date values are padded with zeroes; an example filename might be:
+Lưu ý các giá trị ngày được đệm bằng số không; một ví dụ tên tệp có thể là:
 
 ```txt
 https://mystorageaccount.blob.core.windows.net/mycontainer/mynamespace/myeventhub/0/2017/12/08/03/03/17.avro
 ```
 
-#### Scaling to throughput units
+#### Mở rộng quy mô sang các đơn vị thông lượng
 
-Event Hubs traffic is controlled by throughput units. A single throughput unit allows 1 MB per second or 1000 events per second of ingress and twice that amount of egress. Standard Event Hubs can be configured with 1-20 throughput units, and you can purchase more with a quota increase support request. Usage beyond your purchased throughput units is throttled. Event Hubs Capture copies data directly from the internal Event Hubs storage, bypassing throughput unit egress quotas and saving your egress for other processing readers, such as Stream Analytics or Spark.
+Lưu lượng Event Hubs được kiểm soát bởi các đơn vị thông lượng. Một đơn vị thông lượng duy nhất cho phép 1 MB mỗi giây hoặc 1000 sự kiện mỗi giây đầu vào và gấp đôi lượng đó đầu ra. Event Hubs tiêu chuẩn có thể được cấu hình với 1-20 đơn vị thông lượng, và bạn có thể mua thêm với yêu cầu hỗ trợ tăng hạn ngạch. Việc sử dụng vượt quá các đơn vị thông lượng đã mua của bạn sẽ bị điều tiết. Event Hubs Capture sao chép dữ liệu trực tiếp từ bộ nhớ Event Hubs nội bộ, bỏ qua hạn ngạch đầu ra của đơn vị thông lượng và tiết kiệm đầu ra của bạn cho các trình đọc xử lý khác, chẳng hạn như Stream Analytics hoặc Spark.
 
-Once configured, Event Hubs Capture runs automatically when you send your first event, and continues running. To make it easier for your downstream processing to know that the process is working, Event Hubs writes empty files when there's no data. This process provides a predictable cadence and marker that can feed your batch processors.
+Sau khi được cấu hình, Event Hubs Capture chạy tự động khi bạn gửi sự kiện đầu tiên của mình và tiếp tục chạy. Để giúp cho việc xử lý hạ nguồn của bạn dễ dàng biết rằng quá trình đang hoạt động, Event Hubs ghi các tệp trống khi không có dữ liệu. Quá trình này cung cấp một nhịp điệu và điểm đánh dấu có thể dự đoán được có thể cung cấp cho các bộ xử lý hàng loạt của bạn.
 
-### Scale your processing application
+### Mở rộng quy mô ứng dụng xử lý của bạn
 
-To scale your event processing application, you can run multiple instances of the application and have it balance the load among themselves. In the older versions, **EventProcessorHost** allowed you to balance the load between multiple instances of your program and checkpoint events when receiving. In the newer versions (5.0 onwards), **EventProcessorClient** (.NET and Java), or **EventHubConsumerClient** (Python and JavaScript) allows you to do the same.
+Để mở rộng quy mô ứng dụng xử lý sự kiện của bạn, bạn có thể chạy nhiều phiên bản của ứng dụng và để chúng tự cân bằng tải. Trong các phiên bản cũ hơn, **EventProcessorHost** cho phép bạn cân bằng tải giữa nhiều phiên bản chương trình của mình và điểm kiểm tra các sự kiện khi nhận. Trong các phiên bản mới hơn (từ 5.0 trở đi), **EventProcessorClient** (.NET và Java), hoặc **EventHubConsumerClient** (Python và JavaScript) cho phép bạn làm điều tương tự.
 
-:information_source: The key to scale for Event Hubs is the idea of partitioned consumers. In contrast to the competing consumers pattern, the partitioned consumer pattern enables high scale by removing the contention bottleneck and facilitating end to end parallelism.
+:information_source: Chìa khóa để mở rộng quy mô cho Event Hubs là ý tưởng về người tiêu dùng phân vùng. Ngược lại với mẫu người tiêu dùng cạnh tranh, mẫu người tiêu dùng phân vùng cho phép quy mô lớn bằng cách loại bỏ nút cổ chai tranh chấp và tạo điều kiện cho sự song song hóa từ đầu đến cuối.
 
-#### Example scenario
+#### Kịch bản ví dụ
 
-As an example scenario, consider a home security company that monitors 100,000 homes. Every minute, it gets data from various sensors such as a motion detector, door/window open sensor, glass break detector, and so on, installed in each home. The company provides a web site for residents to monitor the activity of their home in near real time.
+Là một kịch bản ví dụ, hãy xem xét một công ty bảo mật nhà theo dõi 100.000 ngôi nhà. Mỗi phút, nó nhận dữ liệu từ các cảm biến khác nhau như máy dò chuyển động, cảm biến mở cửa/cửa sổ, máy dò vỡ kính, v.v., được cài đặt trong mỗi ngôi nhà. Công ty cung cấp một trang web cho cư dân để theo dõi hoạt động của nhà họ trong thời gian gần thực.
 
-Each sensor pushes data to an event hub. The event hub is configured with 16 partitions. On the consuming end, you need a mechanism that can read these events, consolidate them, and dump the aggregate to a storage blob, which is then projected to a user-friendly web page.
+Mỗi cảm biến đẩy dữ liệu đến một event hub. Event hub được cấu hình với 16 phân vùng. Ở phía người tiêu dùng, bạn cần một cơ chế có thể đọc các sự kiện này, hợp nhất chúng và đổ tổng hợp vào một blob lưu trữ, sau đó được chiếu lên một trang web thân thiện với người dùng.
 
-When designing the consumer in a distributed environment, the scenario must handle the following requirements:
+Khi thiết kế người tiêu dùng trong một môi trường phân tán, kịch bản phải xử lý các yêu cầu sau:
 
-- **Scale**: Create multiple consumers, with each consumer taking ownership of reading from a few Event Hubs partitions.
-- **Load balance**: Increase or reduce the consumers dynamically. For example, when a new sensor type (for example, a carbon monoxide detector) is added to each home, the number of events increases. In that case, the operator (a human) increases the number of consumer instances. Then, the pool of consumers can rebalance the number of partitions they own, to share the load with the newly added consumers.
-- **Seamless resume on failures**: If a consumer (**consumer A**) fails (for example, the virtual machine hosting the consumer suddenly crashes), then other consumers can pick up the partitions owned by **consumer A** and continue. Also, the continuation point, called a _checkpoint_ or _offset_, should be at the exact point at which **consumer A** failed, or slightly before that.
-- **Consume events**: While the previous three points deal with the management of the consumer, there must be code to consume the events and do something useful with it. For example, aggregate it and upload it to blob storage.
+- **Khả năng mở rộng**: Tạo nhiều người tiêu dùng, với mỗi người tiêu dùng chịu trách nhiệm đọc từ một vài phân vùng Event Hubs.
+- **Cân bằng tải**: Tăng hoặc giảm người tiêu dùng một cách linh hoạt. Ví dụ, khi một loại cảm biến mới (ví dụ, máy dò carbon monoxide) được thêm vào mỗi nhà, số lượng sự kiện tăng lên. Trong trường hợp đó, người vận hành (con người) tăng số lượng phiên bản người tiêu dùng. Sau đó, nhóm người tiêu dùng có thể cân bằng lại số lượng phân vùng họ sở hữu, để chia sẻ tải với những người tiêu dùng mới được thêm vào.
+- **Tiếp tục liền mạch khi thất bại**: Nếu một người tiêu dùng (**người tiêu dùng A**) bị lỗi (ví dụ, máy ảo lưu trữ người tiêu dùng đột ngột gặp sự cố), thì những người tiêu dùng khác có thể tiếp nhận các phân vùng thuộc sở hữu của **người tiêu dùng A** và tiếp tục. Ngoài ra, điểm tiếp tục, được gọi là _checkpoint_ hoặc _offset_, phải ở đúng điểm mà **người tiêu dùng A** bị lỗi, hoặc hơi trước đó.
+- **Tiêu thụ sự kiện**: Trong khi ba điểm trước đó đề cập đến việc quản lý người tiêu dùng, phải có mã để tiêu thụ các sự kiện và làm điều gì đó hữu ích với nó. Ví dụ, tổng hợp nó và tải nó lên bộ nhớ blob.
 
-#### Event processor or consumer client
+#### Bộ xử lý sự kiện hoặc máy khách người tiêu dùng
 
-You don't need to build your own solution to meet these requirements. The Azure Event Hubs SDKs provide this functionality. In .NET or Java SDKs, you use an event processor client (`EventProcessorClient`), and in Python and JavaScript SDKs, you use `EventHubConsumerClient`.
+Bạn không cần phải xây dựng giải pháp của riêng mình để đáp ứng các yêu cầu này. Các SDK của Azure Event Hubs cung cấp chức năng này. Trong các SDK .NET hoặc Java, bạn sử dụng một máy khách bộ xử lý sự kiện (`EventProcessorClient`), và trong các SDK Python và JavaScript, bạn sử dụng `EventHubConsumerClient`.
 
-For most production scenarios, we recommend that you use the event processor client for reading and processing events. Event processor clients can work cooperatively within the context of a consumer group for a given event hub. Clients will automatically manage distribution and balancing of work as instances become available or unavailable for the group.
+Đối với hầu hết các kịch bản sản xuất, chúng tôi khuyên bạn nên sử dụng máy khách bộ xử lý sự kiện để đọc và xử lý các sự kiện. Các máy khách bộ xử lý sự kiện có thể hợp tác trong ngữ cảnh của một nhóm người tiêu dùng cho một event hub nhất định. Các máy khách sẽ tự động quản lý việc phân phối và cân bằng công việc khi các phiên bản trở nên có sẵn hoặc không có sẵn cho nhóm.
 
-#### Partition ownership tracking
+#### Theo dõi quyền sở hữu phân vùng
 
-An event processor instance typically owns and processes events from one or more partitions. Ownership of partitions is evenly distributed among all the active event processor instances associated with an event hub and consumer group combination.
+Một phiên bản bộ xử lý sự kiện thường sở hữu và xử lý các sự kiện từ một hoặc nhiều phân vùng. Quyền sở hữu các phân vùng được phân phối đều giữa tất cả các phiên bản bộ xử lý sự kiện đang hoạt động được liên kết với một event hub và sự kết hợp nhóm người tiêu dùng.
 
-Each event processor is given a unique identifier and claims ownership of partitions by adding or updating an entry in a checkpoint store. All event processor instances communicate with this store periodically to update its own processing state and to learn about other active instances. This data is then used to balance the load among the active processors.
+Mỗi bộ xử lý sự kiện được cấp một định danh duy nhất và tuyên bố quyền sở hữu các phân vùng bằng cách thêm hoặc cập nhật một mục trong một kho điểm kiểm tra. Tất cả các phiên bản bộ xử lý sự kiện giao tiếp với kho này định kỳ để cập nhật trạng thái xử lý của riêng nó và để tìm hiểu về các phiên bản đang hoạt động khác. Dữ liệu này sau đó được sử dụng để cân bằng tải giữa các bộ xử lý đang hoạt động.
 
-#### Receive messages
+#### Nhận tin nhắn
 
-When you create an event processor, you specify the functions that process events and errors. Each call to the function that processes events delivers a single event from a specific partition. It's your responsibility to handle this event. If you want to make sure the consumer processes every message at least once, you need to write your own code with retry logic. But be cautious about poisoned messages.
+Khi bạn tạo một bộ xử lý sự kiện, bạn chỉ định các hàm xử lý sự kiện và lỗi. Mỗi lần gọi đến hàm xử lý sự kiện cung cấp một sự kiện duy nhất từ một phân vùng cụ thể. Bạn có trách nhiệm xử lý sự kiện này. Nếu bạn muốn đảm bảo người tiêu dùng xử lý mọi thông điệp ít nhất một lần, bạn cần viết mã của riêng bạn với logic thử lại. Nhưng hãy cẩn thận với các thông điệp bị nhiễm độc.
 
-We recommend that you do things relatively fast. That is, do as little processing as possible. If you need to write to storage and do some routing, it's better to use two consumer groups and have two event processors.
+Chúng tôi khuyên bạn nên làm mọi thứ tương đối nhanh. Tức là, làm càng ít xử lý càng tốt. Nếu bạn cần ghi vào bộ nhớ và thực hiện một số định tuyến, tốt hơn là sử dụng hai nhóm người tiêu dùng và có hai bộ xử lý sự kiện.
 
-#### Checkpointing
+#### Kiểm tra điểm
 
-_Checkpointing_ is a process by which an event processor marks or commits the position of the last successfully processed event within a partition. Marking a checkpoint is typically done within the function that processes the events and occurs on a per-partition basis within a consumer group.
+_Kiểm tra điểm_ là một quá trình mà một bộ xử lý sự kiện đánh dấu hoặc cam kết vị trí của sự kiện được xử lý thành công cuối cùng trong một phân vùng. Việc đánh dấu một điểm kiểm tra thường được thực hiện trong hàm xử lý các sự kiện và xảy ra trên cơ sở từng phân vùng trong một nhóm người tiêu dùng.
 
-If an event processor disconnects from a partition, another instance can resume processing the partition at the checkpoint that was previously committed by the last processor of that partition in that consumer group. When the processor connects, it passes the offset to the event hub to specify the location at which to start reading. In this way, you can use checkpointing to both mark events as "complete" by downstream applications and to provide resiliency when an event processor goes down. It's possible to return to older data by specifying a lower offset from this checkpointing process.
+Nếu một bộ xử lý sự kiện ngắt kết nối khỏi một phân vùng, một phiên bản khác có thể tiếp tục xử lý phân vùng tại điểm kiểm tra đã được cam kết trước đó bởi bộ xử lý cuối cùng của phân vùng đó trong nhóm người tiêu dùng đó. Khi bộ xử lý kết nối, nó chuyển offset đến event hub để chỉ định vị trí bắt đầu đọc. Bằng cách này, bạn có thể sử dụng điểm kiểm tra để cả hai đều đánh dấu các sự kiện là "hoàn thành" bởi các ứng dụng hạ nguồn và để cung cấp khả năng phục hồi khi một bộ xử lý sự kiện bị lỗi. Có thể quay lại dữ liệu cũ hơn bằng cách chỉ định một offset thấp hơn từ quá trình kiểm tra điểm này.
 
-#### Thread safety and processor instances
+#### An toàn luồng và các phiên bản bộ xử lý
 
-By default, the function that processes the events is called sequentially for a given partition. Subsequent events and calls to this function from the same partition queue up behind the scenes as the event pump continues to run in the background on other threads. Events from different partitions can be processed concurrently and any shared state that is accessed across partitions have to be synchronized.
+Theo mặc định, hàm xử lý các sự kiện được gọi tuần tự cho một phân vùng nhất định. Các sự kiện tiếp theo và các lệnh gọi đến hàm này từ cùng một phân vùng được xếp hàng chờ xử lý ở hậu trường khi luồng sự kiện tiếp tục chạy trong nền trên các luồng khác. Các sự kiện từ các phân vùng khác nhau có thể được xử lý đồng thời và bất kỳ trạng thái chia sẻ nào được truy cập trên các phân vùng phải được đồng bộ hóa.
 
-### Control access to events
+### Kiểm soát quyền truy cập vào các sự kiện
 
-Azure Event Hubs supports both Microsoft Entra ID and shared access signatures (SAS) to handle both authentication and authorization. Azure provides the following Azure built-in roles for authorizing access to Event Hubs data using Microsoft Entra ID and OAuth:
+Azure Event Hubs hỗ trợ cả Microsoft Entra ID và shared access signatures (SAS) để xử lý cả xác thực và ủy quyền. Azure cung cấp các vai trò tích hợp sẵn của Azure sau đây để ủy quyền truy cập vào dữ liệu Event Hubs bằng Microsoft Entra ID và OAuth:
 
-- [Azure Event Hubs Data Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-owner): Use this role to give _complete access_ to Event Hubs resources.
-- [Azure Event Hubs Data Sender](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-sender): Use this role to give _send access_ to Event Hubs resources.
-- [Azure Event Hubs Data Receiver](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-receiver): Use this role to give _receiving access_ to Event Hubs resources.
+- [Chủ sở hữu dữ liệu Azure Event Hubs](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-owner): Sử dụng vai trò này để cấp _toàn quyền truy cập_ vào các tài nguyên Event Hubs.
+- [Người gửi dữ liệu Azure Event Hubs](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-sender): Sử dụng vai trò này để cấp _quyền gửi_ vào các tài nguyên Event Hubs.
+- [Người nhận dữ liệu Azure Event Hubs](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#azure-event-hubs-data-receiver): Sử dụng vai trò này để cấp _quyền nhận_ vào các tài nguyên Event Hubs.
 
-#### Authorize access with managed identities
+#### Ủy quyền truy cập bằng danh tính được quản lý
 
-To authorize a request to Event Hubs service from a managed identity in your application, you need to configure Azure role-based access control settings for that managed identity. Azure Event Hubs defines Azure roles that encompass permissions for sending and reading from Event Hubs. When the Azure role is assigned to a managed identity, the managed identity is granted access to Event Hubs data at the appropriate scope.
+Để ủy quyền một yêu cầu đến dịch vụ Event Hubs từ một danh tính được quản lý trong ứng dụng của bạn, bạn cần cấu hình cài đặt kiểm soát truy cập dựa trên vai trò của Azure cho danh tính được quản lý đó. Azure Event Hubs định nghĩa các vai trò Azure bao gồm các quyền để gửi và đọc từ Event Hubs. Khi vai trò Azure được gán cho một danh tính được quản lý, danh tính được quản lý được cấp quyền truy cập vào dữ liệu Event Hubs ở phạm vi thích hợp.
 
-#### Authorize access with Microsoft Identity Platform
+#### Ủy quyền truy cập bằng Nền tảng Định danh của Microsoft
 
-A key advantage of using Microsoft Entra ID with Event Hubs is that your credentials no longer need to be stored in your code. Instead, you can request an OAuth 2.0 access token from Microsoft identity platform. Microsoft Entra authenticates the security principal (a user, a group, or service principal) running the application. If authentication succeeds, Microsoft Entra ID returns the access token to the application, and the application can then use the access token to authorize requests to Azure Event Hubs.
+Một lợi thế chính của việc sử dụng Microsoft Entra ID với Event Hubs là thông tin xác thực của bạn không còn cần phải được lưu trữ trong mã của bạn. Thay vào đó, bạn có thể yêu cầu một mã thông báo truy cập OAuth 2.0 từ nền tảng định danh của Microsoft. Microsoft Entra xác thực hiệu trưởng bảo mật (một người dùng, một nhóm hoặc hiệu trưởng dịch vụ) đang chạy ứng dụng. Nếu xác thực thành công, Microsoft Entra ID trả về mã thông báo truy cập cho ứng dụng, và ứng dụng sau đó có thể sử dụng mã thông báo truy cập để ủy quyền các yêu cầu đến Azure Event Hubs.
 
-#### Authorize access to Event Hubs publishers with shared access signatures
+#### Ủy quyền truy cập cho các nhà xuất bản Event Hubs bằng shared access signatures
 
-An event publisher defines a virtual endpoint for an Event Hubs. The publisher can only be used to send messages to an event hub and not receive messages. Typically, an event hub employs one publisher per client. All messages that are sent to any of the publishers of an event hub are enqueued within that event hub. Publishers enable fine-grained access control.
+Một nhà xuất bản sự kiện định nghĩa một điểm cuối ảo cho một Event Hubs. Nhà xuất bản chỉ có thể được sử dụng để gửi thông điệp đến một event hub chứ không phải nhận thông điệp. Thông thường, một event hub sử dụng một nhà xuất bản cho mỗi máy khách. Tất cả các thông điệp được gửi đến bất kỳ nhà xuất bản nào của một event hub đều được xếp hàng trong event hub đó. Các nhà xuất bản cho phép kiểm soát truy cập chi tiết.
 
-Each Event Hubs client is assigned a unique token that is uploaded to the client. A client that holds a token can only send to one publisher, and no other publisher. If multiple clients share the same token, then each of them shares the publisher.
+Mỗi máy khách Event Hubs được gán một mã thông báo duy nhất được tải lên máy khách. Một máy khách giữ một mã thông báo chỉ có thể gửi đến một nhà xuất bản, và không nhà xuất bản nào khác. Nếu nhiều máy khách chia sẻ cùng một mã thông báo, thì mỗi máy khách sẽ chia sẻ nhà xuất bản.
 
-All tokens are assigned with shared access signature keys. Typically, all tokens are signed with the same key. Clients aren't aware of the key, which prevents clients from manufacturing tokens. Clients operate on the same tokens until they expire.
+Tất cả các mã thông báo đều được gán bằng các khóa shared access signature. Thông thường, tất cả các mã thông báo đều được ký bằng cùng một khóa. Các máy khách không biết về khóa, điều này ngăn chặn các máy khách tạo ra mã thông báo. Các máy khách hoạt động trên cùng các mã thông báo cho đến khi chúng hết hạn.
 
-#### Authorize access to Event Hubs consumers with shared access signatures
+#### Ủy quyền truy cập cho người tiêu dùng Event Hubs bằng shared access signatures
 
-To authenticate back-end applications that consume from the data generated by Event Hubs producers, Event Hubs token authentication requires its clients to either have the **manage** rights or the **listen** privileges assigned to its Event Hubs namespace or event hub instance or topic. Data is consumed from Event Hubs using consumer groups. While SAS policy gives you granular scope, this scope is defined only at the entity level and not at the consumer level. It means that the privileges defined at the namespace level or the event hub instance or topic level are to the consumer groups of that entity.
+Để xác thực các ứng dụng back-end tiêu thụ dữ liệu được tạo bởi các nhà sản xuất Event Hubs, xác thực mã thông báo Event Hubs yêu cầu các máy khách của nó phải có quyền **quản lý** hoặc quyền **nghe** được gán cho không gian tên Event Hubs của nó hoặc phiên bản event hub hoặc chủ đề. Dữ liệu được tiêu thụ từ Event Hubs bằng cách sử dụng các nhóm người tiêu dùng. Trong khi chính sách SAS cung cấp cho bạn phạm vi chi tiết, phạm vi này chỉ được định nghĩa ở cấp độ thực thể chứ không phải ở cấp độ người tiêu dùng. Điều đó có nghĩa là các đặc quyền được định nghĩa ở cấp độ không gian tên hoặc cấp độ phiên bản event hub hoặc chủ đề là dành cho các nhóm người tiêu dùng của thực thể đó.
 
-### Perform common operations with the Event Hubs client library
+### Thực hiện các hoạt động phổ biến với thư viện máy khách Event Hubs
 
-This unit contains examples of common operations you can perform with the Event Hubs client library (`Azure.Messaging.EventHubs`) to interact with an Event Hubs.
+Đơn vị này chứa các ví dụ về các hoạt động phổ biến bạn có thể thực hiện với thư viện máy khách Event Hubs (`Azure.Messaging.EventHubs`) để tương tác với một Event Hubs.
 
-#### Inspect Event Hubs
+#### Kiểm tra Event Hubs
 
-Many Event Hubs operations take place within the scope of a specific partition. Because Event Hubs owns the partitions, their names are assigned at the time of creation. To understand what partitions are available, you query the Event Hubs using one of the Event Hubs clients. For illustration, the `EventHubProducerClient` is demonstrated in these examples, but the concept and form are common across clients.
+Nhiều hoạt động của Event Hubs diễn ra trong phạm vi một phân vùng cụ thể. Vì Event Hubs sở hữu các phân vùng, tên của chúng được gán tại thời điểm tạo. Để hiểu các phân vùng nào có sẵn, bạn truy vấn Event Hubs bằng một trong các máy khách Event Hubs. Để minh họa, `EventHubProducerClient` được trình bày trong các ví dụ này, nhưng khái niệm và hình thức là phổ biến trên các máy khách.
 
 ```csharp
 var connectionString = "<< CONNECTION STRING FOR THE EVENT HUBS NAMESPACE >>";
@@ -170,9 +170,9 @@ await using (var producer = new EventHubProducerClient(connectionString, eventHu
 }
 ```
 
-#### Publish events to Event Hubs
+#### Xuất bản các sự kiện lên Event Hubs
 
-In order to publish events, you need to create an `EventHubProducerClient`. Producers publish events in batches and might request a specific partition, or allow the Event Hubs service to decide which partition events should be published to. We recommended using automatic routing when the publishing of events needs to be highly available or when event data should be distributed evenly among the partitions. Our example takes advantage of automatic routing.
+Để xuất bản các sự kiện, bạn cần tạo một `EventHubProducerClient`. Các nhà sản xuất xuất bản các sự kiện theo lô và có thể yêu cầu một phân vùng cụ thể, hoặc cho phép dịch vụ Event Hubs quyết định phân vùng nào các sự kiện nên được xuất bản. Chúng tôi khuyến nghị sử dụng định tuyến tự động khi việc xuất bản các sự kiện cần có tính sẵn sàng cao hoặc khi dữ liệu sự kiện nên được phân phối đều giữa các phân vùng. Ví dụ của chúng tôi tận dụng định tuyến tự động.
 
 ```csharp
 var connectionString = "<< CONNECTION STRING FOR THE EVENT HUBS NAMESPACE >>";
@@ -188,11 +188,11 @@ await using (var producer = new EventHubProducerClient(connectionString, eventHu
 }
 ```
 
-#### Read events from an Event Hubs
+#### Đọc sự kiện từ một Event Hubs
 
-In order to read events from an Event Hubs, you need to create an `EventHubConsumerClient` for a given consumer group. When an Event Hubs is created, it provides a default consumer group that can be used to get started with exploring Event Hubs. In our example, we focus on reading all events published to the Event Hubs using an iterator.
+Để đọc các sự kiện từ một Event Hubs, bạn cần tạo một `EventHubConsumerClient` cho một nhóm người tiêu dùng nhất định. Khi một Event Hubs được tạo, nó cung cấp một nhóm người tiêu dùng mặc định có thể được sử dụng để bắt đầu khám phá Event Hubs. Trong ví dụ của chúng tôi, chúng tôi tập trung vào việc đọc tất cả các sự kiện được xuất bản đến Event Hubs bằng cách sử dụng một bộ lặp.
 
-:information_source: It is important to note that this approach to consuming is intended to improve the experience of exploring the Event Hubs client library and prototyping. It is recommended that it not be used in production scenarios. For production use, we recommend using the **[Event Processor Client](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/eventhub/Azure.Messaging.EventHubs.Processor)**, as it provides a more robust and performant experience.
+:information_source: Điều quan trọng cần lưu ý là cách tiếp cận tiêu thụ này nhằm mục đích cải thiện trải nghiệm khám phá thư viện máy khách Event Hubs và tạo mẫu. Khuyến nghị không nên sử dụng nó trong các kịch bản sản xuất. Để sử dụng trong sản xuất, chúng tôi khuyên bạn nên sử dụng **[Event Processor Client](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/eventhub/Azure.Messaging.EventHubs.Processor)**, vì nó cung cấp trải nghiệm mạnh mẽ và hiệu suất hơn.
 
 ```csharp
 var connectionString = "<< CONNECTION STRING FOR THE EVENT HUBS NAMESPACE >>";
@@ -215,9 +215,9 @@ await using (var consumer = new EventHubConsumerClient(consumerGroup, connection
 }
 ```
 
-#### Read events from an Event Hubs partition
+#### Đọc sự kiện từ một phân vùng Event Hubs
 
-To read from a specific partition, the consumer needs to specify where in the event stream to begin receiving events. In our example, we focus on reading all published events for the first partition of the Event Hubs.
+Để đọc từ một phân vùng cụ thể, người tiêu dùng cần chỉ định nơi trong luồng sự kiện để bắt đầu nhận sự kiện. Trong ví dụ của chúng tôi, chúng tôi tập trung vào việc đọc tất cả các sự kiện được xuất bản cho phân vùng đầu tiên của Event Hubs.
 
 ```csharp
 var connectionString = "<< CONNECTION STRING FOR THE EVENT HUBS NAMESPACE >>";
@@ -243,9 +243,9 @@ await using (var consumer = new EventHubConsumerClient(consumerGroup, connection
 }
 ```
 
-#### Process events using an Event Processor client
+#### Xử lý sự kiện bằng cách sử dụng máy khách Event Processor
 
-For most production scenarios, the recommendation is to use `EventProcessorClient` for reading and processing events. Since the `EventProcessorClient` has a dependency on Azure Storage blobs for persistence of its state, you need to provide a `BlobContainerClient` for the processor, which has been configured for the storage account and container that should be used.
+Đối với hầu hết các kịch bản sản xuất, khuyến nghị là sử dụng `EventProcessorClient` để đọc và xử lý các sự kiện. Vì `EventProcessorClient` có sự phụ thuộc vào các blob Azure Storage để duy trì trạng thái của nó, bạn cần cung cấp một `BlobContainerClient` cho bộ xử lý, đã được cấu hình cho tài khoản lưu trữ và container sẽ được sử dụng.
 
 ```csharp
 var cancellationSource = new CancellationTokenSource();

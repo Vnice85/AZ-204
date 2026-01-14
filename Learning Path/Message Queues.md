@@ -1,35 +1,35 @@
-# Azure message queues
+# Hàng đợi tin nhắn Azure
 
-## Discover Azure message queues
+## Khám phá hàng đợi tin nhắn Azure
 
-Azure supports two types of queue mechanisms: **Service Bus queues** and **Storage queues**.
+Azure hỗ trợ hai loại cơ chế hàng đợi: **Service Bus queues** và **Storage queues**.
 
-Service Bus queues are part of a broader Azure messaging infrastructure that supports queuing, publish/subscribe, and more advanced integration patterns. They're designed to integrate applications or application components that may span multiple communication protocols, data contracts, trust domains, or network environments.
+Các hàng đợi Service Bus là một phần của cơ sở hạ tầng nhắn tin Azure rộng lớn hơn hỗ trợ xếp hàng, xuất bản/đăng ký và các mô hình tích hợp nâng cao hơn. Chúng được thiết kế để tích hợp các ứng dụng hoặc thành phần ứng dụng có thể trải rộng trên nhiều giao thức giao tiếp, hợp đồng dữ liệu, miền tin cậy hoặc môi trường mạng.
 
-Storage queues are part of the Azure Storage infrastructure. They allow you to store large numbers of messages. You access messages from anywhere in the world via authenticated calls using HTTP or HTTPS. A queue message can be up to 64 KB in size. A queue may contain millions of messages, up to the total capacity limit of a storage account. Queues are commonly used to create a backlog of work to process asynchronously.
+Hàng đợi lưu trữ là một phần của cơ sở hạ tầng Azure Storage. Chúng cho phép bạn lưu trữ một số lượng lớn thông điệp. Bạn truy cập thông điệp từ bất cứ đâu trên thế giới thông qua các cuộc gọi được xác thực bằng HTTP hoặc HTTPS. Một thông điệp hàng đợi có thể có kích thước lên đến 64 KB. Một hàng đợi có thể chứa hàng triệu thông điệp, lên đến giới hạn tổng dung lượng của một tài khoản lưu trữ. Hàng đợi thường được sử dụng để tạo một danh sách công việc tồn đọng để xử lý không đồng bộ.
 
-### Choose a message queue solution
+### Chọn một giải pháp hàng đợi tin nhắn
 
-Storage queues and Service Bus queues have a slightly different feature set. You can choose either one or both, depending on the needs of your particular solution.
+Các hàng đợi lưu trữ và hàng đợi Service Bus có một tập hợp tính năng hơi khác nhau. Bạn có thể chọn một trong hai hoặc cả hai, tùy thuộc vào nhu cầu của giải pháp cụ thể của bạn.
 
-When determining which queuing technology fits the purpose of a given solution, solution architects and developers should consider these recommendations.
+Khi xác định công nghệ xếp hàng nào phù hợp với mục đích của một giải pháp nhất định, các kiến trúc sư giải pháp và nhà phát triển nên xem xét các khuyến nghị này.
 
-#### Consider using Service Bus queues
+#### Cân nhắc sử dụng hàng đợi Service Bus
 
-As a solution architect/developer, **you should consider using Service Bus queues** when:
+Là một kiến trúc sư/nhà phát triển giải pháp, **bạn nên cân nhắc sử dụng hàng đợi Service Bus** khi:
 
-- Your solution needs to receive messages without having to poll the queue. With Service Bus, you can achieve it by using a long-polling receive operation using the TCP-based protocols that Service Bus supports.
-- Your solution requires the queue to provide a guaranteed first-in-first-out (FIFO) ordered delivery.
-- Your solution needs to support automatic duplicate detection.
-- You want your application to process messages as parallel long-running streams (messages are associated with a stream using the **session ID** property on the message). In this model, each node in the consuming application competes for streams, as opposed to messages. When a stream is given to a consuming node, the node can examine the state of the application stream state using transactions.
-- Your solution requires transactional behavior and atomicity when sending or receiving multiple messages from a queue.
-- Your application handles messages that can exceed 64 KB but won't likely approach the 256 KB or 1-MB limit, depending on the chosen service tier (although Service Bus queues can handle messages up to 100 MB).
-- You deal with a requirement to provide a role-based access model to the queues, and different rights/permissions for senders and receivers.
+- Giải pháp của bạn cần nhận thông điệp mà không cần thăm dò hàng đợi. Với Service Bus, bạn có thể đạt được điều đó bằng cách sử dụng thao tác nhận thăm dò dài hạn bằng cách sử dụng các giao thức dựa trên TCP mà Service Bus hỗ trợ.
+- Giải pháp của bạn yêu cầu hàng đợi cung cấp việc phân phối có thứ tự đảm bảo vào trước ra trước (FIFO).
+- Giải pháp của bạn cần hỗ trợ phát hiện trùng lặp tự động.
+- Bạn muốn ứng dụng của mình xử lý các thông điệp dưới dạng các luồng chạy dài song song (các thông điệp được liên kết với một luồng bằng cách sử dụng thuộc tính **ID phiên** trên thông điệp). Trong mô hình này, mỗi nút trong ứng dụng tiêu thụ cạnh tranh để giành luồng, thay vì thông điệp. Khi một luồng được cấp cho một nút tiêu thụ, nút có thể kiểm tra trạng thái của luồng ứng dụng bằng cách sử dụng các giao dịch.
+- Giải pháp của bạn yêu cầu hành vi giao dịch và tính nguyên tử khi gửi hoặc nhận nhiều thông điệp từ một hàng đợi.
+- Ứng dụng của bạn xử lý các thông điệp có thể vượt quá 64 KB nhưng không có khả năng đạt đến giới hạn 256 KB hoặc 1 MB, tùy thuộc vào bậc dịch vụ đã chọn (mặc dù hàng đợi Service Bus có thể xử lý các thông điệp lên đến 100 MB).
+- Bạn giải quyết một yêu cầu để cung cấp một mô hình truy cập dựa trên vai trò cho các hàng đợi, và các quyền/quyền hạn khác nhau cho người gửi và người nhận.
 
-#### Consider using Storage queues
+#### Cân nhắc sử dụng hàng đợi lưu trữ
 
-As a solution architect/developer, **you should consider using Storage queues** when:
+Là một kiến trúc sư/nhà phát triển giải pháp, **bạn nên cân nhắc sử dụng hàng đợi lưu trữ** khi:
 
-- Your application must store over 80 gigabytes of messages in a queue.
-- Your application wants to track progress for processing a message in the queue. It's useful if the worker processing a message crashes. Another worker can then use that information to continue from where the prior worker left off.
-- You require server side logs of all of the transactions executed against your queues.
+- Ứng dụng của bạn phải lưu trữ hơn 80 gigabyte thông điệp trong một hàng đợi.
+- Ứng dụng của bạn muốn theo dõi tiến độ xử lý một thông điệp trong hàng đợi. Điều này hữu ích nếu worker xử lý một thông điệp gặp sự cố. Một worker khác sau đó có thể sử dụng thông tin đó để tiếp tục từ nơi worker trước đó đã dừng lại.
+- Bạn yêu cầu nhật ký phía máy chủ của tất cả các giao dịch được thực hiện đối với các hàng đợi của bạn.

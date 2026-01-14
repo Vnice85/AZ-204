@@ -1,28 +1,28 @@
 # Azure Event Grid
 
-## Overview
+## Tổng quan
 
-Azure Event Grid is deeply integrated with Azure services and can be integrated with third-party services. It simplifies event consumption and lowers costs by eliminating the need for constant polling. Event Grid efficiently and reliably routes events from Azure and non-Azure resources, and distributes the events to registered subscriber endpoints.
+Azure Event Grid được tích hợp sâu với các dịch vụ Azure và có thể được tích hợp với các dịch vụ của bên thứ ba. Nó đơn giản hóa việc tiêu thụ sự kiện và giảm chi phí bằng cách loại bỏ nhu cầu thăm dò liên tục. Event Grid định tuyến các sự kiện từ các tài nguyên Azure và không phải Azure một cách hiệu quả và đáng tin cậy, và phân phối các sự kiện đến các điểm cuối đăng ký đã đăng ký.
 
-### Explore Azure Event Grid
+### Khám phá Azure Event Grid
 
-Azure Event Grid is a highly scalable, fully managed Pub Sub message distribution service that offers flexible message consumption patterns using the Hypertext Transfer Protocol (HTTP) and Message Queuing Telemetry Transport (MQTT) protocols. With Azure Event Grid, you can build data pipelines with device data, integrate applications, and build event-driven serverless architectures. Event Grid enables clients to publish and subscribe to messages over the MQTT v3.1.1 and v5.0 protocols to support Internet of Things (IoT) solutions. Through HTTP, Event Grid enables you to build event-driven solutions where a publisher service announces its system state changes (events) to subscriber applications. Event Grid can be configured to send events to subscribers (push delivery) or subscribers can connect to Event Grid to read events (pull delivery). Event Grid supports CloudEvents 1.0 specification to provide interoperability across systems.
+Azure Event Grid là một dịch vụ phân phối thông điệp Pub Sub có khả năng mở rộng cao, được quản lý hoàn toàn, cung cấp các mẫu tiêu thụ thông điệp linh hoạt bằng cách sử dụng các giao thức Hypertext Transfer Protocol (HTTP) và Message Queuing Telemetry Transport (MQTT). Với Azure Event Grid, bạn có thể xây dựng các đường ống dữ liệu với dữ liệu thiết bị, tích hợp các ứng dụng và xây dựng kiến trúc không máy chủ dựa trên sự kiện. Event Grid cho phép các máy khách xuất bản và đăng ký các thông điệp qua các giao thức MQTT v3.1.1 và v5.0 để hỗ trợ các giải pháp Internet of Things (IoT). Thông qua HTTP, Event Grid cho phép bạn xây dựng các giải pháp dựa trên sự kiện trong đó một dịch vụ xuất bản thông báo các thay đổi trạng thái hệ thống của nó (sự kiện) cho các ứng dụng đăng ký. Event Grid có thể được cấu hình để gửi các sự kiện đến các người đăng ký (phân phối đẩy) hoặc người đăng ký có thể kết nối với Event Grid để đọc các sự kiện (phân phối kéo). Event Grid hỗ trợ đặc tả CloudEvents 1.0 để cung cấp khả năng tương tác giữa các hệ thống.
 
-#### Concepts in Azure Event Grid
+#### Các khái niệm trong Azure Event Grid
 
-There are several concepts in Azure Event Grid you need to understand to help you get started.
+Có một số khái niệm trong Azure Event Grid bạn cần hiểu để giúp bạn bắt đầu.
 
-##### Publishers
+##### Nhà xuất bản
 
-A publisher is the application that sends events to Event Grid. It can be the same application where the events originated, the event source. Azure services publish events to Event Grid to announce an occurrence in their service. You can publish events from your own application. Organizations that host services outside of Azure can publish events through Event Grid too.
+Một nhà xuất bản là ứng dụng gửi sự kiện đến Event Grid. Nó có thể là cùng một ứng dụng nơi các sự kiện bắt nguồn, nguồn sự kiện. Các dịch vụ Azure xuất bản các sự kiện đến Event Grid để thông báo một sự kiện xảy ra trong dịch vụ của họ. Bạn có thể xuất bản các sự kiện từ ứng dụng của riêng bạn. Các tổ chức lưu trữ các dịch vụ bên ngoài Azure cũng có thể xuất bản các sự kiện thông qua Event Grid.
 
-A _partner_ is a kind of publisher that sends events from its system to make them available to Azure customers. Partners not only can publish events to Azure Event Grid, but they can also receive events from it. These capabilities are enabled through the Partner Events feature.
+Một _đối tác_ là một loại nhà xuất bản gửi các sự kiện từ hệ thống của mình để làm cho chúng có sẵn cho khách hàng Azure. Các đối tác không chỉ có thể xuất bản các sự kiện đến Azure Event Grid, mà họ còn có thể nhận các sự kiện từ đó. Các khả năng này được bật thông qua tính năng Sự kiện Đối tác.
 
-##### Events and CloudEvents
+##### Sự kiện và CloudEvents
 
-An event is the smallest amount of information that fully describes something that happened in a system. Every event has common information like `source` of the event, the `time` the event took place, and a unique identifier. Every event also has specific information that is only relevant to the specific type of event.
+Một sự kiện là lượng thông tin nhỏ nhất mô tả đầy đủ một điều gì đó đã xảy ra trong một hệ thống. Mọi sự kiện đều có thông tin chung như `source` của sự kiện, `time` sự kiện diễn ra và một định danh duy nhất. Mọi sự kiện cũng có thông tin cụ thể chỉ liên quan đến loại sự kiện cụ thể.
 
-Event Grid conforms to Cloud Native Computing Foundation’s open standard [CloudEvents 1.0](https://github.com/cloudevents/spec) specification using the [HTTP protocol binding](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md) with [JSON format](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md). It means that your solutions publish and consume event messages using a format like the following example:
+Event Grid tuân thủ tiêu chuẩn mở [CloudEvents 1.0](https://github.com/cloudevents/spec) của Cloud Native Computing Foundation bằng cách sử dụng [liên kết giao thức HTTP](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md) với [định dạng JSON](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md). Điều đó có nghĩa là các giải pháp của bạn xuất bản và tiêu thụ các thông điệp sự kiện bằng một định dạng như ví dụ sau:
 
 ```json
 {
@@ -42,47 +42,47 @@ Event Grid conforms to Cloud Native Computing Foundation’s open standard [Clou
 }
 ```
 
-The maximum allowed size for an event is 1 MB. Events over 64 KB are charged in 64-KB increments.
+Kích thước tối đa được phép cho một sự kiện là 1 MB. Các sự kiện trên 64 KB được tính phí theo gia số 64 KB.
 
-##### Event sources
+##### Nguồn sự kiện
 
-An event source is where the event happens. Each event source is related to one or more event types. For example, Azure Storage is the event source for blob created events. IoT Hub is the event source for device created events. Your application is the event source for custom events that you define. Event sources are responsible for sending events to Event Grid.
+Nguồn sự kiện là nơi sự kiện xảy ra. Mỗi nguồn sự kiện liên quan đến một hoặc nhiều loại sự kiện. Ví dụ, Azure Storage là nguồn sự kiện cho các sự kiện blob được tạo. IoT Hub là nguồn sự kiện cho các sự kiện thiết bị được tạo. Ứng dụng của bạn là nguồn sự kiện cho các sự kiện tùy chỉnh mà bạn định nghĩa. Các nguồn sự kiện chịu trách nhiệm gửi các sự kiện đến Event Grid.
 
-##### Topics
+##### Chủ đề
 
-A topic holds events that have been published to Event Grid. You typically use a topic resource for a collection of related events. To respond to certain types of events, subscribers (an Azure service or other applications) decide which topics to subscribe to. There are several kinds of topics: custom topics, system topics, and partner topics.
+Một chủ đề lưu giữ các sự kiện đã được xuất bản đến Event Grid. Bạn thường sử dụng tài nguyên chủ đề cho một bộ sưu tập các sự kiện liên quan. Để phản hồi các loại sự kiện nhất định, người đăng ký (một dịch vụ Azure hoặc các ứng dụng khác) quyết định đăng ký chủ đề nào. Có một số loại chủ đề: chủ đề tùy chỉnh, chủ đề hệ thống và chủ đề đối tác.
 
-**System topics** are built-in topics provided by Azure services. You don't see system topics in your Azure subscription because the publisher owns the topics, but you can subscribe to them. To subscribe, you provide information about the resource you want to receive events from. As long as you have access to the resource, you can subscribe to its events.
+**Chủ đề hệ thống** là các chủ đề tích hợp được cung cấp bởi các dịch vụ Azure. Bạn không thấy các chủ đề hệ thống trong đăng ký Azure của mình vì nhà xuất bản sở hữu các chủ đề, nhưng bạn có thể đăng ký chúng. Để đăng ký, bạn cung cấp thông tin về tài nguyên bạn muốn nhận sự kiện từ đó. Miễn là bạn có quyền truy cập vào tài nguyên, bạn có thể đăng ký các sự kiện của nó.
 
-**Custom topics** are application and third-party topics. When you create or are assigned access to a custom topic, you see that custom topic in your subscription.
+**Chủ đề tùy chỉnh** là các chủ đề ứng dụng và bên thứ ba. Khi bạn tạo hoặc được gán quyền truy cập vào một chủ đề tùy chỉnh, bạn sẽ thấy chủ đề tùy chỉnh đó trong đăng ký của mình.
 
-**Partner topics** are a kind of topic used to subscribe to events published by a partner. The feature that enables this type of integration is called Partner Events. Through that integration, you get a partner topic where events from a partner system are made available. Once you have a partner topic, you create an event subscription as you would do for any other type of topic.
+**Chủ đề đối tác** là một loại chủ đề được sử dụng để đăng ký các sự kiện được xuất bản bởi một đối tác. Tính năng cho phép loại tích hợp này được gọi là Sự kiện Đối tác. Thông qua tích hợp đó, bạn có được một chủ đề đối tác nơi các sự kiện từ một hệ thống đối tác được cung cấp. Khi bạn có một chủ đề đối tác, bạn tạo một đăng ký sự kiện như bạn sẽ làm cho bất kỳ loại chủ đề nào khác.
 
-##### Event subscriptions
+##### Đăng ký sự kiện
 
-A subscription tells Event Grid which events on a topic you're interested in receiving. When creating the subscription, you provide an endpoint for handling the event. You can filter the events that are sent to the endpoint. You can filter by event type, or subject pattern. Set an expiration for event subscriptions that are only needed for a limited time and you don't want to worry about cleaning up those subscriptions.
+Một đăng ký cho Event Grid biết bạn quan tâm đến việc nhận các sự kiện nào trên một chủ đề. Khi tạo đăng ký, bạn cung cấp một điểm cuối để xử lý sự kiện. Bạn có thể lọc các sự kiện được gửi đến điểm cuối. Bạn có thể lọc theo loại sự kiện hoặc mẫu chủ đề. Đặt thời gian hết hạn cho các đăng ký sự kiện chỉ cần thiết trong một thời gian giới hạn và bạn không muốn lo lắng về việc dọn dẹp các đăng ký đó.
 
-##### Event handlers
+##### Trình xử lý sự kiện
 
-From an Event Grid perspective, an event handler is the place where the event is sent. The handler takes some further action to process the event. Event Grid supports several handler types. You can use a supported Azure service or your own webhook as the handler. Depending on the type of handler, Event Grid follows different mechanisms to guarantee the delivery of the event. For HTTP webhook event handlers, the event is retried until the handler returns a status code of `200 – OK`. For Azure Storage Queue, the events are retried until the Queue service successfully processes the message push into the queue.
+Từ góc độ Event Grid, trình xử lý sự kiện là nơi sự kiện được gửi đến. Trình xử lý thực hiện một số hành động tiếp theo để xử lý sự kiện. Event Grid hỗ trợ một số loại trình xử lý. Bạn có thể sử dụng một dịch vụ Azure được hỗ trợ hoặc webhook của riêng bạn làm trình xử lý. Tùy thuộc vào loại trình xử lý, Event Grid tuân theo các cơ chế khác nhau để đảm bảo việc phân phối sự kiện. Đối với các trình xử lý sự kiện webhook HTTP, sự kiện được thử lại cho đến khi trình xử lý trả về mã trạng thái `200 – OK`. Đối với Hàng đợi lưu trữ Azure, các sự kiện được thử lại cho đến khi dịch vụ Hàng đợi xử lý thành công việc đẩy thông điệp vào hàng đợi.
 
-##### Security
+##### Bảo mật
 
-Event Grid provides security for subscribing to topics and when publishing events to topics. When subscribing, you must have adequate permissions on the Event Grid topic. If using push delivery, the event handler is an Azure service, and a managed identity is used to authenticate Event Grid, the managed identity should have an appropriate RBAC role. For example, if sending events to Event Hubs, the managed identity used in the event subscription should be a member of the Event Hubs Data Sender role.
+Event Grid cung cấp bảo mật cho việc đăng ký các chủ đề và khi xuất bản các sự kiện đến các chủ đề. Khi đăng ký, bạn phải có đủ quyền trên chủ đề Event Grid. Nếu sử dụng phân phối đẩy, trình xử lý sự kiện là một dịch vụ Azure, và một danh tính được quản lý được sử dụng để xác thực Event Grid, danh tính được quản lý đó phải có một vai trò RBAC thích hợp. Ví dụ, nếu gửi các sự kiện đến Event Hubs, danh tính được quản lý được sử dụng trong đăng ký sự kiện phải là thành viên của vai trò Event Hubs Data Sender.
 
-### Discover event schemas
+### Khám phá lược đồ sự kiện
 
-Azure Event Grid supports two types of event schemas: Event Grid event schema and Cloud event schema. Events consist of a set of four required string properties. The properties are common to all events from any publisher.
+Azure Event Grid hỗ trợ hai loại lược đồ sự kiện: lược đồ sự kiện Event Grid và lược đồ sự kiện Cloud. Các sự kiện bao gồm một tập hợp bốn thuộc tính chuỗi bắt buộc. Các thuộc tính này là chung cho tất cả các sự kiện từ bất kỳ nhà xuất bản nào.
 
-The data object has properties that are specific to each publisher. For system topics, these properties are specific to the resource provider, such as Azure Storage or Azure Event Hubs.
+Đối tượng dữ liệu có các thuộc tính cụ thể cho mỗi nhà xuất bản. Đối với các chủ đề hệ thống, các thuộc tính này cụ thể cho nhà cung cấp tài nguyên, chẳng hạn như Azure Storage hoặc Azure Event Hubs.
 
-Event sources send events to Azure Event Grid in an array, which can have several event objects. When posting events to an Event Grid topic, the array can have a total size of up to 1 MB. Each event in the array is limited to 1 MB. If an event or the array is greater than the size limits, you receive the response `413 Payload Too Large`. Operations are charged in 64 KB increments though. So, events over 64 KB incur operations charges as though they were multiple events. For example, an event that is 130 KB would incur charges as though it were three separate events.
+Các nguồn sự kiện gửi các sự kiện đến Azure Event Grid trong một mảng, có thể có một số đối tượng sự kiện. Khi đăng các sự kiện lên một chủ đề Event Grid, mảng có thể có tổng kích thước lên đến 1 MB. Mỗi sự kiện trong mảng bị giới hạn ở 1 MB. Nếu một sự kiện hoặc mảng lớn hơn giới hạn kích thước, bạn sẽ nhận được phản hồi `413 Payload Too Large`. Tuy nhiên, các hoạt động được tính phí theo gia số 64 KB.
 
-Event Grid sends the events to subscribers in an array that has a single event. You can find the JSON schema for the Event Grid event and each Azure publisher's data payload in the [Event Schema store](https://github.com/Azure/azure-rest-api-specs/tree/master/specification/eventgrid/data-plane).
+Event Grid gửi các sự kiện đến người đăng ký trong một mảng có một sự kiện duy nhất. Bạn có thể tìm thấy lược đồ JSON cho sự kiện Event Grid và tải trọng dữ liệu của mỗi nhà xuất bản Azure trong [kho lược đồ sự kiện](https://github.com/Azure/azure-rest-api-specs/tree/master/specification/eventgrid/data-plane).
 
-#### Event schema
+#### Lược đồ sự kiện
 
-The following example shows the properties that are used by all event publishers:
+Ví dụ sau đây cho thấy các thuộc tính được sử dụng bởi tất cả các nhà xuất bản sự kiện:
 
 ```ts
 [
@@ -101,34 +101,34 @@ The following example shows the properties that are used by all event publishers
 ]
 ```
 
-#### Event properties
+#### Thuộc tính sự kiện
 
-All events have the same following top-level data:
+Tất cả các sự kiện đều có dữ liệu cấp cao nhất sau đây:
 
-| Property        | Type   | Required                                                                                                                                                 | Description                                                                                                                          |
+| Thuộc tính        | Loại   | Bắt buộc                                                                                                                                                 | Mô tả                                                                                                                          |
 | --------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| topic           | string | No. If not included, Event Grid stamps onto the event. If included, it must match the Event Grid topic Azure Resource Manager ID exactly.                | Full resource path to the event source. This field isn't writeable. Event Grid provides this value.                                  |
-| subject         | string | Yes                                                                                                                                                      | Publisher-defined path to the event subject.                                                                                         |
-| eventType       | string | Yes                                                                                                                                                      | One of the registered event types for this event source.                                                                             |
-| eventTime       | string | Yes                                                                                                                                                      | The time the event is generated based on the provider's UTC time.                                                                    |
-| id              | string | Yes                                                                                                                                                      | Unique identifier for the event.                                                                                                     |
-| data            | object | No                                                                                                                                                       | Event data specific to the resource provider.                                                                                        |
-| dataVersion     | string | No. If not included, it is stamped with an empty value.                                                                                                  | The schema version of the data object. The publisher defines the schema version.                                                     |
-| metadataVersion | string | No. If not included, Event Grid will stamp onto the event. If included, must match the Event Grid Schema `metadataVersion` exactly (currently, only `1`) | The schema version of the event metadata. Event Grid defines the schema of the top-level properties. Event Grid provides this value. |
+| topic           | string | Không. Nếu không được bao gồm, Event Grid sẽ đóng dấu vào sự kiện. Nếu được bao gồm, nó phải khớp chính xác với ID Azure Resource Manager của chủ đề Event Grid.                | Đường dẫn tài nguyên đầy đủ đến nguồn sự kiện. Trường này không thể ghi được. Event Grid cung cấp giá trị này.                                  |
+| subject         | string | Có                                                                                                                                                      | Đường dẫn do nhà xuất bản định nghĩa đến chủ đề sự kiện.                                                                                         |
+| eventType       | string | Có                                                                                                                                                      | Một trong các loại sự kiện đã đăng ký cho nguồn sự kiện này.                                                                             |
+| eventTime       | string | Có                                                                                                                                                      | Thời gian sự kiện được tạo dựa trên thời gian UTC của nhà cung cấp.                                                                    |
+| id              | string | Có                                                                                                                                                      | Định danh duy nhất cho sự kiện.                                                                                                     |
+| data            | object | Không                                                                                                                                                       | Dữ liệu sự kiện cụ thể cho nhà cung cấp tài nguyên.                                                                                        |
+| dataVersion     | string | Không. Nếu không được bao gồm, nó sẽ được đóng dấu bằng một giá trị trống.                                                                                                  | Phiên bản lược đồ của đối tượng dữ liệu. Nhà xuất bản định nghĩa phiên bản lược đồ.                                                     |
+| metadataVersion | string | Không. Nếu không được bao gồm, Event Grid sẽ đóng dấu vào sự kiện. Nếu được bao gồm, phải khớp chính xác với `metadataVersion` của Event Grid Schema (hiện tại, chỉ `1`) | Phiên bản lược đồ của siêu dữ liệu sự kiện. Event Grid định nghĩa lược đồ của các thuộc tính cấp cao nhất. Event Grid cung cấp giá trị này. |
 
-For custom topics, the event publisher determines the data object. The top-level data should have the same fields as standard resource-defined events.
+Đối với các chủ đề tùy chỉnh, nhà xuất bản sự kiện xác định đối tượng dữ liệu. Dữ liệu cấp cao nhất phải có các trường giống như các sự kiện được định nghĩa tài nguyên tiêu chuẩn.
 
-When publishing events to custom topics, create subjects for your events that make it easy for subscribers to know whether they're interested in the event. Subscribers use the subject to filter and route events. Consider providing the path for where the event happened, so subscribers can filter by segments of that path. The path enables subscribers to narrowly or broadly filter events. For example, if you provide a three segment path like `/A/B/C` in the subject, subscribers can filter by the first segment `/A` to get a broad set of events. Those subscribers get events with subjects like `/A/B/C` or `/A/D/E`. Other subscribers can filter by `/A/B` to get a narrower set of events.
+Khi xuất bản các sự kiện đến các chủ đề tùy chỉnh, hãy tạo các chủ đề cho các sự kiện của bạn để người đăng ký dễ dàng biết liệu họ có quan tâm đến sự kiện đó hay không. Người đăng ký sử dụng chủ đề để lọc và định tuyến các sự kiện. Cân nhắc cung cấp đường dẫn nơi sự kiện xảy ra, để người đăng ký có thể lọc theo các phân đoạn của đường dẫn đó. Đường dẫn cho phép người đăng ký lọc các sự kiện một cách hẹp hoặc rộng. Ví dụ, nếu bạn cung cấp một đường dẫn ba phân đoạn như `/A/B/C` trong chủ đề, người đăng ký có thể lọc theo phân đoạn đầu tiên `/A` để nhận một tập hợp rộng các sự kiện. Những người đăng ký đó sẽ nhận được các sự kiện có chủ đề như `/A/B/C` hoặc `/A/D/E`. Những người đăng ký khác có thể lọc theo `/A/B` để nhận một tập hợp các sự kiện hẹp hơn.
 
-Sometimes your subject needs more detail about what happened. For example, the **Storage Accounts** publisher provides the subject `/blobServices/default/containers/<container-name>/blobs/<file>` when a file is added to a container. A subscriber could filter by the path `/blobServices/default/containers/testcontainer` to get all events for that container but not other containers in the storage account. A subscriber could also filter or route by the suffix `.txt` to only work with text files.
+Đôi khi chủ đề của bạn cần thêm chi tiết về những gì đã xảy ra. Ví dụ, nhà xuất bản **Tài khoản lưu trữ** cung cấp chủ đề `/blobServices/default/containers/<tên-container>/blobs/<tệp>` khi một tệp được thêm vào một container. Một người đăng ký có thể lọc theo đường dẫn `/blobServices/default/containers/testcontainer` để nhận tất cả các sự kiện cho container đó nhưng không phải các container khác trong tài khoản lưu trữ. Một người đăng ký cũng có thể lọc hoặc định tuyến theo hậu tố `.txt` để chỉ làm việc với các tệp văn bản.
 
-#### Cloud events schema
+#### Lược đồ sự kiện đám mây
 
-In addition to its default event schema, Azure Event Grid natively supports events in the JSON implementation of CloudEvents v1.0 and HTTP protocol binding. CloudEvents is an open specification for describing event data.
+Ngoài lược đồ sự kiện mặc định của mình, Azure Event Grid hỗ trợ nguyên bản các sự kiện trong triển khai JSON của CloudEvents v1.0 và liên kết giao thức HTTP. CloudEvents là một đặc tả mở để mô tả dữ liệu sự kiện.
 
-CloudEvents simplifies interoperability by providing a common event schema for publishing, and consuming cloud based events. This schema allows for uniform tooling, standard ways of routing & handling events, and universal ways of deserializing the outer event schema. With a common schema, you can more easily integrate work across platforms.
+CloudEvents đơn giản hóa khả năng tương tác bằng cách cung cấp một lược đồ sự kiện chung để xuất bản và tiêu thụ các sự kiện dựa trên đám mây. Lược đồ này cho phép các công cụ thống nhất, các cách tiêu chuẩn để định tuyến & xử lý các sự kiện, và các cách phổ biến để khử tuần tự lược đồ sự kiện bên ngoài. Với một lược đồ chung, bạn có thể dễ dàng tích hợp công việc trên các nền tảng.
 
-Here is an example of an Azure Blob Storage event in CloudEvents format:
+Đây là một ví dụ về một sự kiện Azure Blob Storage ở định dạng CloudEvents:
 
 ```json
 {
@@ -156,45 +156,45 @@ Here is an example of an Azure Blob Storage event in CloudEvents format:
 }
 ```
 
-A detailed description of the available fields, their types, and definitions in CloudEvents v1.0 is [available here](https://github.com/cloudevents/spec/blob/v1.0/spec.md#required-attributes).
+Mô tả chi tiết các trường có sẵn, loại và định nghĩa của chúng trong CloudEvents v1.0 [có sẵn tại đây](https://github.com/cloudevents/spec/blob/v1.0/spec.md#required-attributes).
 
-The headers values for events delivered in the CloudEvents schema and the Event Grid schema are the same except for `content-type`. For CloudEvents schema, that header value is `"content-type":"application/cloudevents+json; charset=utf-8"`. For Event Grid schema, that header value is `"content-type":"application/json; charset=utf-8"`.
+Các giá trị tiêu đề cho các sự kiện được phân phối trong lược đồ CloudEvents và lược đồ Event Grid là giống nhau ngoại trừ `content-type`. Đối với lược đồ CloudEvents, giá trị tiêu đề đó là `"content-type":"application/cloudevents+json; charset=utf-8"`. Đối với lược đồ Event Grid, giá trị tiêu đề đó là `"content-type":"application/json; charset=utf-8"`.
 
-You can use Event Grid for both input and output of events in CloudEvents schema. You can use CloudEvents for system events, like Blob Storage events and IoT Hub events, and custom events. It can also transform those events on the wire back and forth.
+Bạn có thể sử dụng Event Grid cho cả đầu vào và đầu ra của các sự kiện trong lược đồ CloudEvents. Bạn có thể sử dụng CloudEvents cho các sự kiện hệ thống, như các sự kiện Blob Storage và các sự kiện IoT Hub, và các sự kiện tùy chỉnh. Nó cũng có thể chuyển đổi các sự kiện đó trên dây qua lại.
 
-### Explore event delivery durability
+### Khám phá độ bền phân phối sự kiện
 
-Event Grid provides durable delivery. It tries to deliver each event at least once for each matching subscription immediately. If a subscriber's endpoint doesn't acknowledge receipt of an event or if there's a failure, Event Grid retries delivery based on a fixed retry schedule and retry policy. By default, Event Grid delivers one event at a time to the subscriber, and the payload is an array with a single event.
+Event Grid cung cấp khả năng phân phối bền vững. Nó cố gắng phân phối mỗi sự kiện ít nhất một lần cho mỗi đăng ký khớp ngay lập tức. Nếu điểm cuối của người đăng ký không xác nhận đã nhận được sự kiện hoặc nếu có lỗi, Event Grid sẽ thử lại việc phân phối dựa trên một lịch trình thử lại cố định và chính sách thử lại. Theo mặc định, Event Grid phân phối một sự kiện tại một thời điểm cho người đăng ký, và tải trọng là một mảng với một sự kiện duy nhất.
 
-:information_source: Event Grid doesn't guarantee order for event delivery, so subscribers may receive them out of order.
+:information_source: Event Grid không đảm bảo thứ tự cho việc phân phối sự kiện, vì vậy người đăng ký có thể nhận chúng không theo thứ tự.
 
-#### Retry schedule
+#### Lịch trình thử lại
 
-When Event Grid receives an error for an event delivery attempt, Event Grid decides whether it should: retry the delivery, dead-letter the event, or drop the event based on the type of the error.
+Khi Event Grid nhận được lỗi cho một lần thử phân phối sự kiện, Event Grid quyết định xem nó có nên: thử lại việc phân phối, đưa sự kiện vào thư mục dead-letter, hoặc bỏ sự kiện dựa trên loại lỗi.
 
-If the error returned by the subscribed endpoint is a configuration-related error that can't be fixed with retries, Event Grid will either: perform dead-lettering on the event, or drop the event if dead-letter isn't configured.
+Nếu lỗi được trả về bởi điểm cuối đã đăng ký là một lỗi liên quan đến cấu hình mà không thể khắc phục được bằng cách thử lại, Event Grid sẽ: thực hiện dead-lettering cho sự kiện, hoặc bỏ sự kiện nếu dead-letter không được cấu hình.
 
-The following table describes the types of endpoints and errors for which retry doesn't happen:
+Bảng sau mô tả các loại điểm cuối và các lỗi mà việc thử lại không xảy ra:
 
-| Endpoint Type   | Error Codes                                                              |
+| Loại điểm cuối   | Mã lỗi                                                              |
 | --------------- | ------------------------------------------------------------------------ |
-| Azure Resources | 400 (Bad request), 413 (Request entity is too large)                     |
-| Webhook         | 400 (Bad request), 413 (Request entity is too large), 401 (Unauthorized) |
+| Tài nguyên Azure | 400 (Yêu cầu xấu), 413 (Thực thể yêu cầu quá lớn)                     |
+| Webhook         | 400 (Yêu cầu xấu), 413 (Thực thể yêu cầu quá lớn), 401 (Không được ủy quyền) |
 
-:bangbang: If Dead-Letter isn't configured for an endpoint, events will be dropped when the above errors happen. Consider configuring Dead-Letter if you don't want these kinds of events to be dropped.
+:bangbang: Nếu Dead-Letter không được cấu hình cho một điểm cuối, các sự kiện sẽ bị loại bỏ khi các lỗi trên xảy ra. Cân nhắc cấu hình Dead-Letter nếu bạn không muốn các loại sự kiện này bị loại bỏ.
 
-If the error returned by the subscribed endpoint isn't among the previous list, Event Grid waits 30 seconds for a response after delivering a message. After 30 seconds, if the endpoint hasn’t responded, the message is queued for retry. Event Grid uses an exponential backoff retry policy for event delivery.
+Nếu lỗi được trả về bởi điểm cuối đã đăng ký không nằm trong danh sách trước đó, Event Grid đợi 30 giây để nhận phản hồi sau khi phân phối một thông điệp. Sau 30 giây, nếu điểm cuối chưa phản hồi, thông điệp sẽ được xếp hàng để thử lại. Event Grid sử dụng chính sách thử lại lũy thừa giảm dần cho việc phân phối sự kiện.
 
-If the endpoint responds within 3 minutes, Event Grid attempts to remove the event from the retry queue on a best effort basis but duplicates may still be received. Event Grid adds a small randomization to all retry steps and may opportunistically skip certain retries if an endpoint is consistently unhealthy, down for a long period, or appears to be overwhelmed.
+Nếu điểm cuối phản hồi trong vòng 3 phút, Event Grid cố gắng loại bỏ sự kiện khỏi hàng đợi thử lại một cách tốt nhất có thể nhưng các bản sao có thể vẫn được nhận. Event Grid thêm một chút ngẫu nhiên hóa vào tất cả các bước thử lại và có thể bỏ qua một số lần thử lại nếu một điểm cuối không khỏe mạnh một cách nhất quán, không hoạt động trong một thời gian dài hoặc dường như bị quá tải.
 
-#### Retry policy
+#### Chính sách thử lại
 
-You can customize the retry policy when creating an event subscription by using the following two configurations. An event is dropped if either of the limits of the retry policy is reached.
+Bạn có thể tùy chỉnh chính sách thử lại khi tạo một đăng ký sự kiện bằng cách sử dụng hai cấu hình sau. Một sự kiện bị loại bỏ nếu một trong các giới hạn của chính sách thử lại bị đạt.
 
-- **Maximum number of attempts** - The value must be an integer between 1 and 30. The default value is 30.
-- **Event time-to-live (TTL)** - The value must be an integer between 1 and 1440. The default value is 1440 minutes
+- **Số lần thử tối đa** - Giá trị phải là một số nguyên từ 1 đến 30. Giá trị mặc định là 30.
+- **Thời gian tồn tại của sự kiện (TTL)** - Giá trị phải là một số nguyên từ 1 đến 1440. Giá trị mặc định là 1440 phút
 
-The following example shows setting the maximum number of attempts to 18 by using the Azure CLI.
+Ví dụ sau cho thấy cách đặt số lần thử tối đa là 18 bằng Azure CLI.
 
 ```sh
 az eventgrid event-subscription create \
@@ -205,115 +205,115 @@ az eventgrid event-subscription create \
   --max-delivery-attempts 18
 ```
 
-#### Output batching
+#### Xử lý hàng loạt đầu ra
 
-You can configure Event Grid to batch events for delivery for improved HTTP performance in high-throughput scenarios. Batching is turned off by default and can be turned on per-subscription via the portal, CLI, PowerShell, or SDKs.
+Bạn có thể cấu hình Event Grid để xử lý hàng loạt các sự kiện để phân phối nhằm cải thiện hiệu suất HTTP trong các kịch bản thông lượng cao. Xử lý hàng loạt bị tắt theo mặc định và có thể được bật cho mỗi đăng ký thông qua cổng thông tin, CLI, PowerShell hoặc SDK.
 
-Batched delivery has two settings:
+Phân phối hàng loạt có hai cài đặt:
 
-- **Max events per batch** - Maximum number of events Event Grid delivers per batch. This number won't be exceeded, however fewer events may be delivered if no other events are available at the time of publish. Event Grid doesn't delay events to create a batch if fewer events are available. Must be between 1 and 5,000.
-- **Preferred batch size in kilobytes** - Target ceiling for batch size in kilobytes. Similar to max events, the batch size may be smaller if more events aren't available at the time of publish. It's possible that a batch is larger than the preferred batch size if a single event is larger than the preferred size. For example, if the preferred size is 4 KB and a 10-KB event is pushed to Event Grid, the 10-KB event will still be delivered in its own batch rather than being dropped.
+- **Số sự kiện tối đa mỗi lô** - Số lượng sự kiện tối đa mà Event Grid phân phối mỗi lô. Con số này sẽ không bị vượt quá, tuy nhiên có thể có ít sự kiện hơn được phân phối nếu không có sự kiện nào khác có sẵn tại thời điểm xuất bản. Event Grid không trì hoãn các sự kiện để tạo một lô nếu có ít sự kiện hơn. Phải từ 1 đến 5.000.
+- **Kích thước lô ưu tiên tính bằng kilobyte** - Ngưỡng mục tiêu cho kích thước lô tính bằng kilobyte. Tương tự như số sự kiện tối đa, kích thước lô có thể nhỏ hơn nếu không có nhiều sự kiện hơn có sẵn tại thời điểm xuất bản. Có thể một lô lớn hơn kích thước lô ưu tiên nếu một sự kiện duy nhất lớn hơn kích thước ưu tiên. Ví dụ, nếu kích thước ưu tiên là 4 KB và một sự kiện 10 KB được đẩy đến Event Grid, sự kiện 10 KB vẫn sẽ được phân phối trong lô riêng của nó thay vì bị loại bỏ.
 
-#### Delayed delivery
+#### Phân phối bị trì hoãn
 
-As an endpoint experiences delivery failures, Event Grid begins to delay the delivery and retry of events to that endpoint. For example, if the first 10 events published to an endpoint fail, Event Grid assumes that the endpoint is experiencing issues and will delay all subsequent retries, and new deliveries, for some time - in some cases up to several hours.
+Khi một điểm cuối gặp lỗi phân phối, Event Grid bắt đầu trì hoãn việc phân phối và thử lại các sự kiện đến điểm cuối đó. Ví dụ, nếu 10 sự kiện đầu tiên được xuất bản đến một điểm cuối bị lỗi, Event Grid giả định rằng điểm cuối đang gặp sự cố và sẽ trì hoãn tất cả các lần thử lại tiếp theo và các lần phân phối mới, trong một khoảng thời gian - trong một số trường hợp lên đến vài giờ.
 
-The functional purpose of delayed delivery is to protect unhealthy endpoints and the Event Grid system. Without back-off and delay of delivery to unhealthy endpoints, Event Grid's retry policy and volume capabilities can easily overwhelm a system.
+Mục đích chức năng của việc phân phối bị trì hoãn là để bảo vệ các điểm cuối không khỏe mạnh và hệ thống Event Grid. Nếu không có việc lùi lại và trì hoãn việc phân phối đến các điểm cuối không khỏe mạnh, chính sách thử lại và khả năng khối lượng của Event Grid có thể dễ dàng làm quá tải một hệ thống.
 
-#### Dead-letter events
+#### Sự kiện dead-letter
 
-When Event Grid can't deliver an event within a certain time period or after trying to deliver the event a number of times, it can send the undelivered event to a storage account. This process is known as **dead-lettering**. Event Grid dead-letters an event when **one of the following** conditions is met.
+Khi Event Grid không thể phân phối một sự kiện trong một khoảng thời gian nhất định hoặc sau khi cố gắng phân phối sự kiện một số lần, nó có thể gửi sự kiện không được phân phối đến một tài khoản lưu trữ. Quá trình này được gọi là **dead-lettering**. Event Grid dead-letters một sự kiện khi **một trong các** điều kiện sau đây được đáp ứng.
 
-- Event isn't delivered within the **time-to-live** period.
-- The **number of tries** to deliver the event exceeds the limit.
+- Sự kiện không được phân phối trong thời gian **time-to-live**.
+- **Số lần thử** phân phối sự kiện vượt quá giới hạn.
 
-If either of the conditions is met, the event is dropped or dead-lettered. By default, Event Grid doesn't turn on dead-lettering. To enable it, you must specify a storage account to hold undelivered events when creating the event subscription. You pull events from this storage account to resolve deliveries.
+Nếu một trong các điều kiện được đáp ứng, sự kiện sẽ bị loại bỏ hoặc dead-lettered. Theo mặc định, Event Grid không bật dead-lettering. Để bật nó, bạn phải chỉ định một tài khoản lưu trữ để giữ các sự kiện không được phân phối khi tạo đăng ký sự kiện. Bạn kéo các sự kiện từ tài khoản lưu trữ này để giải quyết các lần phân phối.
 
-If Event Grid receives a 400 (Bad Request) or 413 (Request Entity Too Large) response code, it immediately schedules the event for dead-lettering. These response codes indicate delivery of the event failed.
+Nếu Event Grid nhận được mã phản hồi 400 (Bad Request) hoặc 413 (Request Entity Too Large), nó sẽ lập tức lên lịch cho sự kiện dead-lettering. Các mã phản hồi này chỉ ra rằng việc phân phối sự kiện đã thất bại.
 
-There's a five-minute delay between the last attempt to deliver an event and delivery to the dead-letter location. This delay is intended to reduce the number of Blob storage operations. If the dead-letter location is unavailable for four hours, the event is dropped.
+Có một độ trễ năm phút giữa lần thử cuối cùng để phân phối một sự kiện và việc phân phối đến vị trí dead-letter. Độ trễ này nhằm giảm số lượng hoạt động lưu trữ Blob. Nếu vị trí dead-letter không khả dụng trong bốn giờ, sự kiện sẽ bị loại bỏ.
 
-#### Custom delivery properties
+#### Thuộc tính phân phối tùy chỉnh
 
-Event subscriptions allow you to set up HTTP headers that are included in delivered events. This capability allows you to set custom headers that are required by a destination. You can set up to 10 headers when creating an event subscription. Each header value shouldn't be greater than 4,096 bytes. You can set custom headers on the events that are delivered to the following destinations:
+Đăng ký sự kiện cho phép bạn thiết lập các tiêu đề HTTP được bao gồm trong các sự kiện được phân phối. Khả năng này cho phép bạn đặt các tiêu đề tùy chỉnh được yêu cầu bởi một đích đến. Bạn có thể thiết lập tối đa 10 tiêu đề khi tạo đăng ký sự kiện. Mỗi giá trị tiêu đề không được lớn hơn 4.096 byte. Bạn có thể đặt các tiêu đề tùy chỉnh trên các sự kiện được phân phối đến các đích sau:
 
 - Webhooks
-- Azure Service Bus topics and queues
+- Các chủ đề và hàng đợi Azure Service Bus
 - Azure Event Hubs
 - Relay Hybrid Connections
 
-Before setting the dead-letter location, you must have a storage account with a container. You provide the endpoint for this container when creating the event subscription.
+Trước khi đặt vị trí dead-letter, bạn phải có một tài khoản lưu trữ với một container. Bạn cung cấp điểm cuối cho container này khi tạo đăng ký sự kiện.
 
-### Control access to events
+### Kiểm soát quyền truy cập vào các sự kiện
 
-Azure Event Grid allows you to control the level of access given to different users to do various management operations such as list event subscriptions, create new ones, and generate keys. Event Grid uses Azure role-based access control (Azure RBAC).
+Azure Event Grid cho phép bạn kiểm soát mức độ truy cập được cấp cho các người dùng khác nhau để thực hiện các hoạt động quản lý khác nhau như liệt kê các đăng ký sự kiện, tạo các đăng ký mới và tạo khóa. Event Grid sử dụng kiểm soát truy cập dựa trên vai trò của Azure (Azure RBAC).
 
-#### Built-in roles
+#### Các vai trò tích hợp sẵn
 
-Event Grid provides the following built-in roles:
+Event Grid cung cấp các vai trò tích hợp sẵn sau:
 
-| Role                                | Description                                               |
-| ----------------------------------- | --------------------------------------------------------- |
-| Event Grid Subscription Reader      | Lets you read Event Grid event subscriptions.             |
-| Event Grid Subscription Contributor | Lets you manage Event Grid event subscription operations. |
-| Event Grid Contributor              | Lets you create and manage Event Grid resources.          |
-| Event Grid Data Sender              | Lets you send events to Event Grid topics.                |
+| Vai trò                                | Mô tả                                               |
+| --------------- | --------------------------------------------------------- |
+| Event Grid Subscription Reader      | Cho phép bạn đọc các đăng ký sự kiện Event Grid.             |
+| Event Grid Subscription Contributor | Cho phép bạn quản lý các hoạt động đăng ký sự kiện Event Grid. |
+| Event Grid Contributor              | Cho phép bạn tạo và quản lý các tài nguyên Event Grid.          |
+| Event Grid Data Sender              | Cho phép bạn gửi các sự kiện đến các chủ đề Event Grid.                |
 
-The Event Grid Subscription Reader and Event Grid Subscription Contributor roles are for managing event subscriptions. They're important when implementing event domains because they give users the permissions they need to subscribe to topics in your event domain. These roles are focused on event subscriptions and don't grant access for actions such as creating topics.
+Các vai trò Event Grid Subscription Reader và Event Grid Subscription Contributor dùng để quản lý các đăng ký sự kiện. Chúng quan trọng khi triển khai các miền sự kiện vì chúng cấp cho người dùng các quyền cần thiết để đăng ký các chủ đề trong miền sự kiện của bạn. Các vai trò này tập trung vào các đăng ký sự kiện và không cấp quyền truy cập cho các hành động như tạo chủ đề.
 
-The Event Grid Contributor role allows you to create and manage Event Grid resources.
+Vai trò Event Grid Contributor cho phép bạn tạo và quản lý các tài nguyên Event Grid.
 
-#### Permissions for event subscriptions
+#### Quyền cho đăng ký sự kiện
 
-If you're using an event handler that isn't a WebHook (such as an event hub or queue storage), you need write access to that resource. This permissions check prevents an unauthorized user from sending events to your resource.
+Nếu bạn đang sử dụng một trình xử lý sự kiện không phải là WebHook (chẳng hạn như một event hub hoặc queue storage), bạn cần quyền ghi vào tài nguyên đó. Việc kiểm tra quyền này ngăn chặn một người dùng không được ủy quyền gửi các sự kiện đến tài nguyên của bạn.
 
-You must have the **Microsoft.EventGrid/EventSubscriptions/Write** permission on the resource that is the event source. You need this permission because you're writing a new subscription at the scope of the resource. The required resource differs based on whether you're subscribing to a system topic or custom topic. Both types are described in this section.
+Bạn phải có quyền **Microsoft.EventGrid/EventSubscriptions/Write** trên tài nguyên là nguồn sự kiện. Bạn cần quyền này vì bạn đang ghi một đăng ký mới ở phạm vi của tài nguyên. Tài nguyên bắt buộc khác nhau tùy thuộc vào việc bạn đang đăng ký một chủ đề hệ thống hay chủ đề tùy chỉnh. Cả hai loại đều được mô tả trong phần này.
 
-| Topic Type    | Description                                                                                                                                                                                                                                                               |
+| Loại chủ đề    | Mô tả                                                                                                                                                                                                                                                               |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| System topics | Need permission to write a new event subscription at the scope of the resource publishing the event. The format of the resource is: `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/{resource-provider}/{resource-type}/{resource-name}` |
-| Custom topics | Need permission to write a new event subscription at the scope of the event grid topic. The format of the resource is: `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.EventGrid/topics/{topic-name}`                          |
+| Chủ đề hệ thống | Cần quyền ghi một đăng ký sự kiện mới ở phạm vi của tài nguyên xuất bản sự kiện. Định dạng của tài nguyên là: `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/{resource-provider}/{resource-type}/{resource-name}` |
+| Chủ đề tùy chỉnh | Cần quyền ghi một đăng ký sự kiện mới ở phạm vi của chủ đề event grid. Định dạng của tài nguyên là: `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.EventGrid/topics/{topic-name}`                          |
 
-### Receive events by using webhooks
+### Nhận sự kiện bằng cách sử dụng webhooks
 
-Webhooks are one of the many ways to receive events from Azure Event Grid. When a new event is ready, Event Grid service POSTs an HTTP request to the configured endpoint with the event in the request body.
+Webhooks là một trong nhiều cách để nhận các sự kiện từ Azure Event Grid. Khi một sự kiện mới đã sẵn sàng, dịch vụ Event Grid gửi yêu cầu HTTP đến điểm cuối được cấu hình với sự kiện trong phần thân yêu cầu.
 
-Like many other services that support webhooks, Event Grid requires you to prove ownership of your Webhook endpoint before it starts delivering events to that endpoint. This requirement prevents a malicious user from flooding your endpoint with events.
+Giống như nhiều dịch vụ khác hỗ trợ webhook, Event Grid yêu cầu bạn chứng minh quyền sở hữu điểm cuối Webhook của mình trước khi nó bắt đầu phân phối các sự kiện đến điểm cuối đó. Yêu cầu này ngăn chặn một người dùng độc hại làm ngập điểm cuối của bạn bằng các sự kiện.
 
-When you use any of the following three Azure services, the Azure infrastructure automatically handles this validation:
+Khi bạn sử dụng bất kỳ ba dịch vụ Azure sau đây, cơ sở hạ tầng Azure tự động xử lý xác thực này:
 
-- Azure Logic Apps with Event Grid Connector
-- Azure Automation via webhook
-- Azure Functions with Event Grid Trigger
+- Azure Logic Apps với Event Grid Connector
+- Azure Automation thông qua webhook
+- Azure Functions với Event Grid Trigger
 
-#### Endpoint validation with Event Grid events
+#### Xác thực điểm cuối với các sự kiện Event Grid
 
-If you're using any other type of endpoint, such as an HTTP trigger based Azure function, your endpoint code needs to participate in a validation handshake with Event Grid. Event Grid supports two ways of validating the subscription.
+Nếu bạn đang sử dụng bất kỳ loại điểm cuối nào khác, chẳng hạn như một hàm Azure dựa trên trình kích hoạt HTTP, mã điểm cuối của bạn cần tham gia vào quá trình bắt tay xác thực với Event Grid. Event Grid hỗ trợ hai cách xác thực đăng ký.
 
-- **Synchronous handshake**: At the time of event subscription creation, Event Grid sends a subscription validation event to your endpoint. The schema of this event is similar to any other Event Grid event. The data portion of this event includes a `validationCode` property. Your application verifies that the validation request is for an expected event subscription, and returns the validation code in the response synchronously. This handshake mechanism is supported in all Event Grid versions.
-- **Asynchronous handshake**: In certain cases, you can't return the ValidationCode in response synchronously. For example, if you use a third-party service (like [Zapier](https://zapier.com/) or [IFTTT](https://ifttt.com/)), you can't programmatically respond with the validation code.
+- **Bắt tay đồng bộ**: Tại thời điểm tạo đăng ký sự kiện, Event Grid gửi một sự kiện xác thực đăng ký đến điểm cuối của bạn. Lược đồ của sự kiện này tương tự như bất kỳ sự kiện Event Grid nào khác. Phần dữ liệu của sự kiện này bao gồm một thuộc tính `validationCode`. Ứng dụng của bạn xác minh rằng yêu cầu xác thực là dành cho một đăng ký sự kiện dự kiến, và trả về mã xác thực trong phản hồi một cách đồng bộ. Cơ chế bắt tay này được hỗ trợ trong tất cả các phiên bản Event Grid.
+- **Bắt tay không đồng bộ**: Trong một số trường hợp, bạn không thể trả về ValidationCode trong phản hồi một cách đồng bộ. Ví dụ, nếu bạn sử dụng một dịch vụ bên thứ ba (như [Zapier](https://zapier.com/) hoặc [IFTTT](https://ifttt.com/)), bạn không thể phản hồi theo chương trình với mã xác thực.
 
-Starting with version 2018-05-01-preview, Event Grid supports a manual validation handshake. If you're creating an event subscription with an SDK or tool that uses API version 2018-05-01-preview or later, Event Grid sends a `validationUrl` property in the data portion of the subscription validation event. To complete the handshake, find that URL in the event data and do a GET request to it. You can use either a REST client or your web browser.
+Bắt đầu với phiên bản 2018-05-01-preview, Event Grid hỗ trợ một quá trình bắt tay xác thực thủ công. Nếu bạn đang tạo một đăng ký sự kiện với một SDK hoặc công cụ sử dụng phiên bản API 2018-05-01-preview trở lên, Event Grid gửi một thuộc tính `validationUrl` trong phần dữ liệu của sự kiện xác thực đăng ký. Để hoàn tất quá trình bắt tay, hãy tìm URL đó trong dữ liệu sự kiện và thực hiện yêu cầu GET đến đó. Bạn có thể sử dụng máy khách REST hoặc trình duyệt web của mình.
 
-The provided URL is valid for 5 minutes. During that time, the provisioning state of the event subscription is `AwaitingManualAction`. If you don't complete the manual validation within 5 minutes, the provisioning state is set to `Failed`. You have to create the event subscription again before starting the manual validation.
+URL được cung cấp có giá trị trong 5 phút. Trong thời gian đó, trạng thái cấp phép của đăng ký sự kiện là `AwaitingManualAction`. Nếu bạn không hoàn tất xác thực thủ công trong vòng 5 phút, trạng thái cấp phép sẽ được đặt thành `Failed`. Bạn phải tạo lại đăng ký sự kiện trước khi bắt đầu xác thực thủ công.
 
-This authentication mechanism also requires the webhook endpoint to return an HTTP status code of 200 so that it knows that the POST for the validation event was accepted before it can be put in the manual validation mode. In other words, if the endpoint returns 200 but doesn't return back a validation response synchronously, the mode is transitioned to the manual validation mode. If there's a GET on the validation URL within 5 minutes, the validation handshake is considered to be successful.
+Cơ chế xác thực này cũng yêu cầu điểm cuối webhook trả về mã trạng thái HTTP 200 để nó biết rằng yêu cầu POST cho sự kiện xác thực đã được chấp nhận trước khi nó có thể được đặt ở chế độ xác thực thủ công. Nói cách khác, nếu điểm cuối trả về 200 nhưng không trả về phản hồi xác thực đồng bộ, chế độ sẽ chuyển sang chế độ xác thực thủ công. Nếu có yêu cầu GET trên URL xác thực trong vòng 5 phút, quá trình bắt tay xác thực được coi là thành công.
 
-:information_source: Using self-signed certificates for validation isn't supported. Use a signed certificate from a commercial certificate authority (CA) instead.
+:information_source: Việc sử dụng chứng chỉ tự ký để xác thực không được hỗ trợ. Thay vào đó, hãy sử dụng chứng chỉ đã ký từ một cơ quan cấp chứng chỉ thương mại (CA).
 
-### Filter events
+### Lọc sự kiện
 
-When creating an event subscription, you have three options for filtering:
+Khi tạo đăng ký sự kiện, bạn có ba tùy chọn để lọc:
 
-- Event types
-- Subject begins with or ends with
-- Advanced fields and operators
+- Loại sự kiện
+- Chủ đề bắt đầu bằng hoặc kết thúc bằng
+- Các trường và toán tử nâng cao
 
-#### Event type filtering
+#### Lọc theo loại sự kiện
 
-By default, all event types for the event source are sent to the endpoint. You can decide to send only certain event types to your endpoint. For example, you can get notified of updates to your resources, but not notified for other operations like deletions. In that case, filter by the `Microsoft.Resources.ResourceWriteSuccess` event type. Provide an array with the event types, or specify `All` to get all event types for the event source.
+Theo mặc định, tất cả các loại sự kiện cho nguồn sự kiện được gửi đến điểm cuối. Bạn có thể quyết định chỉ gửi các loại sự kiện nhất định đến điểm cuối của mình. Ví dụ, bạn có thể nhận thông báo về các bản cập nhật cho tài nguyên của mình, nhưng không nhận thông báo cho các hoạt động khác như xóa. Trong trường hợp đó, hãy lọc theo loại sự kiện `Microsoft.Resources.ResourceWriteFailure` hoặc `Microsoft.Resources.ResourceWriteSuccess`. Cung cấp một mảng với các loại sự kiện, hoặc chỉ định `All` để nhận tất cả các loại sự kiện cho nguồn sự kiện.
 
-The JSON syntax for filtering by event type is:
+Cú pháp JSON để lọc theo loại sự kiện là:
 
 ```json
 "filter": {
@@ -324,11 +324,11 @@ The JSON syntax for filtering by event type is:
 }
 ```
 
-#### Subject filtering
+#### Lọc theo chủ đề
 
-For simple filtering by subject, specify a starting or ending value for the subject. For example, you can specify the subject ends with `.txt` to only get events related to uploading a text file to storage account. Or, you can filter the subject begins with `/blobServices/default/containers/testcontainer` to get all events for that container but not other containers in the storage account.
+Để lọc đơn giản theo chủ đề, hãy chỉ định một giá trị bắt đầu hoặc kết thúc cho chủ đề. Ví dụ, bạn có thể chỉ định chủ đề kết thúc bằng `.txt` để chỉ nhận các sự kiện liên quan đến việc tải lên một tệp văn bản vào tài khoản lưu trữ. Hoặc, bạn có thể lọc chủ đề bắt đầu bằng `/blobServices/default/containers/testcontainer` để nhận tất cả các sự kiện cho container đó nhưng không phải các container khác trong tài khoản lưu trữ.
 
-The JSON syntax for filtering by subject is:
+Cú pháp JSON để lọc theo chủ đề là:
 
 ```json
 "filter": {
@@ -337,15 +337,15 @@ The JSON syntax for filtering by subject is:
 }
 ```
 
-#### Advanced filtering
+#### Lọc nâng cao
 
-To filter by values in the data fields and specify the comparison operator, use the advanced filtering option. In advanced filtering, you specify the:
+Để lọc theo các giá trị trong các trường dữ liệu và chỉ định toán tử so sánh, hãy sử dụng tùy chọn lọc nâng cao. Trong lọc nâng cao, bạn chỉ định:
 
-- operator type - The type of comparison.
-- key - The field in the event data that you're using for filtering. It can be a number, boolean, or string.
-- value or values - The value or values to compare to the key.
+- loại toán tử - Loại so sánh.
+- khóa - Trường trong dữ liệu sự kiện mà bạn đang sử dụng để lọc. Nó có thể là một số, boolean hoặc chuỗi.
+- giá trị hoặc các giá trị - Giá trị hoặc các giá trị để so sánh với khóa.
 
-The JSON syntax for using advanced filters is:
+Cú pháp JSON để sử dụng các bộ lọc nâng cao là:
 
 ```json
 "filter": {

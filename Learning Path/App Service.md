@@ -1,268 +1,268 @@
 # Azure App Service
 
-## Explore Azure App Service
+## Khám phá Azure App Service
 
-Learn about the key components of Azure App Service and how App Service can help you create, maintain, and deploy web apps more efficiently.
+Tìm hiểu về các thành phần chính của Azure App Service và cách App Service có thể giúp bạn tạo, duy trì và triển khai các ứng dụng web hiệu quả hơn.
 
-### Examine Azure App Service
+### Khám phá Azure App Service
 
-Azure App Service is an HTTP-based service for hosting web applications, REST APIs, and mobile back ends. You can develop in your favorite programming language or framework. Applications run and scale with ease on both Windows and Linux-based environments.
+Azure App Service là một dịch vụ dựa trên HTTP để lưu trữ các ứng dụng web, REST API và back end di động. Bạn có thể phát triển bằng ngôn ngữ lập trình hoặc framework yêu thích của mình. Các ứng dụng chạy và mở rộng dễ dàng trên cả môi trường dựa trên Windows và Linux.
 
-#### Built-in auto scale support
+#### Hỗ trợ tự động điều chỉnh tỷ lệ tích hợp sẵn
 
-The ability to scale up/down or scale out/in is baked into the Azure App Service. Depending on the usage of the web app, you can scale the resources of the underlying machine that is hosting your web app up/down. Resources include the number of cores or the amount of RAM available. Scaling out/in is the ability to increase, or decrease, the number of machine instances that are running your web app.
+Khả năng scale up/down hoặc scale out/in được tích hợp sẵn trong Azure App Service. Tùy thuộc vào việc sử dụng ứng dụng web, bạn có thể scale up/down các tài nguyên của máy chủ lưu trữ ứng dụng web của bạn. Tài nguyên bao gồm số lượng core hoặc lượng RAM khả dụng. Scale out/in là khả năng tăng hoặc giảm số lượng phiên bản máy đang chạy ứng dụng web của bạn.
 
-#### Container support
+#### Hỗ trợ Container
 
-With Azure App Service, you can deploy and run containerized web apps on Windows and Linux. You can pull container images from a private Azure Container Registry or Docker Hub. Azure App Service also supports multi-container apps, Windows containers, and Docker Compose for orchestrating container instances.
+Với Azure App Service, bạn có thể triển khai và chạy các ứng dụng web được container hóa trên Windows và Linux. Bạn có thể kéo các image container từ Azure Container Registry riêng tư hoặc Docker Hub. Azure App Service cũng hỗ trợ các ứng dụng đa container, Windows containers và Docker Compose để điều phối các phiên bản container.
 
-#### Continuous integration/deployment support
+#### Hỗ trợ tích hợp/triển khai liên tục
 
-The Azure portal provides out-of-the-box continuous integration and deployment with Azure DevOps Services, GitHub, Bitbucket, FTP, or a local Git repository on your development machine. Connect your web app with any of the above sources and App Service will do the rest for you by autosyncing code and any future changes on the code into the web app. Continuous integration and deployment for containerized web apps is also supported using either Azure Container Registry or Docker Hub.
+Azure portal cung cấp tích hợp và triển khai liên tục (continuous integration and deployment) sẵn có với Azure DevOps Services, GitHub, Bitbucket, FTP hoặc kho lưu trữ Git cục bộ trên máy phát triển của bạn. Kết nối ứng dụng web của bạn với bất kỳ nguồn nào ở trên và App Service sẽ thực hiện phần còn lại cho bạn bằng cách tự động đồng bộ hóa code và mọi thay đổi trong tương lai vào ứng dụng web. Tích hợp và triển khai liên tục cho các ứng dụng web được container hóa cũng được hỗ trợ bằng Azure Container Registry hoặc Docker Hub.
 
 #### Deployment slots
 
-When deploying a web app, you can use a separate deployment slot instead of the default production slot when you're running in the Standard App Service Plan tier or better. Deployment slots are live apps with their own host names. App content and configurations elements can be swapped between two deployment slots, including the production slot.
+Khi triển khai một ứng dụng web, bạn có thể sử dụng một deployment slot riêng biệt thay vì production slot mặc định khi bạn đang chạy ở App Service Plan tier Standard trở lên. Deployment slot là các ứng dụng đang hoạt động với các tên máy chủ riêng. Nội dung ứng dụng và các yếu tố cấu hình có thể được hoán đổi giữa hai deployment slot, bao gồm production slot.
 
-#### App Service on Linux
+#### App Service trên Linux
 
-App Service can also host web apps natively on Linux for supported application stacks. It can also run custom Linux containers (also known as _Web App for Containers_). App Service on Linux supports many language specific built-in images. Just deploy your code. Supported languages and frameworks include: .NET Core, Java (Tomcat, JBoss EAP, or Java SE with an embedded web server), Node.js, Python, and PHP. If the runtime your application requires isn't supported in the built-in images, you can deploy it with a custom container.
+App Service cũng có thể lưu trữ các ứng dụng web nguyên bản trên Linux cho các ngăn xếp ứng dụng được hỗ trợ. Nó cũng có thể chạy các custom Linux containers (còn được gọi là _Web App for Containers_). App Service trên Linux hỗ trợ nhiều image tích hợp sẵn dành riêng cho ngôn ngữ. Chỉ cần triển khai code của bạn. Các ngôn ngữ và framework được hỗ trợ bao gồm: .NET Core, Java (Tomcat, JBoss EAP hoặc Java SE với một web server nhúng), Node.js, Python và PHP. Nếu runtime mà ứng dụng của bạn yêu cầu không được hỗ trợ trong các image tích hợp sẵn, bạn có thể triển khai nó bằng một custom container.
 
-The languages, and their supported versions, are updated regularly. You can retrieve the current list by using the following command in the Cloud Shell.
+Các ngôn ngữ và các phiên bản được hỗ trợ của chúng được cập nhật thường xuyên. Bạn có thể truy xuất danh sách hiện tại bằng cách sử dụng lệnh sau trong Cloud Shell.
 
 ```sh
 az webapp list-runtimes --os-type linux
 ```
 
-##### Limitations
+##### Hạn chế
 
-App Service on Linux does have some limitations:
+App Service trên Linux có một số hạn chế:
 
-- App Service on Linux isn't supported on Shared pricing tier.
-- The Azure portal shows only features that currently work for Linux apps. As features are enabled, they're activated on the portal.
-- When deployed to built-in images, your code and content are allocated a storage volume for web content, backed by Azure Storage. The disk latency of this volume is higher and more variable than the latency of the container filesystem. Apps that require heavy read-only access to content files might benefit from the custom container option, which places files in the container filesystem instead of on the content volume.
+- App Service trên Linux không được hỗ trợ trên Shared pricing tier.
+- Azure portal chỉ hiển thị các tính năng hiện đang hoạt động cho các ứng dụng Linux. Khi các tính năng được kích hoạt, chúng sẽ được kích hoạt trên portal.
+- Khi được triển khai thành các image tích hợp sẵn, code và nội dung của bạn được cấp phát một storage volume cho nội dung web, được hỗ trợ bởi Azure Storage. Độ trễ đĩa của volume này cao hơn và thay đổi nhiều hơn so với độ trễ của filesystem của container. Các ứng dụng yêu cầu truy cập chỉ đọc nặng vào các tệp nội dung có thể hưởng lợi từ tùy chọn custom container, tùy chọn này đặt các tệp trong filesystem của container thay vì trên content volume.
 
 #### App Service Environment
 
-App Service Environment is an Azure App Service feature that provides a fully isolated and dedicated environment for running App Service apps. It offers improved security at high scale.
+App Service Environment là một tính năng của Azure App Service cung cấp môi trường hoàn toàn biệt lập và chuyên dụng để chạy các ứng dụng App Service. Nó cung cấp bảo mật được cải thiện ở quy mô lớn.
 
-Unlike the App Service offering, where supporting infrastructure is shared, with App Service Environment, compute is dedicated to a single customer. For more information on the differences between App Service Environment and App Service, see the [comparison](https://learn.microsoft.com/en-us/azure/app-service/environment/ase-multi-tenant-comparison).
+Không giống như dịch vụ App Service, nơi hạ tầng hỗ trợ được chia sẻ, với App Service Environment, compute được dành riêng cho một khách hàng duy nhất. Để biết thêm thông tin về sự khác biệt giữa App Service Environment và App Service, hãy xem [bài so sánh](https://learn.microsoft.com/en-us/azure/app-service/environment/ase-multi-tenant-comparison).
 
-### Examine Azure App Service plans
+### Khám phá các App Service plan của Azure
 
-In App Service, an app always runs in an _App Service plan_. An App Service plan defines a set of compute resources for a web app to run. One or more apps can be configured to run on the same computing resources (or in the same App Service plan).
+Trong App Service, một ứng dụng luôn chạy trong một _App Service plan_. Một App Service plan định nghĩa một tập hợp các tài nguyên tính toán để một ứng dụng web chạy. Một hoặc nhiều ứng dụng có thể được cấu hình để chạy trên cùng một tài nguyên tính toán (hoặc trong cùng một App Service plan).
 
-When you create an App Service plan in a certain region (for example, West Europe), a set of compute resources is created for that plan in that region. Whatever apps you put into this App Service plan run on these compute resources as defined by your App Service plan. Each App Service plan defines:
+Khi bạn tạo một App Service plan trong một region nhất định (ví dụ: West Europe), một tập hợp các tài nguyên tính toán được tạo cho plan đó trong region đó. Bất kỳ ứng dụng nào bạn đặt vào App Service plan này đều chạy trên các tài nguyên tính toán này như được định nghĩa bởi App Service plan của bạn. Mỗi App Service plan định nghĩa:
 
-- Operating System (Windows, Linux)
-- Region (West US, East US, etc.)
-- Number of VM instances
-- Size of VM instances (Small, Medium, Large)
+- Hệ điều hành (Windows, Linux)
+- Region (West US, East US, v.v.)
+- Số lượng VM instances
+- Kích thước VM instances (Small, Medium, Large)
 - Pricing tier (Free, Shared, Basic, Standard, Premium, PremiumV2, PremiumV3, Isolated, IsolatedV2)
 
-The _pricing tier_ of an App Service plan determines what App Service features you get and how much you pay for the plan. There are a few categories of pricing tiers:
+_Pricing tier_ của một App Service plan xác định các tính năng App Service mà bạn nhận được và chi phí bạn phải trả cho plan. Có một vài loại pricing tier:
 
-- **Shared compute**: **Free** and **Shared**, the two base tiers, runs an app on the same Azure VM as other App Service apps, including apps of other customers. These tiers allocate CPU quotas to each app that runs on the shared resources, and the resources can't scale out.
-- **Dedicated compute**: The **Basic**, **Standard**, **Premium**, **PremiumV2**, and **PremiumV3** tiers run apps on dedicated Azure VMs. Only apps in the same App Service plans share the same compute resources. The higher the tier, the more VM instances are available to you for scale-out.
-- **Isolated**: The **Isolated** and **IsolatedV2** tiers run dedicated Azure VMs on dedicated Azure Virtual Networks. It provides network isolation on top of compute isolation to your apps. It provides the maximum scale-out capabilities.
+- **Shared compute**: **Free** và **Shared**, hai tier cơ bản, chạy một ứng dụng trên cùng một Azure VM như các ứng dụng App Service khác, bao gồm cả các ứng dụng của khách hàng khác. Các tier này cấp phát CPU quotas cho mỗi ứng dụng chạy trên các tài nguyên được chia sẻ và các tài nguyên không thể scale out.
+- **Dedicated compute**: Các tier **Basic**, **Standard**, **Premium**, **PremiumV2** và **PremiumV3** chạy các ứng dụng trên các Azure VM chuyên dụng. Chỉ các ứng dụng trong cùng một App Service plan chia sẻ cùng tài nguyên tính toán. Tier càng cao, càng có nhiều VM instance khả dụng cho bạn để scale-out.
+- **Isolated**: Các tier **Isolated** và **IsolatedV2** chạy các Azure VM chuyên dụng trên các Azure Virtual Networks chuyên dụng. Nó cung cấp khả năng cách ly mạng trên nền tảng cách ly tính toán cho các ứng dụng của bạn. Nó cung cấp khả năng scale-out tối đa.
 
-:information_source: App Service Free and Shared (preview) hosting plans are base tiers that run on the same Azure virtual machines as other App Service apps. Some apps might belong to other customers. These tiers are intended to be used only for development and testing purposes.
+:information_source: Các hosting plan App Service Free và Shared (preview) là các tier cơ bản chạy trên cùng các Azure virtual machine như các ứng dụng App Service khác. Một số ứng dụng có thể thuộc về các khách hàng khác. Các tier này chỉ được dùng cho mục đích phát triển và thử nghiệm.
 
-#### How does my app run and scale
+#### Cách ứng dụng của tôi chạy và scale
 
-In the **Free** and **Shared** tiers, an app receives CPU minutes on a shared VM instance and can't scale out. In other tiers, an app runs and scales as follows:
+Trong các tier **Free** và **Shared**, một ứng dụng nhận được CPU minutes trên một shared VM instance và không thể scale out. Trong các tier khác, một ứng dụng chạy và scale như sau:
 
-- An app runs on all the VM instances configured in the App Service plan.
-- If multiple apps are in the same App Service plan, they all share the same VM instances.
-- If you have multiple deployment slots for an app, all deployment slots also run on the same VM instances.
-- If you enable diagnostic logs, perform backups, or run WebJobs, they also use CPU cycles and memory on these VM instances.
+- Một ứng dụng chạy trên tất cả các VM instance được cấu hình trong App Service plan.
+- Nếu nhiều ứng dụng nằm trong cùng một App Service plan, tất cả chúng đều chia sẻ cùng các VM instance.
+- Nếu bạn có nhiều deployment slot cho một ứng dụng, tất cả các deployment slot cũng chạy trên cùng các VM instance.
+- Nếu bạn bật diagnostic logs, thực hiện backups hoặc chạy WebJobs, chúng cũng sử dụng CPU cycles và memory trên các VM instance này.
 
-In this way, the App Service plan is the **scale unit** of the App Service apps. If the plan is configured to run five VM instances, then all apps in the plan run on all five instances. If the plan is configured for autoscaling, then all apps in the plan are scaled out together based on the autoscale settings.
+Theo cách này, App Service plan là **đơn vị scale** của các ứng dụng App Service. Nếu plan được cấu hình để chạy năm VM instance, thì tất cả các ứng dụng trong plan đều chạy trên tất cả năm instance. Nếu plan được cấu hình cho autoscaling, thì tất cả các ứng dụng trong plan được scale out cùng nhau dựa trên các cài đặt autoscale.
 
-#### What if my app needs more capabilities or features
+#### Điều gì xảy ra nếu ứng dụng của tôi cần nhiều khả năng hoặc tính năng hơn
 
-Your App Service plan can be scaled up and down at any time. It's as simple as changing the pricing tier of the plan. If your app is in the same App Service plan with other apps, you might want to improve the app's performance by isolating the compute resources. You can do it by moving the app into a separate App Service plan.
+App Service plan của bạn có thể được scale up và down bất cứ lúc nào. Điều đó đơn giản như việc thay đổi pricing tier của plan. Nếu ứng dụng của bạn nằm trong cùng một App Service plan với các ứng dụng khác, bạn có thể muốn cải thiện hiệu suất của ứng dụng bằng cách cách ly các tài nguyên tính toán. Bạn có thể thực hiện bằng cách di chuyển ứng dụng sang một App Service plan riêng biệt.
 
-You can potentially save money by putting multiple apps into one App Service plan. However, since apps in the same App Service plan all share the same compute resources you need to understand the capacity of the existing App Service plan and the expected load for the new app.
+Bạn có thể tiết kiệm tiền bằng cách đặt nhiều ứng dụng vào một App Service plan. Tuy nhiên, vì các ứng dụng trong cùng một App Service plan đều chia sẻ cùng các tài nguyên tính toán, bạn cần hiểu dung lượng của App Service plan hiện có và tải dự kiến cho ứng dụng mới.
 
-Isolate your app into a new App Service plan when:
+Cách ly ứng dụng của bạn vào một App Service plan mới khi:
 
-- The app is resource-intensive.
-- You want to scale the app independently from the other apps in the existing plan.
-- The app needs resource in a different geographical region.
+- Ứng dụng tiêu tốn nhiều tài nguyên.
+- Bạn muốn scale ứng dụng độc lập với các ứng dụng khác trong plan hiện có.
+- Ứng dụng cần tài nguyên ở một geographical region khác.
 
-This way you can allocate a new set of resources for your app and gain greater control of your apps.
+Bằng cách này, bạn có thể cấp phát một tập hợp tài nguyên mới cho ứng dụng của mình và kiểm soát tốt hơn các ứng dụng của bạn.
 
-### Deploy to App Service
+### Triển khai lên App Service
 
-Every development team has unique requirements that can make implementing an efficient deployment pipeline difficult on any cloud service. App Service supports both automated and manual deployment.
+Mỗi nhóm phát triển có những yêu cầu riêng có thể khiến việc triển khai một deployment pipeline hiệu quả trở nên khó khăn trên bất kỳ dịch vụ đám mây nào. App Service hỗ trợ cả triển khai tự động và thủ công.
 
-#### Automated deployment
+#### Triển khai tự động
 
-Automated deployment, or continuous deployment, is a process used to push out new features and bug fixes in a fast and repetitive pattern with minimal effect on end users.
+Triển khai tự động, hoặc continuous deployment, là một quy trình được sử dụng để đẩy các tính năng mới và sửa lỗi theo một mẫu nhanh chóng và lặp lại với tác động tối thiểu đến người dùng cuối.
 
-Azure supports automated deployment directly from several sources. The following options are available:
+Azure hỗ trợ triển khai tự động trực tiếp từ một số nguồn. Các tùy chọn sau có sẵn:
 
-- **Azure DevOps Services**: You can push your code to Azure DevOps Services, build your code in the cloud, run the tests, generate a release from the code, and finally, push your code to an Azure Web App.
-- **GitHub**: Azure supports automated deployment directly from GitHub. When you connect your GitHub repository to Azure for automated deployment, any changes you push to your production branch on GitHub are automatically deployed for you.
-- **Bitbucket**: With its similarities to GitHub, you can configure an automated deployment with Bitbucket.
+- **Azure DevOps Services**: Bạn có thể đẩy code của mình lên Azure DevOps Services, xây dựng code của mình trên đám mây, chạy các thử nghiệm, tạo một bản release từ code và cuối cùng, đẩy code của mình lên một Azure Web App.
+- **GitHub**: Azure hỗ trợ triển khai tự động trực tiếp từ GitHub. Khi bạn kết nối kho lưu trữ GitHub của mình với Azure để triển khai tự động, mọi thay đổi bạn đẩy lên branch production trên GitHub sẽ tự động được triển khai cho bạn.
+- **Bitbucket**: Tương tự như GitHub, bạn có thể cấu hình triển khai tự động với Bitbucket.
 
-#### Manual deployment
+#### Triển khai thủ công
 
-There are a few options that you can use to manually push your code to Azure:
+Có một vài tùy chọn mà bạn có thể sử dụng để đẩy code của mình lên Azure theo cách thủ công:
 
-- **Git**: App Service web apps feature a Git URL that you can add as a remote repository. Pushing to the remote repository deploys your app.
-- **CLI**: `webapp up` is a feature of the `az` command-line interface that packages your app and deploys it. Unlike other deployment methods, `az webapp up` can create a new App Service web app for you.
-- **Zip deploy**: Use `curl` or a similar HTTP utility to send a ZIP of your application files to App Service.
-- **FTP/S**: FTP or FTPS is a traditional way of pushing your code to many hosting environments, including App Service.
+- **Git**: Các ứng dụng web App Service có một Git URL mà bạn có thể thêm làm remote repository. Đẩy lên remote repository sẽ triển khai ứng dụng của bạn.
+- **CLI**: `webapp up` là một tính năng của command-line interface `az` đóng gói ứng dụng của bạn và triển khai nó. Không giống như các phương pháp triển khai khác, `az webapp up` có thể tạo một App Service web app mới cho bạn.
+- **Zip deploy**: Sử dụng `curl` hoặc một tiện ích HTTP tương tự để gửi một tệp ZIP chứa các tệp ứng dụng của bạn tới App Service.
+- **FTP/S**: FTP hoặc FTPS là một cách truyền thống để đẩy code của bạn lên nhiều môi trường lưu trữ, bao gồm App Service.
 
-#### Use deployment slots
+#### Sử dụng deployment slot
 
-Whenever possible, use deployment slots when deploying a new production build. When using a Standard App Service Plan tier or better, you can deploy your app to a staging environment and then swap your staging and production slots. The swap operation warms up the necessary worker instances to match your production scale, thus eliminating downtime.
+Bất cứ khi nào có thể, hãy sử dụng deployment slot khi triển khai một bản dựng production mới. Khi sử dụng Standard App Service Plan tier trở lên, bạn có thể triển khai ứng dụng của mình vào môi trường staging và sau đó hoán đổi staging và production slot. Thao tác hoán đổi sẽ làm ấm các worker instance cần thiết để phù hợp với quy mô production của bạn, do đó loại bỏ thời gian ngừng hoạt động.
 
-##### Continuously deploy code
+##### Triển khai code liên tục
 
-If your project designates branches for testing, QA, and staging, then each of those branches should be continuously deployed to a staging slot. This allows your stakeholders to easily assess and test the deployed branch.
+Nếu project của bạn chỉ định các branch để testing, QA và staging, thì mỗi branch đó nên được triển khai liên tục vào một staging slot. Điều này cho phép các bên liên quan của bạn dễ dàng đánh giá và kiểm tra branch đã triển khai.
 
-##### Continuously deploy containers
+##### Triển khai container liên tục
 
-For custom containers from Azure Container Registry or other container registries, deploy the image into a staging slot and swap into production to prevent downtime. The automation is more complex than code deployment because you must push the image to a container registry and update the image tag on the webapp.
+Đối với custom containers từ Azure Container Registry hoặc các container registry khác, hãy triển khai image vào một staging slot và hoán đổi vào production để ngăn chặn thời gian ngừng hoạt động. Tự động hóa phức tạp hơn so với triển khai code vì bạn phải đẩy image lên một container registry và cập nhật image tag trên webapp.
 
-- **Build and tag the image**: As part of the build pipeline, tag the image with the git commit ID, timestamp, or other identifiable information. It’s best not to use the default "latest" tag. Otherwise, it’s difficult to trace back what code is currently deployed, which makes debugging far more difficult.
-- **Push the tagged image**: Once the image is built and tagged, the pipeline pushes the image to our container registry. In the next step, the deployment slot will pull the tagged image from the container registry.
-- **Update the deployment slot with the new image tag**: When this property is updated, the site automatically restarts and pulls the new container image.
+- **Build và gắn tag image**: Là một phần của build pipeline, hãy gắn tag image bằng git commit ID, timestamp hoặc thông tin nhận dạng khác. Tốt nhất là không sử dụng tag "latest" mặc định. Nếu không, rất khó để truy tìm code nào hiện đang được triển khai, điều này khiến việc gỡ lỗi trở nên khó khăn hơn nhiều.
+- **Đẩy image đã gắn tag**: Sau khi image được build và gắn tag, pipeline sẽ đẩy image lên container registry của chúng tôi. Trong bước tiếp theo, deployment slot sẽ kéo image đã gắn tag từ container registry.
+- **Cập nhật deployment slot bằng image tag mới**: Khi thuộc tính này được cập nhật, site sẽ tự động khởi động lại và kéo image container mới.
 
 #### Sidecar containers
 
-In Azure App Service, you can add up to nine sidecar containers for each sidecar-enabled custom container app. Sidecar containers let you deploy extra services and features to your container application without making them tightly coupled to your main application container. For example, you can add monitoring, logging, configuration, and networking services as sidecar containers.
+Trong Azure App Service, bạn có thể thêm tối đa chín sidecar containers cho mỗi sidecar-enabled custom container app. Sidecar containers cho phép bạn triển khai các dịch vụ và tính năng bổ sung cho ứng dụng container của mình mà không cần gắn chặt chúng với main application container của bạn. Ví dụ: bạn có thể thêm các dịch vụ monitoring, logging, configuration và networking dưới dạng sidecar containers.
 
-You can add a sidecar container through the **Deployment Center** in the app's management page.
+Bạn có thể thêm sidecar container thông qua **Deployment Center** trong trang quản lý của ứng dụng.
 
-### Explore authentication and authorization in App Service
+### Khám phá xác thực và ủy quyền trong App Service
 
-Azure App Service provides built-in authentication and authorization support. You can sign in users and access data by writing minimal or no code in your web app, RESTful API, mobile back end, or Azure Functions.
+Azure App Service cung cấp hỗ trợ xác thực và ủy quyền tích hợp sẵn. Bạn có thể đăng nhập người dùng và truy cập dữ liệu bằng cách viết ít hoặc không cần code trong ứng dụng web, RESTful API, mobile back end hoặc Azure Functions của bạn.
 
-#### Why use the built-in authentication
+#### Tại sao nên sử dụng xác thực tích hợp sẵn
 
-You're not required to use App Service for authentication and authorization. Many web frameworks are bundled with security features, and you can use them if you like. If you need more flexibility than App Service provides, you can also write your own utilities.
+Bạn không bắt buộc phải sử dụng App Service để xác thực và ủy quyền. Nhiều web framework được tích hợp các tính năng bảo mật và bạn có thể sử dụng chúng nếu muốn. Nếu bạn cần linh hoạt hơn so với những gì App Service cung cấp, bạn cũng có thể tự viết các tiện ích của riêng mình.
 
-The built-in authentication feature for App Service and Azure Functions can save you time and effort by providing out-of-the-box authentication with federated identity providers, allowing you to focus on the rest of your application.
+Tính năng xác thực tích hợp sẵn cho App Service và Azure Functions có thể giúp bạn tiết kiệm thời gian và công sức bằng cách cung cấp xác thực sẵn có với các federated identity providers, cho phép bạn tập trung vào phần còn lại của ứng dụng.
 
-- Azure App Service allows you to integrate various auth capabilities into your web app or API without implementing them yourself.
-- Auth is built directly into the platform and doesn’t require any particular language, SDK, security expertise, or code.
-- You can integrate with multiple login providers. For example, Microsoft Entra ID, Facebook, Google, X.
+- Azure App Service cho phép bạn tích hợp nhiều khả năng xác thực khác nhau vào ứng dụng web hoặc API của mình mà không cần tự triển khai chúng.
+- Xác thực được xây dựng trực tiếp vào nền tảng và không yêu cầu bất kỳ ngôn ngữ, SDK, chuyên môn bảo mật hoặc code cụ thể nào.
+- Bạn có thể tích hợp với nhiều login providers. Ví dụ: Microsoft Entra ID, Facebook, Google, X.
 
 #### Identity providers
 
-App Service uses federated identity, in which a third-party identity provider manages the user identities and authentication flow for you. The following identity providers are available by default:
+App Service sử dụng federated identity, trong đó một third-party identity provider quản lý user identities và authentication flow cho bạn. Các identity providers sau đây có sẵn theo mặc định:
 
-| Provider                    | Sign-in endpoint              | How-To guidance                                                                                                                          |
+| Provider                    | Sign-in endpoint              | Hướng dẫn cách làm                                                                                                                        |
 | --------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Microsoft Entra             | `/.auth/login/aad`            | [App Service Microsoft Entra login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad)           |
-| Facebook                    | `/.auth/login/facebook`       | [App Service Facebook login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-facebook)             |
-| Google                      | `/.auth/login/google`         | [App Service Google login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-google)                 |
-| X                           | `/.auth/login/x`              | [App Service X login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-twitter)                     |
-| Any OpenID Connect provider | `/.auth/login/<providerName>` | [App Service OpenID Connect login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-openid-connect) |
-| GitHub                      | `/.auth/login/github`         | [App Service GitHub login](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-github)                 |
+| Microsoft Entra             | `/.auth/login/aad`            | [Đăng nhập Microsoft Entra của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad)           |
+| Facebook                    | `/.auth/login/facebook`       | [Đăng nhập Facebook của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-facebook)             |
+| Google                      | `/.auth/login/google`         | [Đăng nhập Google của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-google)                 |
+| X                           | `/.auth/login/x`              | [Đăng nhập X của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-twitter)                     |
+| Bất kỳ OpenID Connect provider nào | `/.auth/login/<providerName>` | [Đăng nhập OpenID Connect của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-openid-connect) |
+| GitHub                      | `/.auth/login/github`         | [Đăng nhập GitHub của App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-github)                 |
 
-When you configure this feature with one of these providers, its sign-in endpoint is available for user authentication and for validation of authentication tokens from the provider. You can provide your users with any number of these sign-in options.
+Khi bạn cấu hình tính năng này với một trong các providers này, sign-in endpoint của nó sẽ khả dụng để xác thực người dùng và để xác thực authentication tokens từ provider. Bạn có thể cung cấp cho người dùng của mình bất kỳ số lượng tùy chọn đăng nhập nào trong số này.
 
-#### How it works
+#### Cách hoạt động
 
-The authentication and authorization middleware component is a feature of the platform that runs on the same VM as your application. When enabled, every incoming HTTP request passes through it before being handled by your application.
+Thành phần middleware xác thực và ủy quyền là một tính năng của nền tảng chạy trên cùng một VM với ứng dụng của bạn. Khi được bật, mọi HTTP request đến đều đi qua nó trước khi được ứng dụng của bạn xử lý.
 
-The platform middleware handles several things for your app:
+Middleware của nền tảng xử lý một số điều cho ứng dụng của bạn:
 
-- Authenticates users and clients with the specified identity provider
-- Validates, stores, and refreshes OAuth tokens issued by the configured identity provider
-- Manages the authenticated session
-- Injects identity information into HTTP request headers
+- Xác thực người dùng và client với identity provider đã chỉ định
+- Xác thực, lưu trữ và làm mới OAuth tokens do identity provider đã cấu hình cấp
+- Quản lý phiên được xác thực
+- Chèn thông tin danh tính vào HTTP request headers
 
-The module runs separately from your application code and can be configured using Azure Resource Manager settings or using a configuration file. No SDKs, specific programming languages, or changes to your application code are required.
+Module chạy tách biệt khỏi application code của bạn và có thể được cấu hình bằng cách sử dụng cài đặt Azure Resource Manager hoặc bằng cách sử dụng một configuration file. Không yêu cầu SDK, ngôn ngữ lập trình cụ thể hoặc thay đổi đối với application code của bạn.
 
-:information_source: In Linux and containers the authentication and authorization module runs in a separate container, isolated from your application code. Because it doesn't run in-process, no direct integration with specific language frameworks is possible.
+:information_source: Trong Linux và container, module xác thực và ủy quyền chạy trong một container riêng biệt, cách ly khỏi application code của bạn. Vì nó không chạy in-process, nên không thể tích hợp trực tiếp với các framework ngôn ngữ cụ thể.
 
-##### Authentication flow
+##### Luồng xác thực
 
-The authentication flow is the same for all providers, but differs depending on whether you want to sign in with the provider's SDK.
+Luồng xác thực giống nhau cho tất cả các providers, nhưng khác nhau tùy thuộc vào việc bạn có muốn đăng nhập bằng SDK của provider hay không.
 
-- Without provider SDK: The application delegates federated sign-in to App Service. This delegation is typically the case with browser apps, which can present the provider's login page to the user. The server code manages the sign-in process and is referred to as _server-directed flow_ or _server flow_.
-- With provider SDK: The application signs users in to the provider manually and then submits the authentication token to App Service for validation. This is typically the case with browser-less apps, which can't present the provider's sign-in page to the user. The application code manages the sign-in process and is referred to as _client-directed flow_ or _client flow_. This applies to REST APIs, Azure Functions, JavaScript browser clients, and native mobile apps that sign users in using the provider's SDK.
+- Không có SDK của provider: Ứng dụng ủy quyền đăng nhập liên kết cho App Service. Việc ủy quyền này thường xảy ra với các ứng dụng trình duyệt, có thể hiển thị trang đăng nhập của provider cho người dùng. Code của server quản lý quá trình đăng nhập và được gọi là _luồng do server điều khiển_ hoặc _luồng server_.
+- Với SDK của provider: Ứng dụng đăng nhập người dùng vào provider theo cách thủ công và sau đó gửi authentication token cho App Service để xác thực. Điều này thường xảy ra với các ứng dụng không có trình duyệt, không thể hiển thị trang đăng nhập của provider cho người dùng. Application code quản lý quá trình đăng nhập và được gọi là _luồng do client điều khiển_ hoặc _luồng client_. Điều này áp dụng cho REST API, Azure Functions, JavaScript browser clients và native mobile apps đăng nhập người dùng bằng SDK của provider.
 
-The following table shows the steps of the authentication flow.
+Bảng sau đây cho thấy các bước của luồng xác thực.
 
-| Step                            | Without provider SDK                                                                            | With provider SDK                                                                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sign user in                    | Redirects client to `/.auth/login/<provider>`                                                   | Client code signs user in directly with provider's SDK and receives an authentication token. For information, see the provider's documentation. |
-| Post-authentication             | Provider redirects client to `/.auth/login/<provider>/callback`                                 | Client code posts token from provider to `/.auth/login/<provider>` for validation.                                                              |
-| Establish authenticated session | App Service adds authenticated cookie to response                                               | App Service returns its own authentication token to client code                                                                                 |
-| Serve authenticated content     | Client includes authentication cookie in subsequent requests (automatically handled by browser) | Client code presents authentication token in `X-ZUMO-AUTH` header (automatically handled by Mobile Apps client SDKs)                            |
+| Bước                            | Không có SDK của provider                                                                            | Với SDK của provider                                                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Đăng nhập người dùng                    | Chuyển hướng client đến `/.auth/login/<provider>`                                                   | Client code đăng nhập người dùng trực tiếp bằng SDK của provider và nhận một authentication token. Để biết thông tin, xem tài liệu của provider. |
+| Sau khi xác thực             | Provider chuyển hướng client đến `/.auth/login/<provider>/callback`                                 | Client code đăng token từ provider lên `/.auth/login/<provider>` để xác thực.                                                              |
+| Thiết lập phiên xác thực | App Service thêm authenticated cookie vào response                                               | App Service trả về authentication token riêng cho client code                                                                                 |
+| Cung cấp nội dung đã xác thực     | Client bao gồm authentication cookie trong các request tiếp theo (được trình duyệt tự động xử lý) | Client code trình bày authentication token trong `X-ZUMO-AUTH` header (được Mobile Apps client SDKs tự động xử lý)                            |
 
-For client browsers, App Service can automatically direct all unauthenticated users to `/.auth/login/<provider>`. You can also present users with one or more `/.auth/login/<provider>` links to sign in to your app using their provider of choice.
+Đối với các trình duyệt client, App Service có thể tự động chuyển hướng tất cả người dùng chưa được xác thực đến `/.auth/login/<provider>`. Bạn cũng có thể hiển thị cho người dùng một hoặc nhiều liên kết `/.auth/login/<provider>` để đăng nhập vào ứng dụng của bạn bằng provider mà họ chọn.
 
-##### Authorization behavior
+##### Hành vi ủy quyền
 
-In the Azure portal, you can configure App Service with many behaviors when an incoming request isn't authenticated.
+Trong Azure portal, bạn có thể cấu hình App Service với nhiều hành vi khi một request đến không được xác thực.
 
-- **Allow unauthenticated requests**: This option defers authorization of unauthenticated traffic to your application code. For authenticated requests, App Service also passes along authentication information in the HTTP headers. This option provides more flexibility in handling anonymous requests. It lets you present multiple sign-in providers to your users.
+- **Cho phép các request chưa được xác thực**: Tùy chọn này trì hoãn việc ủy quyền traffic chưa được xác thực cho application code của bạn. Đối với các request đã xác thực, App Service cũng chuyển thông tin xác thực trong các HTTP headers. Tùy chọn này cung cấp sự linh hoạt hơn trong việc xử lý các request ẩn danh. Nó cho phép bạn trình bày nhiều sign-in providers cho người dùng của bạn.
 
-- **Require authentication**: This option rejects any unauthenticated traffic to your application. This rejection can be a redirect action to one of the configured identity providers. In these cases, a browser client is redirected to `/.auth/login/<provider>` for the provider you choose. If the anonymous request comes from a native mobile app, the returned response is an HTTP 401 Unauthorized. You can also configure the rejection to be an `HTTP 401 Unauthorized` or `HTTP 403 Forbidden` for all requests.
+- **Yêu cầu xác thực**: Tùy chọn này từ chối mọi traffic chưa được xác thực đến ứng dụng của bạn. Việc từ chối này có thể là một hành động chuyển hướng đến một trong các identity providers đã cấu hình. Trong những trường hợp này, trình duyệt client được chuyển hướng đến `/.auth/login/<provider>` cho provider bạn chọn. Nếu request ẩn danh đến từ một native mobile app, response trả về là HTTP 401 Unauthorized. Bạn cũng có thể cấu hình việc từ chối là `HTTP 401 Unauthorized` hoặc `HTTP 403 Forbidden` cho tất cả các request.
 
-  :stop_sign: Restricting access in this way applies to all calls to your app, which may not be desirable for apps wanting a publicly available home page, as in many single-page applications.
+  :stop_sign: Việc hạn chế quyền truy cập theo cách này áp dụng cho tất cả các cuộc gọi đến ứng dụng của bạn, điều này có thể không mong muốn đối với các ứng dụng muốn có một trang chủ công khai, như trong nhiều single-page applications.
 
 ##### Token store
 
-App Service provides a built-in token store, which is a repository of tokens that are associated with the users of your web apps, APIs, or native mobile apps. When you enable authentication with any provider, this token store is immediately available to your app.
+App Service cung cấp một token store tích hợp sẵn, là một kho lưu trữ các token được liên kết với người dùng của các ứng dụng web, API hoặc native mobile apps của bạn. Khi bạn bật xác thực với bất kỳ provider nào, token store này sẽ ngay lập tức khả dụng cho ứng dụng của bạn.
 
-##### Logging and tracing
+##### Logging và tracing
 
-If you enable application logging, authentication and authorization traces are collected directly in your log files. If you see an authentication error that you didn't expect, you can conveniently find all the details by looking in your existing application logs.
+Nếu bạn bật application logging, các trace xác thực và ủy quyền được thu thập trực tiếp trong log files của bạn. Nếu bạn thấy một lỗi xác thực mà bạn không mong đợi, bạn có thể dễ dàng tìm thấy tất cả các chi tiết bằng cách xem trong application logs hiện có của mình.
 
-### Discover App Service networking features
+### Khám phá các tính năng mạng của App Service
 
-By default, apps hosted in App Service are accessible directly through the internet and can reach only internet-hosted endpoints. For many applications, you need to control the inbound and outbound network traffic.
+Theo mặc định, các ứng dụng được lưu trữ trong App Service có thể truy cập trực tiếp qua internet và chỉ có thể truy cập các internet-hosted endpoints. Đối với nhiều ứng dụng, bạn cần kiểm soát inbound và outbound network traffic.
 
-There are two main deployment types for Azure App Service:
+Có hai loại triển khai chính cho Azure App Service:
 
-- The multitenant public service hosts App Service plans in the Free, Shared, Basic, Standard, Premium, PremiumV2, and PremiumV3 pricing SKUs.
-- The single-tenant App Service Environment (ASE) hosts Isolated SKU App Service plans directly in your Azure virtual network.
+- Dịch vụ public multitenant lưu trữ các App Service plan trong các SKU định giá Free, Shared, Basic, Standard, Premium, PremiumV2 và PremiumV3.
+- App Service Environment (ASE) single-tenant lưu trữ các App Service plan SKU Isolated trực tiếp trong Azure virtual network của bạn.
 
-#### Multitenant App Service networking features
+#### Tính năng mạng của App Service multitenant
 
-Azure App Service is a distributed system. The roles that handle incoming HTTP or HTTPS requests are called _front ends_. The roles that host the customer workload are called _workers_. All the roles in an App Service deployment exist in a multitenant network. Because there are many different customers in the same App Service scale unit, you can't connect the App Service network directly to your network.
+Azure App Service là một hệ thống phân tán. Các role xử lý các HTTP hoặc HTTPS request đến được gọi là _front ends_. Các role xử lý customer workload được gọi là _workers_. Tất cả các role trong một triển khai App Service tồn tại trong một multitenant network. Vì có nhiều khách hàng khác nhau trong cùng một App Service scale unit, bạn không thể kết nối App Service network trực tiếp với network của bạn.
 
-Instead of connecting the networks, you need features to handle the various aspects of application communication. The features that handle requests to your app can't be used to solve problems when you're making calls from your app. Likewise, the features that solve problems for calls from your app can't be used to solve problems to your app.
+Thay vì kết nối các network, bạn cần các tính năng để xử lý các khía cạnh khác nhau của giao tiếp ứng dụng. Các tính năng xử lý các request đến ứng dụng của bạn không thể được sử dụng để giải quyết các vấn đề khi bạn thực hiện các cuộc gọi từ ứng dụng của bạn. Tương tự, các tính năng giải quyết các vấn đề cho các cuộc gọi từ ứng dụng của bạn không thể được sử dụng để giải quyết các vấn đề đến ứng dụng của bạn.
 
-| Inbound features     | Outbound features                            |
+| Tính năng inbound     | Tính năng outbound                            |
 | -------------------- | -------------------------------------------- |
-| App-assigned address | Hybrid Connections                           |
-| Access restrictions  | Gateway-required virtual network integration |
+| Địa chỉ được gán cho ứng dụng | Hybrid Connections                           |
+| Hạn chế truy cập  | Gateway-required virtual network integration |
 | Service endpoints    | Virtual network integration                  |
 | Private endpoints    |                                              |
 
-You can mix the features to solve your problems with a few exceptions. The following inbound use cases are examples of how to use App Service networking features to control traffic inbound to your app.
+Bạn có thể kết hợp các tính năng để giải quyết vấn đề của mình với một vài ngoại lệ. Các trường hợp sử dụng inbound sau đây là ví dụ về cách sử dụng các tính năng mạng của App Service để kiểm soát traffic inbound đến ứng dụng của bạn.
 
-| Inbound use case                                                 | Feature              |
+| Trường hợp sử dụng inbound                                                 | Tính năng              |
 | ---------------------------------------------------------------- | -------------------- |
-| Support IP-based SSL needs for your app                          | App-assigned address |
-| Support unshared dedicated inbound address for your app          | App-assigned address |
-| Restrict access to your app from a set of well-defined addresses | Access restrictions  |
+| Hỗ trợ nhu cầu SSL dựa trên IP cho ứng dụng của bạn                          | Địa chỉ được gán cho ứng dụng |
+| Hỗ trợ địa chỉ inbound chuyên dụng không chia sẻ cho ứng dụng của bạn          | Địa chỉ được gán cho ứng dụng |
+| Hạn chế quyền truy cập vào ứng dụng của bạn từ một tập hợp các địa chỉ được xác định rõ | Hạn chế truy cập  |
 
-#### Default networking behavior
+#### Hành vi mạng mặc định
 
-Azure App Service scale units support many customers in each deployment. The Free and Shared SKU plans host customer workloads on multitenant workers. The Basic and higher plans host customer workloads that are dedicated to only one App Service plan. If you have a Standard App Service plan, all the apps in that plan run on the same worker. If you scale out the worker, all the apps in that App Service plan are replicated on a new worker for each instance in your App Service plan.
+Các scale unit của Azure App Service hỗ trợ nhiều khách hàng trong mỗi triển khai. Các plan SKU Free và Shared lưu trữ customer workloads trên các worker multitenant. Các plan Basic và cao hơn lưu trữ customer workloads chuyên dụng chỉ cho một App Service plan. Nếu bạn có một Standard App Service plan, tất cả các ứng dụng trong plan đó chạy trên cùng một worker. Nếu bạn scale out worker, tất cả các ứng dụng trong App Service plan đó được sao chép trên một worker mới cho mỗi instance trong App Service plan của bạn.
 
-##### Outbound addresses
+##### Địa chỉ outbound
 
-The worker virtual machines are broken down in large part by the App Service plans. The Free, Shared, Basic, Standard, and Premium plans all use the same worker virtual machine type. The PremiumV2 plan uses another virtual machine type. PremiumV3 uses yet another virtual machine type. When you change the virtual machine family, you get a different set of outbound addresses.
+Các worker virtual machine được chia nhỏ phần lớn bởi các App Service plan. Các plan Free, Shared, Basic, Standard và Premium đều sử dụng cùng một loại worker virtual machine. Plan PremiumV2 sử dụng một loại virtual machine khác. PremiumV3 sử dụng một loại virtual machine khác nữa. Khi bạn thay đổi virtual machine family, bạn sẽ nhận được một tập hợp địa chỉ outbound khác.
 
-There are many addresses that are used for outbound calls. The outbound addresses used by your app for making outbound calls are listed in the properties for your app. These addresses are shared by all the apps running on the same worker virtual machine family in the App Service deployment. If you want to see all the addresses that your app might use in a scale unit, there's a property called `possibleOutboundIpAddresses` that lists them.
+Có nhiều địa chỉ được sử dụng cho các cuộc gọi outbound. Các địa chỉ outbound được ứng dụng của bạn sử dụng để thực hiện các cuộc gọi outbound được liệt kê trong properties của ứng dụng của bạn. Các địa chỉ này được chia sẻ bởi tất cả các ứng dụng chạy trên cùng một worker virtual machine family trong triển khai App Service. Nếu bạn muốn xem tất cả các địa chỉ mà ứng dụng của bạn có thể sử dụng trong một scale unit, có một thuộc tính được gọi là `possibleOutboundIpAddresses` liệt kê chúng.
 
-##### Find outbound IPs
+##### Tìm IP outbound
 
-To find the outbound IP addresses currently used by your app in the Azure portal, select **Properties** in your app's left-hand navigation.
+Để tìm các outbound IP address hiện đang được ứng dụng của bạn sử dụng trong Azure portal, hãy chọn **Properties** trong phần điều hướng bên trái của ứng dụng của bạn.
 
-You can find the same information by running the following Azure CLI command in the Cloud Shell. They're listed in the **Additional Outbound IP Addresses** field.
+Bạn có thể tìm thấy thông tin tương tự bằng cách chạy lệnh Azure CLI sau trong Cloud Shell. Chúng được liệt kê trong trường **Additional Outbound IP Addresses**.
 
 ```sh
 az webapp show \
@@ -272,7 +272,7 @@ az webapp show \
     --output tsv
 ```
 
-To find all possible outbound IP addresses for your app, regardless of pricing tiers, run the following command in the Cloud Shell.
+Để tìm tất cả các outbound IP address có thể có cho ứng dụng của bạn, bất kể pricing tier, hãy chạy lệnh sau trong Cloud Shell.
 
 ```sh
 az webapp show \
@@ -282,35 +282,35 @@ az webapp show \
     --output tsv
 ```
 
-## Configure web app settings
+## Cấu hình cài đặt ứng dụng web
 
-In App Service, app settings are variables passed as environment variables to the application code.
+Trong App Service, app settings là các biến được truyền dưới dạng environment variables đến application code.
 
-### Configure application settings
+### Cấu hình cài đặt ứng dụng
 
-In App Service, app settings are variables passed as environment variables to the application code. For Linux apps and custom containers, App Service passes app settings to the container using the `--env` flag to set the environment variable in the container. In either case, they're injected into your app environment at app startup. When you add, remove, or edit app settings, App Service triggers an app restart.
+Trong App Service, app settings là các biến được truyền dưới dạng environment variables đến application code. Đối với các ứng dụng Linux và custom containers, App Service truyền app settings đến container bằng cách sử dụng cờ `--env` để đặt environment variable trong container. Trong cả hai trường hợp, chúng được chèn vào môi trường ứng dụng của bạn khi ứng dụng khởi động. Khi bạn thêm, xóa hoặc chỉnh sửa app settings, App Service sẽ kích hoạt khởi động lại ứng dụng.
 
-For ASP.NET and ASP.NET Core developers, setting app settings in App Service is like setting them in `<appSettings>` in _Web.config_ or _appsettings.json_, but the values in App Service override the ones in _Web.config_ or _appsettings.json_. You can keep development settings (for example, local MySQL password) in _Web.config_ or _appsettings.json_ and production secrets (for example, Azure MySQL database password) safely in App Service. The same code uses your development settings when you debug locally, and it uses your production secrets when deployed to Azure.
+Đối với các nhà phát triển ASP.NET và ASP.NET Core, việc đặt app settings trong App Service giống như việc đặt chúng trong `<appSettings>` trong _Web.config_ hoặc _appsettings.json_, nhưng các giá trị trong App Service sẽ ghi đè lên các giá trị trong _Web.config_ hoặc _appsettings.json_. Bạn có thể giữ các cài đặt phát triển (ví dụ: local MySQL password) trong _Web.config_ hoặc _appsettings.json_ và các production secrets (ví dụ: Azure MySQL database password) an toàn trong App Service. Cùng một code sử dụng các cài đặt phát triển của bạn khi bạn gỡ lỗi cục bộ và nó sử dụng các production secrets của bạn khi được triển khai lên Azure.
 
-App settings are always encrypted when stored (encrypted-at-rest). App settings names can only contain letters, numbers (0-9), periods ("."), and underscores ("\_") Special characters in the value of an App Setting must be escaped as needed by the target OS.
+App settings luôn được mã hóa khi lưu trữ (encrypted-at-rest). Tên app settings chỉ có thể chứa các chữ cái, số (0-9), dấu chấm (".") và dấu gạch dưới ("_"). Các ký tự đặc biệt trong giá trị của App Setting phải được thoát khi cần thiết bởi target OS.
 
-Application settings can be accessed by navigating to your app's management page and selecting **Environment variables > Application settings**.
+Có thể truy cập cài đặt ứng dụng bằng cách điều hướng đến trang quản lý của ứng dụng và chọn **Environment variables > Application settings**.
 
-![Screenshot of Navigating to Environment variables > Application settings.](../../wwl-azure/configure-web-app-settings/media/configure-app-settings.png)
+![Ảnh chụp màn hình điều hướng đến Environment variables > Application settings.](../../wwl-azure/configure-web-app-settings/media/configure-app-settings.png)
 
-#### Adding and editing settings
+#### Thêm và chỉnh sửa cài đặt
 
-To add a new app setting, select **\+ Add**. If you're using deployment slots, you can specify if your setting is swappable or not. In the dialog, you can stick the setting to the current slot.
+Để thêm một app setting mới, hãy chọn **+ Add**. Nếu bạn đang sử dụng deployment slot, bạn có thể chỉ định xem cài đặt của bạn có thể hoán đổi được hay không. Trong hộp thoại, bạn có thể gắn cài đặt vào slot hiện tại.
 
-![Selecting deployment slot setting to stick the setting to the current slot.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/app-configure-slotsetting.png)
+![Chọn cài đặt deployment slot để gắn cài đặt vào slot hiện tại.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/app-configure-slotsetting.png)
 
-When finished, select **Apply**. Don't forget to select **Apply** back in the **Environment variables** page.
+Khi hoàn tất, chọn **Apply**. Đừng quên chọn **Apply** trở lại trang **Environment variables**.
 
-:information_source: In a default Linux app service or a custom Linux container, any nested JSON key structure in the app setting name like `ApplicationInsights:InstrumentationKey` needs to be configured in App Service as `ApplicationInsights__InstrumentationKey` for the key name. In other words, replace any `:` with `__` (double underscore). Any periods in the app setting name are replaced with a `*` (single underscore).
+:information_source: Trong một app service Linux mặc định hoặc một custom Linux container, bất kỳ cấu trúc JSON key lồng nhau nào trong tên app setting như `ApplicationInsights:InstrumentationKey` cần được cấu hình trong App Service dưới dạng `ApplicationInsights__InstrumentationKey` cho key name. Nói cách khác, hãy thay thế bất kỳ `:` nào bằng `__` (hai dấu gạch dưới). Bất kỳ dấu chấm nào trong tên app setting sẽ được thay thế bằng `*` (một dấu gạch dưới).
 
-##### Editing application settings in bulk
+##### Chỉnh sửa cài đặt ứng dụng hàng loạt
 
-To add or edit app settings in bulk, select the **Advanced edit** button. When finished, select **OK**. Don't forget to select Apply back in the Environment variables page. App settings have the following JSON formatting:
+Để thêm hoặc chỉnh sửa app settings hàng loạt, hãy chọn nút **Advanced edit**. Khi hoàn tất, chọn **OK**. Đừng quên chọn Apply trở lại trang Environment variables. App settings có định dạng JSON sau:
 
 ```jsonc
 [
@@ -328,13 +328,13 @@ To add or edit app settings in bulk, select the **Advanced edit** button. When f
 ]
 ```
 
-#### Configure connection strings
+#### Cấu hình chuỗi kết nối
 
-For ASP.NET and ASP.NET Core developers, setting connection strings in App Service are like setting them in `<connectionStrings>` in _Web.config_, but the values you set in App Service override the ones in _Web.config_. For other language stacks, it's better to use app settings instead, because connection strings require special formatting in the variable keys in order to access the values.
+Đối với các nhà phát triển ASP.NET và ASP.NET Core, việc đặt connection strings trong App Service giống như việc đặt chúng trong `<connectionStrings>` trong _Web.config_, nhưng các giá trị bạn đặt trong App Service sẽ ghi đè lên các giá trị trong _Web.config_. Đối với các ngăn xếp ngôn ngữ khác, tốt hơn là sử dụng app settings thay vào đó, vì connection strings yêu cầu định dạng đặc biệt trong các variable key để truy cập các giá trị.
 
-:point_up: There's one case where you may want to use connection strings instead of app settings for non-.NET languages: certain Azure database types are backed up along with the app \_only\* if you configure a connection string for the database in your App Service app.
+:point_up: Có một trường hợp bạn có thể muốn sử dụng connection strings thay vì app settings cho các ngôn ngữ không phải .NET: một số loại cơ sở dữ liệu Azure được sao lưu cùng với ứng dụng _chỉ_ khi bạn cấu hình một connection string cho cơ sở dữ liệu trong ứng dụng App Service của mình.
 
-Adding and editing connection strings follow the same principles as other app settings and they can also be tied to deployment slots. An example of connection strings in JSON formatting that you would use for bulk adding or editing:
+Việc thêm và chỉnh sửa connection strings tuân theo các nguyên tắc tương tự như các app settings khác và chúng cũng có thể được gắn với deployment slot. Một ví dụ về connection strings ở định dạng JSON mà bạn sẽ sử dụng để thêm hoặc chỉnh sửa hàng loạt:
 
 ```jsonc
 [
@@ -354,9 +354,9 @@ Adding and editing connection strings follow the same principles as other app se
 ]
 ```
 
-:information_source: .NET apps targeting PostgreSQL should set the connection string to **Custom** as work around for a known issue in .NET `EnvironmentVariablesConfigurationProvider`.
+:information_source: Các ứng dụng .NET nhắm mục tiêu PostgreSQL nên đặt connection string thành **Custom** như một giải pháp khắc phục cho một vấn đề đã biết trong .NET `EnvironmentVariablesConfigurationProvider`.
 
-At runtime, connection strings are available as environment variables, prefixed with the following connection types:
+Tại thời điểm runtime, connection strings khả dụng dưới dạng environment variables, được tiền tố bằng các loại kết nối sau:
 
 - SQLServer: `SQLCONNSTR_`
 - MySQL: `MYSQLCONNSTR_`
@@ -369,562 +369,497 @@ At runtime, connection strings are available as environment variables, prefixed 
 - Document DB: `DOCDBCONNSTR_`
 - Redis Cache: `REDISCACHECONNSTR_`
 
-For example, a MySQL connection string named _connectionstring1_ can be accessed as the environment variable `MYSQLCONNSTR_connectionString1`.
+Ví dụ, một MySQL connection string có tên _connectionstring1_ có thể được truy cập dưới dạng environment variable `MYSQLCONNSTR_connectionString1`.
 
-### Configure environment variables for custom containers
+### Cấu hình environment variables cho custom containers
 
-Your custom container might use environment variables that need to be supplied externally. You can pass them in via the Cloud Shell. In Bash:
+Custom container của bạn có thể sử dụng các environment variables cần được cung cấp từ bên ngoài. Bạn có thể truyền chúng qua Cloud Shell. Trong Bash:
 
 ```bash
 az webapp config appsettings set --resource-group <group-name> --name <app-name> --settings key1=value1 key2=value2
 ```
 
-In PowerShell:
+Trong PowerShell:
 
 ```ps
 Set-AzWebApp -ResourceGroupName <group-name> -Name <app-name> -AppSettings @{"DB_HOST"="myownserver.mysql.database.azure.com"}
 ```
 
-When your app runs, the App Service app settings are injected into the process as environment variables automatically. You can verify container environment variables with the URL `https://<app-name>.scm.azurewebsites.net/Env`.
+Khi ứng dụng của bạn chạy, các app settings của App Service được tự động chèn vào process dưới dạng environment variables. Bạn có thể xác minh các container environment variables bằng URL `https://<app-name>.scm.azurewebsites.net/Env`.
 
-### Configure general settings
+### Cấu hình cài đặt chung
 
-In the **Configuration > General settings** section you can configure some common settings for your app. Some settings require you to scale up to higher pricing tiers.
+Trong phần **Configuration > General settings**, bạn có thể cấu hình một số cài đặt chung cho ứng dụng của mình. Một số cài đặt yêu cầu bạn scale up lên các pricing tier cao hơn.
 
-![Screenshot of navigating to Configure > General settings.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/configure-general-settings.png)
+![Ảnh chụp màn hình điều hướng đến Configure > General settings.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/configure-general-settings.png)
 
-A list of the currently available settings:
+Danh sách các cài đặt hiện có:
 
-- **Stack settings**: The software stack to run the app, including the language and SDK versions. For Linux apps and custom container apps, you can also set an optional start-up command or file.
+- **Stack settings**: Ngăn xếp phần mềm để chạy ứng dụng, bao gồm ngôn ngữ và các phiên bản SDK. Đối với các ứng dụng Linux và custom container apps, bạn cũng có thể đặt một lệnh hoặc tệp khởi động tùy chọn.
 
-  ![Establishing the stack settings that include the programming language.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/open-general-linux.png)
+  ![Thiết lập cài đặt ngăn xếp bao gồm ngôn ngữ lập trình.](https://learn.microsoft.com/en-us/training/wwl-azure/configure-web-app-settings/media/open-general-linux.png)
 
-- **Platform settings**: Lets you configure settings for the hosting platform, including:
+- **Platform settings**: Cho phép bạn cấu hình cài đặt cho nền tảng lưu trữ, bao gồm:
 
-  - **Platform bitness**: 32-bit or 64-bit. For Windows apps only.
-  - **FTP state**: Allow only FTPS or disable FTP altogether.
-  - **HTTP version**: Set to **2.0** to enable support for HTTPS/2 protocol.
+  - **Platform bitness**: 32-bit hoặc 64-bit. Chỉ dành cho ứng dụng Windows.
+  - **FTP state**: Chỉ cho phép FTPS hoặc vô hiệu hóa hoàn toàn FTP.
+  - **HTTP version**: Đặt thành **2.0** để bật hỗ trợ giao thức HTTPS/2.
 
-    :information_source: Most modern browsers support HTTP/2 protocol over TLS only, while nonencrypted traffic continues to use HTTP/1.1. To ensure that client browsers connect to your app with HTTP/2, secure your custom DNS name.
+    :information_source: Hầu hết các trình duyệt hiện đại chỉ hỗ trợ giao thức HTTP/2 qua TLS, trong khi traffic không được mã hóa tiếp tục sử dụng HTTP/1.1. Để đảm bảo rằng các trình duyệt client kết nối với ứng dụng của bạn bằng HTTP/2, hãy bảo mật custom DNS name của bạn.
 
-  - **Web sockets**: For ASP.NET SignalR or socket.io, for example.
-  - **Always On**: Keeps the app loaded even when there's no traffic. When **Always On** isn't turned on (default), the app is unloaded after 20 minutes without any incoming requests. The unloaded app can cause high latency for new requests because of its warm-up time. When **Always On** is turned on, the front-end load balancer sends a GET request to the application root every five minutes. The continuous ping prevents the app from being unloaded.
+  - **Web sockets**: Ví dụ: cho ASP.NET SignalR hoặc socket.io.
+  - **Always On**: Giữ ứng dụng được tải ngay cả khi không có traffic. Khi **Always On** không được bật (mặc định), ứng dụng sẽ bị dỡ tải sau 20 phút mà không có bất kỳ request đến nào. Ứng dụng bị dỡ tải có thể gây ra độ trễ cao cho các request mới do thời gian làm ấm của nó. Khi **Always On** được bật, load balancer front-end sẽ gửi một GET request đến application root cứ sau năm phút. Việc ping liên tục ngăn ứng dụng bị dỡ tải.
 
-    Always On is required for continuous WebJobs or for WebJobs that are triggered using a CRON expression.
+    Always On là bắt buộc đối với continuous WebJobs hoặc cho WebJobs được kích hoạt bằng biểu thức CRON.
 
-  - **Managed pipeline version**: The IIS pipeline mode. Set it to **Classic** if you have a legacy app that requires an older version of IIS.
-  - **HTTP version**: Set to 2.0 to enable support for HTTPS/2 protocol.
-  - **ARR affinity**: In a multi-instance deployment, ensure that the client is routed to the same instance for the life of the session. You can set this option to **Off** for stateless applications.
-  - **HTTPS Only**: When enabled, all HTTP traffic is redirected to HTTPS.
-  - **Minimum TLS version**: Select the minimum TLS encryption version required by your app.
+  - **Managed pipeline version**: Chế độ IIS pipeline. Đặt thành **Classic** nếu bạn có một ứng dụng legacy yêu cầu phiên bản IIS cũ hơn.
+  - **HTTP version**: Đặt thành 2.0 để bật hỗ trợ giao thức HTTPS/2.
+  - **ARR affinity**: Trong triển khai đa instance, đảm bảo rằng client được định tuyến đến cùng một instance trong suốt vòng đời của phiên. Bạn có thể đặt tùy chọn này thành **Off** cho các ứng dụng stateless.
+  - **HTTPS Only**: Khi được bật, tất cả traffic HTTP được chuyển hướng đến HTTPS.
+  - **Minimum TLS version**: Chọn phiên bản mã hóa TLS tối thiểu được ứng dụng của bạn yêu cầu.
 
-- **Debugging**: Enable remote debugging for ASP.NET, ASP.NET Core, or Node.js apps. This option turns off automatically after 48 hours.
-- **Incoming client certificates**: Require client certificates in mutual authentication. TLS mutual authentication is used to restrict access to your app by enabling different types of authentication for it.
+- **Debugging**: Bật remote debugging cho các ứng dụng ASP.NET, ASP.NET Core hoặc Node.js. Tùy chọn này sẽ tự động tắt sau 48 giờ.
+- **Incoming client certificates**: Yêu cầu client certificates trong mutual authentication. TLS mutual authentication được sử dụng để hạn chế quyền truy cập vào ứng dụng của bạn bằng cách bật các loại xác thực khác nhau cho nó.
 
-### Configure path mappings
+### Cấu hình ánh xạ đường dẫn
 
-In the **Configuration** > **Path mappings** section you can configure handler mappings, and virtual application and directory mappings. The **Path mappings** page displays different options based on the OS type.
+Trong phần **Configuration** > **Path mappings**, bạn có thể cấu hình handler mappings, và các ánh xạ virtual application và directory. Trang **Path mappings** hiển thị các tùy chọn khác nhau dựa trên loại OS.
 
-#### Windows apps (uncontainerized)
+#### Ứng dụng Windows (không container hóa)
 
-For Windows apps, you can customize the IIS handler mappings and virtual applications and directories.
+Đối với ứng dụng Windows, bạn có thể tùy chỉnh IIS handler mappings và virtual applications and directories.
 
-Handler mappings let you add custom script processors to handle requests for specific file extensions. To add a custom handler, select **New handler mapping**. Configure the handler as follows:
+Handler mappings cho phép bạn thêm các custom script processors để xử lý các request cho các file extension cụ thể. Để thêm một custom handler, hãy chọn **New handler mapping**. Cấu hình handler như sau:
 
-- **Extension**: The file extension you want to handle, such as _\*.php_ or _handler.fcgi_.
-- **Script processor**: The absolute path of the script processor. Requests to files that match the file extension are processed by the script processor. Use the path `D:\home\site\wwwroot` to refer to your app's root directory.
-- **Arguments**: Optional command-line arguments for the script processor.
+- **Extension**: File extension bạn muốn xử lý, chẳng hạn như _*.php_ hoặc _handler.fcgi_.
+- **Script processor**: Đường dẫn tuyệt đối của script processor. Các request đến các tệp khớp với file extension được xử lý bởi script processor. Sử dụng đường dẫn `D:\home\site\wwwroot` để tham chiếu đến thư mục gốc của ứng dụng của bạn.
+- **Arguments**: Các đối số dòng lệnh tùy chọn cho script processor.
 
-Each app has the default root path (`/`) mapped to `D:\home\site\wwwroot`, where your code is deployed by default. If your app root is in a different folder, or if your repository has more than one application, you can edit or add virtual applications and directories.
+Mỗi ứng dụng có đường dẫn gốc mặc định (`/`) được ánh xạ tới `D:\home\site\wwwroot`, nơi code của bạn được triển khai theo mặc định. Nếu gốc ứng dụng của bạn nằm trong một thư mục khác hoặc nếu kho lưu trữ của bạn có nhiều hơn một ứng dụng, bạn có thể chỉnh sửa hoặc thêm virtual applications and directories.
 
-You can configure virtual applications and directories by specifying each virtual directory and its corresponding physical path relative to the website root (`D:\home`). To mark a virtual directory as a web application, clear the **Directory** check box.
+Bạn có thể cấu hình virtual applications and directories bằng cách chỉ định từng virtual directory và đường dẫn vật lý tương ứng của nó so với website root (`D:\home`). Để đánh dấu một virtual directory là một web application, hãy bỏ chọn hộp kiểm **Directory**.
 
-#### Linux and containerized apps
+#### Ứng dụng Linux và được container hóa
 
-You can add custom storage for your containerized app. Containerized apps include all Linux apps and also the Windows and Linux custom containers running on App Service. Select **New Azure Storage Mount** and configure your custom storage as follows:
+Bạn có thể thêm custom storage cho ứng dụng được container hóa của mình. Các ứng dụng được container hóa bao gồm tất cả các ứng dụng Linux và cả Windows và Linux custom containers chạy trên App Service. Chọn **New Azure Storage Mount** và cấu hình custom storage của bạn như sau:
 
-- **Name**: The display name.
-- **Configuration options**: **Basic** or **Advanced**. Select **Basic** if the storage account isn't using service endpoints, private endpoints, or Azure Key Vault. Otherwise, select **Advanced**.
-- Storage accounts: The storage account with the container you want.
-- **Storage type**: **Azure Blobs** or **Azure Files**. Windows container apps only support Azure Files. Azure Blobs only supports read-only access.
-- **Storage container**: For basic configuration, the container you want.
-- **Share name**: For advanced configuration, the file share name.
-- **Access key**: For advanced configuration, the access key.
-- **Mount path**: The absolute path in your container to mount the custom storage.
-- **Deployment slot setting**: When checked, the storage mount settings also apply to deployment slots.
+- **Name**: Tên hiển thị.
+- **Configuration options**: **Basic** hoặc **Advanced**. Chọn **Basic** nếu storage account không sử dụng service endpoints, private endpoints hoặc Azure Key Vault. Ngược lại, chọn **Advanced**.
+- Storage accounts: Storage account với container bạn muốn.
+- **Storage type**: **Azure Blobs** hoặc **Azure Files**. Ứng dụng Windows container chỉ hỗ trợ Azure Files. Azure Blobs chỉ hỗ trợ quyền truy cập chỉ đọc.
+- **Storage container**: Đối với cấu hình cơ bản, container bạn muốn.
+- **Share name**: Đối với cấu hình nâng cao, tên file share.
+- **Access key**: Đối với cấu hình nâng cao, access key.
+- **Mount path**: Đường dẫn tuyệt đối trong container của bạn để gắn custom storage.
+- **Deployment slot setting**: Khi được chọn, cài đặt gắn storage cũng áp dụng cho deployment slot.
 
-### Enable diagnostic logging
+### Bật ghi nhật ký chẩn đoán
 
-There are built-in diagnostics to assist with debugging an App Service app. In this lesson, you learn how to enable diagnostic logging and add instrumentation to your application, and how to access the information logged by Azure.
+Có các chẩn đoán tích hợp sẵn để hỗ trợ gỡ lỗi một ứng dụng App Service. Trong bài học này, bạn học cách bật diagnostic logging và thêm instrumentation vào ứng dụng của bạn, và cách truy cập thông tin được Azure ghi lại.
 
-The following table shows the types of logging, the platforms supported, and where the logs can be stored and located for accessing the information.
+Bảng sau đây cho thấy các loại logging, các nền tảng được hỗ trợ và nơi các log có thể được lưu trữ và định vị để truy cập thông tin.
 
-| Type                    | Platform       | Location                                           | Description                                                                                                                                                                                                                                                                                                           |
+| Loại                    | Nền tảng       | Vị trí                                           | Mô tả                                                                                                                                                                                                                                                                                                           |
 | ----------------------- | -------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application logging     | Windows, Linux | App Service file system and/or Azure Storage blobs | Logs messages generated by your application code. The messages are generated by the web framework you choose, or from your application code directly using the standard logging pattern of your language. Each message is assigned one of the following categories: Critical, Error, Warning, Info, Debug, and Trace. |
-| Web server logging      | Windows        | App Service file system or Azure Storage blobs     | Raw HTTP request data in the W3C extended log file format. Each log message includes data like the HTTP method, resource URI, client IP, client port, user agent, response code, and so on.                                                                                                                           |
-| Detailed error messages | Windows        | App Service file system                            | Copies of the _.html_ error pages that would otherwise be sent to the client browser. For security reasons, detailed error pages shouldn't be sent to clients in production, but App Service can save the error page each time an application error occurs that has HTTP code 400 or greater.                         |
-| Failed request tracing  | Windows        | App Service file system                            | Detailed tracing information on failed requests, including a trace of the IIS components used to process the request and the time taken in each component. One folder is generated for each failed request, which contains the XML log file and the XSL stylesheet to view the log file with.                         |
-| Deployment logging      | Windows, Linux | App Service file system                            | Helps determine why a deployment failed. Deployment logging happens automatically and there are no configurable settings for deployment logging.                                                                                                                                                                      |
+| Application logging     | Windows, Linux | Hệ thống tệp App Service và/hoặc Azure Storage blobs | Ghi lại các message được tạo bởi application code của bạn. Các message được tạo bởi web framework bạn chọn, hoặc từ application code của bạn trực tiếp bằng cách sử dụng mẫu logging tiêu chuẩn của ngôn ngữ của bạn. Mỗi message được gán một trong các loại sau: Critical, Error, Warning, Info, Debug và Trace. |
+| Web server logging      | Windows        | Hệ thống tệp App Service hoặc Azure Storage blobs     | Raw HTTP request data ở định dạng tệp log mở rộng W3C. Mỗi log message bao gồm dữ liệu như HTTP method, resource URI, client IP, client port, user agent, response code, v.v.                                                                                                                           |
+| Detailed error messages | Windows        | Hệ thống tệp App Service                            | Các bản sao của các trang lỗi _.html_ mà lẽ ra sẽ được gửi đến trình duyệt client. Vì lý do bảo mật, các trang lỗi chi tiết không nên được gửi đến client trong production, nhưng App Service có thể lưu trang lỗi mỗi khi một application error xảy ra có HTTP code 400 trở lên.                         |
+| Failed request tracing  | Windows        | Hệ thống tệp App Service                            | Thông tin tracing chi tiết về các request bị lỗi, bao gồm một trace của các IIS components được sử dụng để xử lý request và thời gian cần thiết trong mỗi component. Một thư mục được tạo cho mỗi request bị lỗi, chứa XML log file và XSL stylesheet để xem log file.                         |
+| Deployment logging      | Windows, Linux | Hệ thống tệp App Service                            | Giúp xác định lý do triển khai bị lỗi. Deployment logging xảy ra tự động và không có cài đặt cấu hình nào cho deployment logging.                                                                                                                                                                      |
 
-#### Enable application logging (Windows)
+#### Bật ghi nhật ký ứng dụng (Windows)
 
-1. To enable application logging for Windows apps in the Azure portal, navigate to your app and select **App Service logs**.
+1. Để bật application logging cho ứng dụng Windows trong Azure portal, điều hướng đến ứng dụng của bạn và chọn **App Service logs**.
 
-1. Select **On** for either **Application Logging (Filesystem)** or **Application Logging (Blob)**, or both. The **Filesystem** option is for temporary debugging purposes, and turns itself off in 12 hours. The **Blob** option is for long-term logging, and needs a blob storage container to write logs to.
+1. Chọn **On** cho **Application Logging (Filesystem)** hoặc **Application Logging (Blob)**, hoặc cả hai. Tùy chọn **Filesystem** dành cho mục đích gỡ lỗi tạm thời và tự tắt sau 12 giờ. Tùy chọn **Blob** dành cho ghi nhật ký dài hạn và cần một blob storage container để ghi log vào.
 
-:information_source: If you regenerate your storage account's access keys, you must reset the respective logging configuration to use the updated access keys. To do this turn the logging feature off and then on again.
+:information_source: Nếu bạn tạo lại access keys của storage account của mình, bạn phải đặt lại cấu hình logging tương ứng để sử dụng access keys đã cập nhật. Để làm điều này, hãy tắt tính năng logging và sau đó bật lại.
 
-1. You can also set the **Level** of details included in the log as shown in the following table.
+1. Bạn cũng có thể đặt **Level** của các chi tiết được bao gồm trong log như trong bảng sau.
 
-| Level       | Included categories                          |
+| Level       | Các danh mục được bao gồm                          |
 | ----------- | -------------------------------------------- |
-| Disabled    | None                                         |
+| Disabled    | Không có                                         |
 | Error       | Error, Critical                              |
 | Warning     | Warning, Error, Critical                     |
 | Information | Info, Warning, Error, Critical               |
 | Verbose     | Trace, Debug, Info, Warning, Error, Critical |
 
-1. When finished, select **Save**.
+1. Khi hoàn tất, chọn **Save**.
 
-#### Enable application logging (Linux/Container)
+#### Bật ghi nhật ký ứng dụng (Linux/Container)
 
-1. In **App Service logs** set the **Application logging** option to **File System**.
-1. In **Quota (MB)**, specify the disk quota for the application logs. In **Retention Period (Days)**, set the number of days the logs should be retained.
-1. When finished, select **Save**.
+1. Trong **App Service logs**, đặt tùy chọn **Application logging** thành **File System**.
+1. Trong **Quota (MB)**, chỉ định disk quota cho application logs. Trong **Retention Period (Days)**, đặt số ngày log nên được giữ lại.
+1. Khi hoàn tất, chọn **Save**.
 
-#### Enable web server logging
+#### Bật ghi nhật ký web server
 
-1. For **Web server logging**, select **Storage** to store logs on blob storage, or **File System** to store logs on the App Service file system.
-1. In **Retention Period (Days)**, set the number of days the logs should be retained.
-1. When finished, select **Save**.
+1. Đối với **Web server logging**, chọn **Storage** để lưu trữ log trên blob storage, hoặc **File System** để lưu trữ log trên hệ thống tệp App Service.
+1. Trong **Retention Period (Days)**, đặt số ngày log nên được giữ lại.
+1. Khi hoàn tất, chọn **Save**.
 
-#### Add log messages in code
+#### Thêm thông báo log vào code
 
-In your application code, you use the usual logging facilities to send log messages to the application logs. For example:
+Trong application code của bạn, bạn sử dụng các tiện ích logging thông thường để gửi log messages đến application logs. Ví dụ:
 
-- ASP.NET applications can use the System.Diagnostics.Trace class to log information to the application diagnostics log. For example:
+- Các ứng dụng ASP.NET có thể sử dụng lớp System.Diagnostics.Trace để ghi thông tin vào application diagnostics log. Ví dụ:
 
   ```csharp
   System.Diagnostics.Trace.TraceError("If you're seeing this, something bad happened");
   ```
 
-  By default, ASP.NET Core uses the `Microsoft.Extensions.Logging.AzureAppServices` logging provider.
+  Theo mặc định, ASP.NET Core sử dụng logging provider `Microsoft.Extensions.Logging.AzureAppServices`.
 
 #### Stream logs
 
-Before you stream logs in real time, enable the log type that you want. Any information written to files ending in .txt, .log, or .htm that are stored in the `/LogFiles` directory (`d:/home/logfiles`) is streamed by App Service.
+Trước khi bạn stream log trong thời gian thực, hãy bật loại log mà bạn muốn. Bất kỳ thông tin nào được ghi vào các tệp kết thúc bằng .txt, .log hoặc .htm được lưu trữ trong thư mục `/LogFiles` (`d:/home/logfiles`) đều được App Service stream.
 
-:information_source: Some types of logging buffer write to the log file, which can result in out of order events in the stream. For example, an application log entry that occurs when a user visits a page may be displayed in the stream before the corresponding HTTP log entry for the page request.
+:information_source: Một số loại logging buffer ghi vào log file, điều này có thể dẫn đến các sự kiện không theo thứ tự trong stream. Ví dụ, một application log entry xảy ra khi người dùng truy cập một trang có thể được hiển thị trong stream trước HTTP log entry tương ứng cho page request.
 
-- Azure portal - To stream logs in the Azure portal, navigate to your app and select **Log stream**.
-- Azure CLI - To stream logs live in Cloud Shell, use the following command:
+- Azure portal - Để stream log trong Azure portal, điều hướng đến ứng dụng của bạn và chọn **Log stream**.
+- Azure CLI - Để stream log trực tiếp trong Cloud Shell, sử dụng lệnh sau:
 
   ```sh
   az webapp log tail --name appname --resource-group myResourceGroup
   ```
 
-- Local console - To stream logs in the local console, install Azure CLI and sign in to your account. Once signed in, follow the instructions shown for Azure CLI.
+- Local console - Để stream log trong local console, hãy cài đặt Azure CLI và đăng nhập vào tài khoản của bạn. Sau khi đăng nhập, hãy làm theo hướng dẫn hiển thị cho Azure CLI.
 
-#### Access log files
+#### Truy cập các tệp log
 
-If you configure the Azure Storage blobs option for a log type, you need a client tool that works with Azure Storage.
+Nếu bạn cấu hình tùy chọn Azure Storage blobs cho một loại log, bạn cần một client tool hoạt động với Azure Storage.
 
-For logs stored in the App Service file system, the easiest way is to download the ZIP file in the browser at:
+Đối với các log được lưu trữ trong hệ thống tệp App Service, cách dễ nhất là tải xuống tệp ZIP trong trình duyệt tại:
 
-- Linux/container apps: `https://<app-name>.scm.azurewebsites.net/api/logs/docker/zip`
-- Windows apps: `https://<app-name>.scm.azurewebsites.net/api/dump`
+- Ứng dụng Linux/container: `https://<app-name>.scm.azurewebsites.net/api/logs/docker/zip`
+- Ứng dụng Windows: `https://<app-name>.scm.azurewebsites.net/api/dump`
 
-For Linux/container apps, the ZIP file contains console output logs for both the docker host and the docker container. For a scaled-out app, the ZIP file contains one set of logs for each instance. In the App Service file system, these log files are the contents of the _/home/LogFiles_ directory.
+Đối với ứng dụng Linux/container, tệp ZIP chứa console output logs cho cả docker host và docker container. Đối với một ứng dụng scaled-out, tệp ZIP chứa một tập hợp log cho mỗi instance. Trong hệ thống tệp App Service, các log files này là nội dung của thư mục _/home/LogFiles_.
 
-### Configure security certificates
+### Cấu hình security certificates
 
-Azure App Service has tools that let you create, upload, or import a private certificate or a public certificate into App Service.
+Azure App Service có các công cụ cho phép bạn tạo, tải lên hoặc nhập một private certificate hoặc một public certificate vào App Service.
 
-A certificate uploaded into an app is stored in a deployment unit that is bound to the app service plan's resource group and region combination (internally called a _webspace_). The certificate is accessible to other apps in the same resource group and region combination.
+Một certificate được tải lên một ứng dụng được lưu trữ trong một deployment unit được gắn với sự kết hợp resource group và region của app service plan (nội bộ được gọi là _webspace_). Certificate có thể truy cập được bởi các ứng dụng khác trong cùng sự kết hợp resource group và region.
 
-The table below details the options you have for adding certificates in App Service:
+Bảng dưới đây trình bày chi tiết các tùy chọn bạn có để thêm certificate trong App Service:
 
-| Option                                        | Description                                                                                                                                               |
+| Tùy chọn                                        | Mô tả                                                                                                                                               |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Create a free App Service managed certificate | A private certificate that's free of charge and easy to use if you just need to secure your custom domain in App Service.                                 |
-| Purchase an App Service certificate           | A private certificate managed by Azure. It combines the simplicity of automated certificate management and the flexibility of renewal and export options. |
-| Import a certificate from Key Vault           | Useful if you use Azure Key Vault to manage your certificates.                                                                                            |
-| Upload a private certificate                  | If you already have a private certificate from a third-party provider, you can upload it.                                                                 |
-| Upload a public certificate                   | Public certificates aren't used to secure custom domains, but you can load them into your code if you need them to access remote resources.               |
+| Tạo một free App Service managed certificate | Một private certificate miễn phí và dễ sử dụng nếu bạn chỉ cần bảo mật custom domain của mình trong App Service.                                 |
+| Mua một App Service certificate           | Một private certificate được quản lý bởi Azure. Nó kết hợp sự đơn giản của quản lý certificate tự động và sự linh hoạt của các tùy chọn renewal và export. |
+| Nhập một certificate từ Key Vault           | Hữu ích nếu bạn sử dụng Azure Key Vault để quản lý certificate của mình.                                                                                            |
+| Tải lên một private certificate                  | Nếu bạn đã có một private certificate từ một third-party provider, bạn có thể tải lên.                                                                 |
+| Tải lên một public certificate                   | Public certificates không được sử dụng để bảo mật custom domains, nhưng bạn có thể tải chúng vào code của mình nếu bạn cần chúng để truy cập remote resources.               |
 
-#### Private certificate requirements
+#### Yêu cầu private certificate
 
-The free **App Service managed certificate** and the **App Service certificate** already satisfy the requirements of App Service. If you want to use a private certificate in App Service, your certificate must meet the following requirements:
+Free **App Service managed certificate** và **App Service certificate** đã đáp ứng các yêu cầu của App Service. Nếu bạn muốn sử dụng một private certificate trong App Service, certificate của bạn phải đáp ứng các yêu cầu sau:
 
-- Exported as a password-protected PFX file, encrypted using triple DES.
-- Contains private key at least 2,048 bits long.
-- Contains all intermediate certificates and the root certificate in the certificate chain.
+- Xuất dưới dạng tệp PFX được bảo vệ bằng mật khẩu, được mã hóa bằng triple DES.
+- Chứa private key dài ít nhất 2.048 bit.
+- Chứa tất cả các intermediate certificates và root certificate trong certificate chain.
 
-To secure a custom domain in a TLS binding, the certificate has other requirements:
+Để bảo mật một custom domain trong một TLS binding, certificate có các yêu cầu khác:
 
-- Contains an Extended Key Usage for server authentication (OID = 1.3.6.1.5.5.7.3.1)
-- Signed by a trusted certificate authority
+- Chứa Extended Key Usage để xác thực server (OID = 1.3.6.1.5.5.7.3.1)
+- Được ký bởi một trusted certificate authority
 
-#### Creating a free managed certificate
+#### Tạo free managed certificate
 
-To create custom TLS/SSL bindings or enable client certificates for your App Service app, your App Service plan must be in the **Basic**, **Standard**, **Premium**, or **Isolated** tier.
+Để tạo custom TLS/SSL bindings hoặc bật client certificates cho ứng dụng App Service của bạn, App Service plan của bạn phải ở tier **Basic**, **Standard**, **Premium** hoặc **Isolated**.
 
-The free App Service managed certificate is a turn-key solution for securing your custom DNS name in App Service. It's a TLS/SSL server certificate fully managed by App Service and renewed continuously and automatically in six-month increments, 45 days before expiration. You create the certificate and bind it to a custom domain, and let App Service do the rest.
+Free App Service managed certificate là một giải pháp chìa khóa trao tay để bảo mật custom DNS name của bạn trong App Service. Nó là một TLS/SSL server certificate được App Service quản lý hoàn toàn và được gia hạn liên tục và tự động theo sáu tháng một lần, 45 ngày trước khi hết hạn. Bạn tạo certificate và gắn nó vào một custom domain, và để App Service làm phần còn lại.
 
-:bangbang: Before you create a free managed certificate, make sure you meet the prerequisites for your app. Free certificates are issued by DigiCert. For some domains, you must explicitly allow DigiCert as a certificate issuer by creating a CAA domain record with the value: `0 issue digicert.com`. Azure fully manages the certificates on your behalf, so any aspect of the managed certificate, including the root issuer, can change at any time. These changes are outside your control. Make sure to avoid hard dependencies and "pinning" practice certificates to the managed certificate or any part of the certificate hierarchy.
+:bangbang: Trước khi bạn tạo một free managed certificate, hãy đảm bảo rằng bạn đáp ứng các điều kiện tiên quyết cho ứng dụng của mình. Free certificates được cấp bởi DigiCert. Đối với một số domain, bạn phải cho phép DigiCert một cách rõ ràng là một certificate issuer bằng cách tạo một CAA domain record với giá trị: `0 issue digicert.com`. Azure quản lý hoàn toàn các certificate thay mặt bạn, vì vậy bất kỳ khía cạnh nào của managed certificate, bao gồm root issuer, có thể thay đổi bất cứ lúc nào. Những thay đổi này nằm ngoài tầm kiểm soát của bạn. Đảm bảo tránh các phụ thuộc cứng và thực hành "pinning" các certificate vào managed certificate hoặc bất kỳ phần nào của certificate hierarchy.
 
-The free certificate comes with the following limitations:
+Free certificate có các hạn chế sau:
 
-- Doesn't support wildcard certificates.
-- Doesn't support usage as a client certificate by using certificate thumbprint, which is planned for deprecation and removal.
-- Doesn't support private DNS.
-- Isn't exportable.
-- Isn't supported in an App Service Environment (ASE).
-- Only supports alphanumeric characters, dashes (-), and periods (.).
-- Only custom domains of length up to 64 characters are supported.
+- Không hỗ trợ wildcard certificates.
+- Không hỗ trợ sử dụng làm client certificate bằng cách sử dụng certificate thumbprint, dự kiến sẽ bị loại bỏ và xóa.
+- Không hỗ trợ private DNS.
+- Không thể xuất.
+- Không được hỗ trợ trong App Service Environment (ASE).
+- Chỉ hỗ trợ các ký tự chữ và số, dấu gạch ngang (-) và dấu chấm (.).
+- Chỉ hỗ trợ các custom domain có độ dài tối đa 64 ký tự.
 
-#### Import an App Service Certificate
+#### Nhập App Service Certificate
 
-If you purchase an App Service Certificate from Azure, Azure manages the following tasks:
+Nếu bạn mua một App Service Certificate từ Azure, Azure quản lý các tác vụ sau:
 
-- Takes care of the purchase process from certificate provider.
-- Performs domain verification of the certificate.
-- Maintains the certificate in Azure Key Vault.
-- Manages certificate renewal.
-- Synchronize the certificate automatically with the imported copies in App Service apps.
+- Thực hiện quá trình mua từ certificate provider.
+- Thực hiện xác minh domain của certificate.
+- Duy trì certificate trong Azure Key Vault.
+- Quản lý việc gia hạn certificate.
+- Tự động đồng bộ hóa certificate với các bản sao đã nhập trong các ứng dụng App Service.
 
-If you already have a working App Service certificate, you can:
+Nếu bạn đã có một App Service certificate đang hoạt động, bạn có thể:
 
-- Import the certificate into App Service.
-- Manage the certificate, such as renew, rekey, and export it.
+- Nhập certificate vào App Service.
+- Quản lý certificate, chẳng hạn như gia hạn, đổi khóa và xuất.
 
-:information_source: App Service Certificates aren't supported in Azure National Clouds at this time.
+:information_source: App Service Certificates hiện không được hỗ trợ trong Azure National Clouds.
 
-## Scale apps in Azure App Service
+## Scale ứng dụng trong Azure App Service
 
-Autoscaling enables a system to adjust the resources required to meet the varying demand from users, while controlling the costs associated with these resources. You can use autoscaling with many Azure services, including web applications. Autoscaling requires you to configure autoscale rules that specify the conditions under which resources should be added or removed.
+Autoscaling cho phép một hệ thống điều chỉnh các tài nguyên cần thiết để đáp ứng nhu cầu thay đổi từ người dùng, đồng thời kiểm soát chi phí liên quan đến các tài nguyên này. Bạn có thể sử dụng autoscaling với nhiều Azure services, bao gồm các ứng dụng web. Autoscaling yêu cầu bạn cấu hình autoscale rules chỉ định các điều kiện mà tài nguyên nên được thêm hoặc loại bỏ.
 
-### Examine autoscale factors
+### Khám phá các yếu tố autoscale
 
-Azure App Service supports manual scaling, and two options for scaling out your web apps automatically:
+Azure App Service hỗ trợ scaling thủ công và hai tùy chọn để scale out các ứng dụng web của bạn một cách tự động:
 
-- Autoscaling with Azure _autoscale_. Autoscaling makes scaling decisions based on rules that you define.
-- Azure App Service _automatic scaling_. Automatic scaling makes scaling decisions for you based on the parameters that you select.
+- Autoscaling với Azure _autoscale_. Autoscaling đưa ra quyết định scale dựa trên các rule bạn định nghĩa.
+- Azure App Service _automatic scaling_. Automatic scaling đưa ra quyết định scale cho bạn dựa trên các thông số bạn chọn.
 
-The following table highlights the differences between the two automatic scaling options:
+Bảng sau đây nêu bật sự khác biệt giữa hai tùy chọn automatic scaling:
 
-| **Factor**                  | **Autoscale**                                                                                                                      | **Automatic scaling**                                                                                    |
+| **Yếu tố**                  | **Autoscale**                                                                                                                      | **Automatic scaling**                                                                                    |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Available pricing tiers** | Standard and Up                                                                                                                    | Premium V2 (P1V2, P2V2, P3V2) and Premium V3 (P0V3, P1V3, P2V3, P3V3, P1MV3, P2MV3, P3MV3, P4MV3, P5MV3) |
-| **Rule-based scaling**      | Yes                                                                                                                                | No, the platform manages the scale-out and in based on HTTP traffic.                                     |
-| **Schedule-based scaling**  | Yes                                                                                                                                | No                                                                                                       |
-| **Always ready instances**  | No, your web app runs on other instances available during the scale-out operation, based on threshold defined for autoscale rules. | Yes (minimum 1)                                                                                          |
-| **Prewarmed instances**     | No                                                                                                                                 | Yes (default 1)                                                                                          |
-| **Per-app maximum**         | No                                                                                                                                 | Yes                                                                                                      |
+| **Các pricing tier khả dụng** | Standard và cao hơn                                                                                                                    | Premium V2 (P1V2, P2V2, P3V2) và Premium V3 (P0V3, P1V3, P2V3, P3V3, P1MV3, P2MV3, P3MV3, P4MV3, P5MV3) |
+| **Scaling dựa trên Rule**      | Có                                                                                                                                | Không, nền tảng quản lý scale-out và in dựa trên HTTP traffic.                                     |
+| **Scaling dựa trên lịch trình**  | Có                                                                                                                                | Không                                                                                                       |
+| **Always ready instances**  | Không, ứng dụng web của bạn chạy trên các instance khác có sẵn trong quá trình scale-out, dựa trên ngưỡng được định nghĩa cho autoscale rules. | Có (tối thiểu 1)                                                                                          |
+| **Prewarmed instances**     | Không                                                                                                                                 | Có (mặc định 1)                                                                                          |
+| **Per-app maximum**         | Không                                                                                                                                 | Có                                                                                                      |
 
-#### What is autoscaling?
+#### Autoscaling là gì?
 
-Autoscaling is a cloud system or process that adjusts available resources based on the current demand. Autoscaling performs scaling _in and out_, as opposed to scaling _up and down_.
+Autoscaling là một hệ thống hoặc quy trình đám mây điều chỉnh các tài nguyên khả dụng dựa trên nhu cầu hiện tại. Autoscaling thực hiện scaling _in và out_, trái ngược với scaling _up và down_.
 
-Autoscaling can be triggered according to a schedule, or by assessing whether the system is running short on resources. For example, autoscaling could be triggered if CPU utilization grows, memory occupancy increases, the number of incoming requests to a service appears to be surging, or some combination of factors.
+Autoscaling có thể được kích hoạt theo lịch trình, hoặc bằng cách đánh giá xem hệ thống có đang thiếu tài nguyên hay không. Ví dụ, autoscaling có thể được kích hoạt nếu CPU utilization tăng, memory occupancy tăng, số lượng request đến một dịch vụ dường như đang tăng đột biến, hoặc một số kết hợp các yếu tố.
 
-#### Azure App Service autoscaling
+#### Autoscaling của Azure App Service
 
-Autoscaling in Azure App Service monitors the resource metrics of a web app as it runs. It detects situations where other resources are required to handle an increasing workload, and ensures those resources are available before the system becomes overloaded.
+Autoscaling trong Azure App Service giám sát các resource metrics của một ứng dụng web khi nó chạy. Nó phát hiện các tình huống mà các tài nguyên khác được yêu cầu để xử lý một workload đang tăng, và đảm bảo các tài nguyên đó có sẵn trước khi hệ thống bị quá tải.
 
-Autoscaling responds to changes in the environment by adding or removing web servers and balancing the load between them. Autoscaling doesn't have any effect on the CPU power, memory, or storage capacity of the web servers powering the app, it only changes the number of web servers.
+Autoscaling phản ứng với những thay đổi trong môi trường bằng cách thêm hoặc bớt các web servers và cân bằng tải giữa chúng. Autoscaling không có bất kỳ ảnh hưởng nào đến CPU power, memory hoặc storage capacity của các web servers cung cấp năng lượng cho ứng dụng, nó chỉ thay đổi số lượng web servers.
 
-##### Autoscaling rules
+##### Autoscale rules
 
-Autoscaling makes its decisions based on rules that you define. A rule specifies the threshold for a metric, and triggers an autoscale event when this threshold is crossed. Autoscaling can also deallocate resources when the workload lessens.
+Autoscaling đưa ra quyết định của nó dựa trên các rule mà bạn định nghĩa. Một rule chỉ định ngưỡng cho một metric, và kích hoạt một autoscale event khi ngưỡng này bị vượt qua. Autoscaling cũng có thể giải phóng tài nguyên khi workload giảm.
 
-Define your autoscaling rules carefully. For example, a Denial of Service attack can result in a large-scale influx of incoming traffic. Trying to handle a surge in requests caused by a DoS attack would be fruitless and expensive. These requests aren't genuine, and should be discarded rather than processed. A better solution is to implement detection and filtering of requests that occur during such an attack before they reach your service.
+Xác định autoscale rules của bạn một cách cẩn thận. Ví dụ, một cuộc tấn công Denial of Service có thể dẫn đến một lượng lớn traffic đến. Cố gắng xử lý một lượng lớn request do cuộc tấn công DoS gây ra sẽ vô ích và tốn kém. Những request này không phải là thật và nên được loại bỏ thay vì xử lý. Một giải pháp tốt hơn là triển khai phát hiện và lọc các request xảy ra trong một cuộc tấn công như vậy trước khi chúng đến dịch vụ của bạn.
 
-##### When should you consider autoscaling?
+##### Khi nào bạn nên cân nhắc autoscaling?
 
-Autoscaling provides elasticity for your services. For example, you might expect increased/reduced activity for a business app during holidays.
+Autoscaling cung cấp sự co giãn cho các dịch vụ của bạn. Ví dụ, bạn có thể mong đợi hoạt động tăng/giảm cho một ứng dụng kinh doanh trong các ngày lễ.
 
-Autoscaling improves availability and fault tolerance. It can help ensure that client requests to a service aren't denied because an instance is either: not able to acknowledge the request in a timely manner; or because an instance has crashed.
+Autoscaling cải thiện availability và fault tolerance. Nó có thể giúp đảm bảo rằng các client request đến một dịch vụ không bị từ chối vì một instance hoặc là: không thể xác nhận request một cách kịp thời; hoặc vì một instance đã gặp sự cố.
 
-Autoscaling works by adding or removing web servers. If your web apps perform resource-intensive processing as part of each request, then autoscaling might not be an effective approach. In these situations, manually scaling up may be necessary. For example, if a request sent to a web app involves performing complex processing over a large dataset, depending on the instance size, this single request could exhaust the processing and memory capacity of the instance.
+Autoscaling hoạt động bằng cách thêm hoặc bớt các web servers. Nếu các ứng dụng web của bạn thực hiện xử lý tốn nhiều tài nguyên như một phần của mỗi request, thì autoscaling có thể không phải là một cách tiếp cận hiệu quả. Trong những tình huống này, việc scale up thủ công có thể cần thiết. Ví dụ, nếu một request được gửi đến một ứng dụng web liên quan đến việc thực hiện xử lý phức tạp trên một tập dữ liệu lớn, tùy thuộc vào kích thước instance, request duy nhất này có thể làm cạn kiệt khả năng xử lý và bộ nhớ của instance.
 
-Autoscaling isn't the best approach to handling long-term growth. You might have a web app that starts with a few users, but increases in popularity over time. Autoscaling has an overhead associated with monitoring resources and determining whether to trigger a scaling event. In this scenario, if you can anticipate the rate of growth, manually scaling the system over time may be a more cost effective approach.
+Autoscaling không phải là cách tiếp cận tốt nhất để xử lý tăng trưởng dài hạn. Bạn có thể có một ứng dụng web bắt đầu với một vài người dùng, nhưng tăng mức độ phổ biến theo thời gian. Autoscaling có một chi phí phát sinh liên quan đến việc giám sát tài nguyên và xác định xem có nên kích hoạt một scaling event hay không. Trong trường hợp này, nếu bạn có thể dự đoán tốc độ tăng trưởng, việc scale hệ thống thủ công theo thời gian có thể là một cách tiếp cận tiết kiệm chi phí hơn.
 
-The number of instances of a service is also a factor. You might expect to run only a few instances of a service most of the time. However, in this situation, your service is susceptible to downtime or lack of availability whether autoscaling is enabled or not. The fewer the number of instances initially, the less capacity you have to handle an increasing workload while autoscaling spins up more instances.
+Số lượng instance của một dịch vụ cũng là một yếu tố. Bạn có thể mong đợi chỉ chạy một vài instance của một dịch vụ hầu hết thời gian. Tuy nhiên, trong trường hợp này, dịch vụ của bạn dễ bị downtime hoặc thiếu availability cho dù autoscaling có được bật hay không. Số lượng instance ban đầu càng ít, bạn càng có ít khả năng xử lý một workload đang tăng trong khi autoscaling khởi tạo thêm instance.
 
-#### Azure App Service automatic scaling
+#### Tự động điều chỉnh tỷ lệ Azure App Service
 
-You enable automatic scaling for an App Service Plan and configure a range of instances for each of the web apps. As your web app starts receiving HTTP traffic, App Service monitors the load and adds instances. Resources may be shared when multiple web apps within an App Service Plan are required to scale out simultaneously.
+Bạn bật automatic scaling cho một App Service Plan và cấu hình một phạm vi instance cho mỗi ứng dụng web. Khi ứng dụng web của bạn bắt đầu nhận HTTP traffic, App Service giám sát tải và thêm instance. Tài nguyên có thể được chia sẻ khi nhiều ứng dụng web trong một App Service Plan được yêu cầu scale out đồng thời.
 
-Here are a few scenarios where you should scale out automatically:
+Dưới đây là một vài tình huống bạn nên scale out tự động:
 
-- You don't want to set up autoscale rules based on resource metrics.
-- You want your web apps within the same App Service Plan to scale differently and independently of each other.
-- Your web app is connected to a database or legacy system, which may not scale as fast as the web app. Scaling automatically allows you to set the maximum number of instances your App Service Plan can scale to. This setting helps the web app to not overwhelm the backend.
+- Bạn không muốn thiết lập autoscale rules dựa trên resource metrics.
+- Bạn muốn các ứng dụng web của mình trong cùng một App Service Plan scale khác nhau và độc lập với nhau.
+- Ứng dụng web của bạn được kết nối với một cơ sở dữ liệu hoặc hệ thống legacy, có thể không scale nhanh bằng ứng dụng web. Scaling tự động cho phép bạn đặt số lượng instance tối đa mà App Service Plan của bạn có thể scale đến. Cài đặt này giúp ứng dụng web không làm quá tải backend.
 
-### Identify autoscale factors
+### Xác định các yếu tố autoscale
 
-Autoscaling enables you to specify the conditions under which a web app should be scaled out, and back in again. Effective autoscaling ensures sufficient resources are available to handle large volumes of requests at peak times, while managing costs when the demand drops.
+Autoscaling cho phép bạn chỉ định các điều kiện mà một ứng dụng web nên được scale out, và scale in trở lại. Autoscaling hiệu quả đảm bảo đủ tài nguyên có sẵn để xử lý lượng lớn request vào thời gian cao điểm, đồng thời quản lý chi phí khi nhu cầu giảm.
 
-You can configure autoscaling to detect when to scale in and out according to a combination of factors, based on resource usage. You can also configure autoscaling to occur according to a schedule.
+Bạn có thể cấu hình autoscaling để phát hiện khi nào nên scale in và out theo sự kết hợp của các yếu tố, dựa trên mức sử dụng tài nguyên. Bạn cũng có thể cấu hình autoscaling để xảy ra theo lịch trình.
 
-In this unit, you learn how to specify the factors that can be used to autoscale a service.
+Trong unit này, bạn học cách chỉ định các yếu tố có thể được sử dụng để autoscale một dịch vụ.
 
-#### Autoscaling and the App Service Plan
+#### Autoscaling và App Service Plan
 
-Autoscaling is a feature of the App Service Plan used by the web app. When the web app scales out, Azure starts new instances of the hardware defined by the App Service Plan to the app.
+Autoscaling là một tính năng của App Service Plan được ứng dụng web sử dụng. Khi ứng dụng web scale out, Azure khởi tạo các instance mới của phần cứng được định nghĩa bởi App Service Plan cho ứng dụng.
 
-To prevent runaway autoscaling, an App Service Plan has an instance limit. Plans in more expensive pricing tiers have a higher limit. Autoscaling can't create more instances than this limit.
+Để ngăn chặn autoscaling mất kiểm soát, một App Service Plan có một giới hạn instance. Các plan trong các pricing tier đắt hơn có giới hạn cao hơn. Autoscaling không thể tạo ra nhiều instance hơn giới hạn này.
 
-:information_source: Not all App Service Plan pricing tiers support autoscaling.
+:information_source: Không phải tất cả các pricing tier của App Service Plan đều hỗ trợ autoscaling. Các development pricing tier hoặc bị giới hạn ở một instance duy nhất (các tier **F1** và **D1**), hoặc chúng chỉ cung cấp scaling thủ công (tier **B1**). Nếu bạn đã chọn một trong các tier này, bạn phải scale up lên tier production **S1** hoặc bất kỳ tier **P** nào trước.
 
-#### Autoscale conditions
+Theo mặc định, một App Service Plan chỉ triển khai scaling thủ công. Chọn **Custom autoscale** sẽ hiển thị các condition group mà bạn có thể sử dụng để quản lý các cài đặt scale của mình.
 
-You indicate how to autoscale by creating autoscale conditions. Azure provides two options for autoscaling:
+![Ảnh chụp màn hình hiển thị lựa chọn Custom autoscale.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/enable-autoscale.png)
 
-- Scale based on a metric, such as the length of the disk queue, or the number of HTTP requests awaiting processing.
-- Scale to a specific instance count according to a schedule. For example, you can arrange to scale out at a particular time of day, or on a specific date or day of the week. You also specify an end date, and the system scales back in at this time.
+#### Thêm điều kiện scale
 
-Scaling to a specific instance count only enables you to scale out to a defined number of instances. If you need to scale out incrementally, you can combine metric and schedule-based autoscaling in the same autoscale condition. So, you could arrange for the system to scale out if the number of HTTP requests exceeds some threshold, but only between certain hours of the day.
+Sau khi bạn bật autoscaling, bạn có thể chỉnh sửa điều kiện scale mặc định được tạo tự động và bạn có thể thêm các điều kiện scale tùy chỉnh của riêng mình. Hãy nhớ rằng mỗi điều kiện scale có thể scale dựa trên một metric hoặc scale đến một số lượng instance cụ thể.
 
-You can create multiple autoscale conditions to handle different schedules and metrics. Azure autoscales your service when any of these conditions apply. An App Service Plan also has a default condition that is used if none of the other conditions are applicable. This condition is always active and doesn't have a schedule.
+Điều kiện scale Default được thực thi khi không có điều kiện scale nào khác hoạt động.
 
-#### Metrics for autoscale rules
+![Ảnh chụp màn hình trang điều kiện cho một App Service Plan hiển thị điều kiện scale mặc định.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-conditions.png)
 
-Autoscaling by metric requires that you define one or more autoscale rules. An autoscale rule specifies a metric to monitor, and how autoscaling should respond when this metric crosses a defined threshold. The metrics you can monitor for a web app are:
+Một điều kiện scale dựa trên metric cũng có thể chỉ định số lượng instance tối thiểu và tối đa để tạo. Số lượng tối đa không thể vượt quá giới hạn được định nghĩa bởi pricing tier. Ngoài ra, tất cả các điều kiện scale khác ngoài mặc định có thể bao gồm một lịch trình chỉ ra khi nào điều kiện nên được áp dụng.
 
-- **CPU Percentage**. This metric is an indication of the CPU utilization across all instances. A high value shows that instances are becoming CPU-bound, which could cause delays in processing client requests.
-- **Memory Percentage**. This metric captures the memory occupancy of the application across all instances. A high value indicates that free memory could be running low, and could cause one or more instances to fail.
-- **Disk Queue Length**. This metric is a measure of the number of outstanding I/O requests across all instances. A high value means that disk contention could be occurring.
-- **Http Queue Length**. This metric shows how many client requests are waiting for processing by the web app. If this number is large, client requests might fail with HTTP 408 (Timeout) errors.
-- **Data In**. This metric is the number of bytes received across all instances.
-- **Data Out**. This metric is the number of bytes sent by all instances.
+#### Tạo scale rules
 
-You can also scale based on metrics for other Azure services.
+Một điều kiện scale dựa trên metric chứa một hoặc nhiều scale rules. Bạn sử dụng liên kết **Add a rule** để thêm các rule tùy chỉnh của riêng mình. Bạn định nghĩa:
 
-#### How an autoscale rule analyzes metrics
+- Các tiêu chí chỉ ra khi nào một rule nên kích hoạt một autoscale action.
+- Autoscale action sẽ được thực hiện.
 
-Autoscaling works by analyzing trends in metric values over time across all instances. Analysis is a multi-step process.
+![Ảnh chụp màn hình bảng cài đặt scale rule.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-rules.png)
 
-In the first step, an autoscale rule aggregates the values retrieved for a metric for all instances across a period of time known as the _time grain_. Each metric has its own intrinsic _time grain_, but in most cases this period is 1 minute. The aggregated value is known as the _time aggregation_. The options available are _Average_, _Minimum_, _Maximum_, _Sum_, _Last_, and _Count_.
+#### Giám sát hoạt động autoscaling
 
-An interval of one minute is a short interval in which to determine whether any change in metric is long-lasting enough to make autoscaling worthwhile. So, an autoscale rule performs a second step that performs a further aggregation of the value calculated by the _time aggregation_ over a longer, user-specified period, known as the _Duration_. The minimum _Duration_ is 5 minutes. If the _Duration_ is set to 10 minutes for example, the autoscale rule aggregates the 10 values calculated for the _time grain_.
+Azure portal cho phép bạn theo dõi khi autoscaling xảy ra thông qua biểu đồ **Run history**. Biểu đồ này cho thấy số lượng instance thay đổi theo thời gian như thế nào và điều kiện autoscale nào đã gây ra mỗi thay đổi.
 
-The aggregation calculation for the _Duration_ can be different from the _time grain_. For example, if the _time aggregation_ is _Average_ and the statistic gathered is _CPU Percentage_ across a one-minute _time grain_, each minute the average CPU percentage utilization across all instances for that minute is calculated. If the _time grain statistic_ is set to _Maximum_, and the _Duration_ of the rule is set to 10 minutes, the maximum of the 10 average values for the CPU percentage utilization is to determine if the rule threshold was crossed.
+![Ảnh chụp màn hình thông tin Run history cho ứng dụng.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-run-history.png)
 
-#### Autoscale actions
+Bạn có thể sử dụng biểu đồ **Run history** với các metric hiển thị trên trang **Overview** để tương quan các autoscaling events với mức sử dụng tài nguyên.
 
-When an autoscale rule detects that a metric crossed a threshold, it can perform an autoscale action. An autoscale action can be _scale-out_ or _scale-in_. A scale-out action increases the number of instances, and a scale-in action reduces the instance count. An autoscale action uses an operator (such as _less than_, _greater than_, _equal to_, and so on) to determine how to react to the threshold. Scale-out actions typically use the _greater than_ operator to compare the metric value to the threshold. Scale-in actions tend to compare the metric value to the threshold with the _less than_ operator. An autoscale action can also set the instance count to a specific level, rather than incrementing or decrementing the number available.
+![Ảnh chụp màn hình các metric hiển thị trên trang tổng quan của App Service Plan.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/service-plan-metrics.png)
 
-An autoscale action has a _cool down_ period, specified in minutes. During this interval, the scale rule can't be triggered again. This is to allow the system to stabilize between autoscale events. Remember that it takes time to start up or shut down instances, and so any metrics gathered might not show any significant changes for several minutes. The minimum cool down period is five minutes.
+### Khám phá các best practices về autoscale
 
-#### Pairing autoscale rules
+Nếu bạn không tuân thủ các best practices khi tạo cài đặt autoscale, bạn có thể tạo ra các điều kiện dẫn đến kết quả không mong muốn. Trong unit này, bạn học cách tránh tạo các rule xung đột với nhau.
 
-You should plan for scaling-in when a workload decreases. Consider defining autoscale rules in pairs in the same autoscale condition. One autoscale rule should indicate how to scale the system out when a metric exceeds an upper threshold. Then other rule should define how to scale the system back in again when the same metric drops below a lower threshold.
+#### Các khái niệm về autoscale
 
-#### Combining autoscale rules
+- Một cài đặt autoscale scale các instance theo chiều ngang, tức là _out_ bằng cách tăng các instance và _in_ bằng cách giảm số lượng instance. Một cài đặt autoscale có giá trị tối đa, tối thiểu và mặc định của các instance.
+- Một autoscale job luôn đọc metric liên quan để scale theo, kiểm tra xem nó có vượt qua ngưỡng đã cấu hình để scale-out hoặc scale-in hay không.
+- Tất cả các ngưỡng được tính toán ở cấp độ instance. Ví dụ, "scale out thêm một instance khi CPU trung bình > 80% khi số lượng instance là 2", có nghĩa là scale out khi CPU trung bình trên tất cả các instance lớn hơn 80%.
+- Tất cả các lần thành công và thất bại của autoscale đều được ghi vào Activity Log. Sau đó, bạn có thể cấu hình một activity log alert để bạn có thể được thông báo qua email, tin nhắn ngắn hoặc webhooks bất cứ khi nào có hoạt động.
 
-A single autoscale condition can contain several autoscale rules (for example, a scale-out rule and the corresponding scale-in rule). However, the autoscale rules in an autoscale condition don't have to be directly related. You could define the following four rules in the same autoscale condition:
+#### Các best practices về autoscale
 
-- If the HTTP queue length exceeds 10, scale out by 1
-- If the CPU utilization exceeds 70%, scale out by 1
-- If the HTTP queue length is zero, scale in by 1
-- If the CPU utilization drops below 50%, scale in by 1
+Sử dụng các best practices sau khi bạn tạo autoscale rules của mình.
 
-When determining whether to scale out, the autoscale action is performed if **any** of the scale-out rules are met (HTTP queue length exceeds 10 **or** CPU utilization exceeds 70%). When scaling in, the autoscale action runs **only if all** of the scale-in rules are met (HTTP queue length drops to zero **and** CPU utilization falls below 50%). If you need to scale in if only one of the scale-in rules are met, you must define the rules in separate autoscale conditions.
+##### Đảm bảo giá trị tối đa và tối thiểu khác nhau và có một biên độ thích hợp giữa chúng
 
-### Enable autoscale in App Service
+Nếu bạn có một cài đặt có minimum=hai, maximum=hai và số lượng instance hiện tại là hai, thì không có hành động scale nào có thể xảy ra. Giữ một biên độ thích hợp giữa số lượng instance tối đa và tối thiểu, bao gồm cả hai. Autoscale luôn scale trong các giới hạn này.
 
-In this unit, you learn how to enable autoscaling, create autoscale rules, and monitor autoscaling activity
+##### Chọn thống kê thích hợp cho diagnostic metric của bạn
 
-#### Enable autoscale
+Đối với diagnostic metrics, bạn có thể chọn trong số _Average_, _Minimum_, _Maximum_ và _Total_ làm metric để scale theo. Thống kê phổ biến nhất là _Average_.
 
-Get started with autoscaling by navigating to your App Service plan in the Azure portal and select **Scale out (App Service plan)** in the **Settings** group in the left navigation pane. Select **Rules Based** in the **Scale out method** section of the page, and then select **Configure**.
+##### Chọn ngưỡng cẩn thận cho tất cả các loại metric
 
-:information_source: Not all pricing tiers support autoscaling. The development pricing tiers are either limited to a single instance (the **F1** and **D1** tiers), or they only provide manual scaling (the **B1** tier). If you selected one of these tiers, you must first scale up to the **S1** or any of the **P** level production tiers.
+Chúng tôi khuyên bạn nên chọn cẩn thận các ngưỡng khác nhau cho scale-out và scale-in dựa trên các tình huống thực tế.
 
-By default, an App Service Plan only implements manual scaling. Selecting **Custom autoscale** reveals condition groups you can use to manage your scale settings.
+Chúng tôi _không khuyến nghị_ các cài đặt autoscale như các ví dụ sau đây với các giá trị ngưỡng giống hoặc tương tự cho các điều kiện out và in:
 
-![Screenshot showing the Custom autoscale selection.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/enable-autoscale.png)
+- Tăng số lượng instance thêm một khi Thread Count >= 600
+- Giảm số lượng instance thêm một khi Thread Count <= 600
 
-#### Add scale conditions
+Hãy xem một ví dụ về điều gì có thể dẫn đến một hành vi có vẻ khó hiểu. Xem xét chuỗi sau.
 
-Once you enable autoscaling, you can edit the automatically created default scale condition, and you can add your own custom scale conditions. Remember that each scale condition can either scale based on a metric, or scale to a specific instance count.
+1. Giả sử ban đầu có hai instance và sau đó số lượng thread trung bình trên mỗi instance tăng lên 625.
+1. Autoscale scale out thêm một instance thứ ba.
+1. Tiếp theo, giả sử rằng số lượng thread trung bình trên các instance giảm xuống 575.
+1. Trước khi scale in, autoscale cố gắng ước tính trạng thái cuối cùng nếu nó scale in. Ví dụ, 575 x 3 (số lượng instance hiện tại) = 1.725 / 2 (số lượng instance cuối cùng khi scale in) = 862,5 thread. Điều này có nghĩa là autoscale sẽ phải ngay lập tức scale out lại ngay cả sau khi nó scale in, nếu số lượng thread trung bình vẫn giữ nguyên hoặc thậm chí giảm một lượng nhỏ. Tuy nhiên, nếu nó scale out lại, toàn bộ quá trình sẽ lặp lại, dẫn đến một vòng lặp vô hạn.
+1. Để tránh tình huống này (được gọi là "flapping"), autoscale không scale in chút nào. Thay vào đó, nó bỏ qua và đánh giá lại điều kiện vào lần tiếp theo khi job của dịch vụ được thực thi.
 
-The Default scale condition is executed when none of the other scale conditions are active.
+Ước tính trong quá trình scale-in nhằm mục đích tránh các tình huống "flapping", nơi các hành động scale-in và scale out liên tục qua lại. Hãy ghi nhớ hành vi này khi bạn chọn cùng ngưỡng cho scale-out và in.
 
-![Screenshot of the condition page for an App Service Plan showing the default scale condition.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-conditions.png)
+Chúng tôi khuyên bạn nên chọn một biên độ thích hợp giữa các ngưỡng scale-out và in. Ví dụ, hãy xem xét sự kết hợp rule tốt hơn sau đây.
 
-A metric-based scale condition can also specify the minimum and maximum number of instances to create. The maximum number can't exceed the limits defined by the pricing tier. Additionally, all scale conditions other than the default may include a schedule indicating when the condition should be applied.
+- Tăng số lượng instance thêm một khi CPU% >= 80
+- Giảm số lượng instance thêm một khi CPU% <= 60
 
-#### Create scale rules
+Trong trường hợp này
 
-A metric-based scale condition contains one or more scale rules. You use the **Add a rule** link to add your own custom rules. You define:
+1. Giả sử bạn bắt đầu với hai instance.
+1. Nếu CPU% trung bình trên các instance tăng lên 80, autoscale scale out thêm một instance thứ ba.
+1. Bây giờ giả sử rằng theo thời gian CPU% giảm xuống 60.
+1. Rule scale-in của autoscale ước tính trạng thái cuối cùng nếu nó scale-in. Ví dụ, 60 x 3 (số lượng instance hiện tại) = 180 / 2 (số lượng instance cuối cùng khi scale in) = 90. Vì vậy, autoscale không scale-in vì nó sẽ phải scale out lại ngay lập tức. Thay vào đó, nó bỏ qua việc scale in.
+1. Lần tiếp theo autoscale kiểm tra, CPU tiếp tục giảm xuống 50. Nó ước tính lại - 50 x 3 instance = 150 / 2 instance = 75, nằm dưới ngưỡng scale-out là 80, vì vậy nó scale in thành công xuống 2 instance.
 
-- The criteria that indicate when a rule should trigger an autoscale action.
-- The autoscale action to be performed.
+##### Các cân nhắc khi scale khi nhiều rule được cấu hình trong một profile
 
-![Screenshot of the scale rule settings pane.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-rules.png)
+Có những trường hợp bạn có thể phải đặt nhiều rule trong một profile. Tập hợp các autoscale rules sau đây được các dịch vụ sử dụng khi nhiều rule được đặt.
 
-#### Monitor autoscaling activity
+Khi _scale-out_, autoscale chạy nếu bất kỳ rule nào được đáp ứng. Khi _scale-in_, autoscale yêu cầu tất cả các rule phải được đáp ứng.
 
-The Azure portal enables you to track when autoscaling occurred through the **Run history** chart. This chart shows how the number of instances varies over time, and which autoscale conditions caused each change.
+Để minh họa, giả sử bạn có bốn autoscale rules sau:
 
-![Screenshot of the Run history information for the app.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/autoscale-run-history.png)
+- Nếu CPU < 30%, scale-in giảm 1
+- Nếu Memory < 50%, scale-in giảm 1
+- Nếu CPU > 75%, scale out tăng 1
+- Nếu Memory > 75%, scale out tăng 1
 
-You can use the **Run history** chart with the metrics shown on the **Overview** page to correlate the autoscaling events with resource utilization.
+Sau đó, điều sau xảy ra:
 
-![Screenshot of the metrics shown on the App Service Plan overview page.](https://learn.microsoft.com/en-us/training/wwl-azure/scale-apps-app-service/media/service-plan-metrics.png)
+- Nếu CPU là 76% và Memory là 50%, chúng ta scale out.
+- Nếu CPU là 50% và Memory là 76% chúng ta scale out.
 
-### Explore autoscale best practices
+Mặt khác, nếu CPU là 25% và memory là 51% autoscale không scale-in. Một scale-in tự động sẽ xảy ra nếu CPU là 29% và Memory là 49% vì cả hai rule scale-in đều đúng.
 
-If you're not following good practices when creating autoscale settings, you can create conditions that lead to undesirable results. In this unit, you learn how to avoid creating rules that conflict with each other.
+##### Luôn chọn một số lượng instance mặc định an toàn
 
-#### Autoscale concepts
+Số lượng instance mặc định rất quan trọng vì autoscale scale dịch vụ của bạn đến số lượng đó khi metric không khả dụng. Do đó, hãy chọn một số lượng instance mặc định an toàn cho workload của bạn.
 
-- An autoscale setting scales instances horizontally, which is _out_ by increasing the instances and _in_ by decreasing the number of instances. An autoscale setting has a maximum, minimum, and default value of instances.
-- An autoscale job always reads the associated metric to scale by, checking if it crossed the configured threshold for scale-out or scale-in.
-- All thresholds are calculated at an instance level. For example, "scale out by one instance when average CPU > 80% when instance count is 2", means to scale out when the average CPU across all instances is greater than 80%.
-- All autoscale successes and failures are logged to the Activity Log. You can then configure an activity log alert so that you can be notified via email, short message service, or webhooks whenever there's activity.
+##### Cấu hình thông báo autoscale
 
-#### Autoscale best practices
+Autoscale đăng lên Activity Log nếu bất kỳ điều kiện nào sau đây xảy ra:
 
-Use the following best practices as you create your autoscale rules.
+- Autoscale đưa ra một thao tác scale
+- Dịch vụ autoscale hoàn thành thành công một hành động scale
+- Dịch vụ autoscale không thực hiện được một hành động scale.
+- Metric không khả dụng để dịch vụ autoscale đưa ra quyết định scale.
+- Metric khả dụng (recovery) trở lại để đưa ra quyết định scale.
 
-##### Ensure the maximum and minimum values are different and have an adequate margin between them
+Bạn cũng có thể sử dụng một Activity Log alert để giám sát tình trạng của autoscale engine. Ngoài việc sử dụng activity log alerts, bạn cũng có thể cấu hình email hoặc webhook notifications để được thông báo về các hành động scale thành công thông qua tab notifications trong cài đặt autoscale.
 
-If you have a setting that has minimum=two, maximum=two and the current instance count is two, no scale action can occur. Keep an adequate margin between the maximum and minimum instance counts, which are inclusive. Autoscale always scales between these limits.
+## Khám phá các deployment slot của Azure App Service
 
-##### Choose the appropriate statistic for your diagnostics metric
+Chức năng deployment slot trong App Service là một công cụ mạnh mẽ cho phép bạn xem trước, quản lý, kiểm tra và triển khai các môi trường phát triển khác nhau của mình.
 
-For diagnostics metrics, you can choose among _Average_, _Minimum_, _Maximum_ and _Total_ as a metric to scale by. The most common statistic is _Average_.
+### Khám phá các môi trường staging
 
-##### Choose the thresholds carefully for all metric types
+Khi bạn triển khai ứng dụng web, ứng dụng web trên Linux, mobile back end hoặc ứng dụng API của mình lên Azure App Service, bạn có thể sử dụng một deployment slot riêng biệt thay vì production slot mặc định. Cách tiếp cận này khả dụng nếu bạn chạy ở tier App Service plan **Standard**, **Premium** hoặc **Isolated**. Deployment slot là các ứng dụng đang hoạt động với các tên máy chủ riêng. Nội dung ứng dụng và các yếu tố cấu hình có thể được hoán đổi giữa hai deployment slot, bao gồm production slot.
 
-We recommend carefully choosing different thresholds for scale-out and scale-in based on practical situations.
+Triển khai ứng dụng của bạn vào một nonproduction slot có các lợi ích sau:
 
-We _don't recommend_ autoscale settings like the following examples with the same or similar threshold values for out and in conditions:
+- Bạn có thể xác thực các thay đổi của ứng dụng trong một staging deployment slot trước khi hoán đổi nó với production slot.
+- Triển khai một ứng dụng vào một slot trước và hoán đổi nó vào production đảm bảo rằng tất cả các instance của slot được làm ấm trước khi được hoán đổi vào production. Điều này loại bỏ thời gian ngừng hoạt động khi bạn triển khai ứng dụng của mình. Việc chuyển hướng traffic là liền mạch và không có request nào bị mất do các thao tác hoán đổi. Bạn có thể tự động hóa toàn bộ quy trình làm việc này bằng cách cấu hình auto swap khi không cần xác thực trước khi hoán đổi.
+- Sau một lần hoán đổi, ứng dụng production trước đó nằm trong staging slot. Nếu các thay đổi được hoán đổi vào production slot không như bạn mong đợi, bạn có thể thực hiện cùng một thao tác hoán đổi ngay lập tức để lấy lại "last known good site" của mình.
 
-- Increase instances by one count when Thread Count >= 600
-- Decrease instances by one count when Thread Count <= 600
+Mỗi tier App Service plan hỗ trợ một số lượng deployment slot khác nhau. Không có phí bổ sung cho việc sử dụng deployment slot. Để tìm hiểu số lượng slot mà tier ứng dụng của bạn hỗ trợ, hãy truy cập [App Service limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits).
 
-Let's look at an example of what can lead to a behavior that might seem confusing. Consider the following sequence.
+Để scale ứng dụng của bạn lên một tier khác, hãy đảm bảo rằng target tier hỗ trợ số lượng slot mà ứng dụng của bạn đã sử dụng. Ví dụ, nếu ứng dụng của bạn có hơn năm slot, bạn không thể scale nó xuống tier **Standard**, vì tier **Standard** chỉ hỗ trợ năm deployment slot.
 
-1. Assume there are two instances to begin with and then the average number of threads per instance grows to 625.
-1. Autoscale scales out adding a third instance.
-1. Next, assume that the average thread count across instance falls to 575.
-1. Before scaling in, autoscale tries to estimate the final state if it scaled in. For example, 575 x 3 (current instance count) = 1,725 / 2 (final number of instances when scaled in) = 862.5 threads. This means autoscale would have to immediately scale out again even after it scaled in, if the average thread count remains the same or even falls only a small amount. However, if it scaled out again, the whole process would repeat, leading to an infinite loop.
-1. To avoid this situation (termed "flapping"), autoscale doesn't scale in at all. Instead, it skips and reevaluates the condition again the next time the service's job executes.
+Khi bạn tạo một new deployment slot, slot mới không có nội dung, ngay cả khi bạn sao chép cài đặt từ một slot khác. Bạn có thể triển khai vào slot từ một repository branch khác hoặc một repository khác.
 
-Estimation during a scale-in is intended to avoid "flapping" situations, where scale-in and scale out actions continually go back and forth. Keep this behavior in mind when you choose the same thresholds for scale-out and in.
+URL của slot có định dạng `http://sitename-slotname.azurewebsites.net`. Để giữ độ dài URL trong giới hạn hệ thống tên miền cần thiết, tên site được cắt ngắn ở 40 ký tự. Tên site và tên slot kết hợp phải nhỏ hơn 59 ký tự.
 
-We recommend choosing an adequate margin between the scale-out and in thresholds. As an example, consider the following better rule combination.
+### Khám phá hoán đổi slot
 
-- Increase instances by one count when CPU% >= 80
-- Decrease instances by one count when CPU% <= 60
+Khi bạn hoán đổi hai slot, App Service hoàn thành quy trình sau để đảm bảo rằng target slot không gặp thời gian ngừng hoạt động:
 
-In this case
+1. Áp dụng các cài đặt sau từ target slot (ví dụ: production slot) cho tất cả các instance của source slot:
 
-1. Assume you're starting with two instances.
-1. If the average CPU% across instances goes to 80, autoscale scales out adding a third instance.
-1. Now assume that over time the CPU% falls to 60.
-1. Autoscale's scale-in rule estimates the final state if it were to scale-in. For example, 60 x 3 (current instance count) = 180 / 2 (final number of instances when scaled in) = 90. So autoscale doesn't scale-in because it would have to scale out again immediately. Instead, it skips scaling in.
-1. The next time autoscale checks, the CPU continues to fall to 50. It estimates again - 50 x 3 instance = 150 / 2 instances = 75, which is below the scale-out threshold of 80, so it scales in successfully to 2 instances.
+   - App settings và connection strings dành riêng cho slot, nếu có.
+   - Cài đặt continuous deployment, nếu được bật.
+   - Cài đặt xác thực App Service, nếu được bật.
 
-##### Considerations for scaling when multiple rules are configured in a profile
+   Khi bất kỳ cài đặt nào được áp dụng cho source slot, thay đổi này sẽ kích hoạt tất cả các instance trong source slot khởi động lại. Trong quá trình **swap with preview**, đây là điểm kết thúc của giai đoạn đầu tiên. Thao tác hoán đổi bị tạm dừng và bạn có thể xác thực rằng source slot hoạt động chính xác với các cài đặt của target slot.
 
-There are cases where you might have to set multiple rules in a profile. The following set of autoscale rules are used by services when multiple rules are set.
+1. Chờ mỗi instance trong source slot hoàn thành việc khởi động lại. Nếu bất kỳ instance nào không khởi động lại, thao tác hoán đổi sẽ khôi phục tất cả các thay đổi về source slot và dừng thao tác.
 
-On _scale-out_, autoscale runs if any rule is met. On _scale-in_, autoscale requires all rules to be met.
+1. Nếu local cache được bật, hãy kích hoạt khởi tạo local cache bằng cách tạo một HTTP request đến application root ("/") trên mỗi instance của source slot. Chờ cho đến khi mỗi instance trả về bất kỳ HTTP response nào. Khởi tạo local cache gây ra một lần khởi động lại khác trên mỗi instance.
 
-To illustrate, assume that you have the following four autoscale rules:
+1. Nếu auto swap được bật với custom warm-up, hãy kích hoạt Application Initiation bằng cách tạo một HTTP request đến application root ("/") trên mỗi instance của source slot.
 
-- If CPU < 30%, scale-in by 1
-- If Memory < 50%, scale-in by 1
-- If CPU > 75%, scale out by 1
-- If Memory > 75%, scale out by 1
+   - Nếu `applicationInitialization` không được chỉ định, hãy kích hoạt một HTTP request đến application root của source slot trên mỗi instance.
 
-Then the following occurs:
+   - Một instance được coi là đã làm ấm nếu nó trả về bất kỳ HTTP response nào.
 
-- If CPU is 76% and Memory is 50%, we scale out.
-- If CPU is 50% and Memory is 76% we scale out.
+1. Nếu tất cả các instance trên source slot được làm ấm thành công, hoán đổi hai slot bằng cách chuyển đổi các routing rules cho hai slot. Sau bước này, target slot (ví dụ: production slot) có ứng dụng đã được làm ấm trước đó trong source slot.
 
-On the other hand, if CPU is 25% and memory is 51% autoscale doesn't scale-in. An automatic scale-in would occur if the CPU is 29% and the Memory is 49% since both of the scale-in rules would be true.
+1. Bây giờ, source slot có ứng dụng trước khi hoán đổi trước đó trong target slot, hãy thực hiện cùng một thao tác bằng cách áp dụng tất cả các cài đặt và khởi động lại các instance.
 
-##### Always select a safe default instance count
+Tại bất kỳ thời điểm nào của thao tác hoán đổi, tất cả công việc khởi tạo các ứng dụng được hoán đổi đều xảy ra trên source slot. Target slot vẫn online trong khi source slot đang được chuẩn bị và làm ấm, bất kể việc hoán đổi thành công hay thất bại. Để hoán đổi một staging slot với production slot, hãy đảm bảo rằng production slot luôn là target slot. Bằng cách này, thao tác hoán đổi không ảnh hưởng đến ứng dụng production của bạn.
 
-The default instance count is important because autoscale scales your service to that count when metrics aren't available. Therefore, select a default instance count that's safe for your workloads.
+Khi bạn sao chép cấu hình từ một deployment slot khác, cấu hình đã sao chép có thể chỉnh sửa được. Một số yếu tố cấu hình đi theo nội dung qua một lần hoán đổi (không dành riêng cho slot), trong khi các yếu tố cấu hình khác vẫn nằm trong cùng một slot sau một lần hoán đổi (dành riêng cho slot). Bảng sau đây cho thấy các cài đặt thay đổi khi bạn hoán đổi các slot.
 
-##### Configure autoscale notifications
-
-Autoscale posts to the Activity Log if any of the following conditions occur:
-
-- Autoscale issues a scale operation
-- Autoscale service successfully completes a scale action
-- Autoscale service fails to take a scale action.
-- Metrics aren't available for autoscale service to make a scale decision.
-- Metrics are available (recovery) again to make a scale decision.
-
-You can also use an Activity Log alert to monitor the health of the autoscale engine. In addition to using activity log alerts, you can also configure email or webhook notifications to get notified for successful scale actions via the notifications tab on the autoscale setting.
-
-## Explore Azure App Service deployment slots
-
-The deployment slot functionality in App Service is a powerful tool that enables you to preview, manage, test, and deploy your different development environments.
-
-### Explore staging environments
-
-When you deploy your web app, web app on Linux, mobile back end, or API app to Azure App Service, you can use a separate deployment slot instead of the default production slot. This approach is available if you run in the **Standard**, **Premium**, or **Isolated** App Service plan tier. Deployment slots are live apps with their own host names. App content and configurations elements can be swapped between two deployment slots, including the production slot.
-
-Deploying your application to a nonproduction slot has the following benefits:
-
-- You can validate app changes in a staging deployment slot before swapping it with the production slot.
-- Deploy an app to a slot first and swapping it into production makes sure that all instances of the slot are warmed up before being swapped into production. This eliminates downtime when you deploy your app. The traffic redirection is seamless, and no requests are dropped because of swap operations. You can automate this entire workflow by configuring auto swap when pre-swap validation isn't needed.
-- After a swap, the previous production app is located in the staging slot. If the changes swapped into the production slot aren't as you expect, you can perform the same swap immediately to get your "last known good site" back.
-
-Each App Service plan tier supports a different number of deployment slots. There's no extra charge for using deployment slots. To find out the number of slots your app's tier supports, visit [App Service limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits).
-
-To scale your app to a different tier, make sure that the target tier supports the number of slots your app already uses. For example, if your app has more than five slots, you can't scale it down to the **Standard** tier, because the **Standard** tier supports only five deployment slots.
-
-When you create a new deployment slot the new slot has no content, even if you clone the settings from a different slot. You can deploy to the slot from a different repository branch or a different repository.
-
-The slot's URL has the format `http://sitename-slotname.azurewebsites.net`. To keep the URL length within necessary domain name system limits, the site name is truncated at 40 characters. The combined site name and slot name must be fewer than 59 characters.
-
-### Examine slot swapping
-
-When you swap two slots, App Service completes the following process to ensure that the target slot doesn't experience downtime:
-
-1. Apply the following settings from the target slot (for example, the production slot) to all instances of the source slot:
-
-   - Slot-specific app settings and connection strings, if applicable.
-   - Continuous deployment settings, if enabled.
-   - App Service authentication settings, if enabled.
-
-   When any of the settings is applied to the source slot, the change triggers all instances in the source slot to restart. During **swap with preview**, this marks the end of the first phase. The swap operation is paused, and you can validate that the source slot works correctly with the target slot's settings.
-
-1. Wait for every instance in the source slot to complete its restart. If any instance fails to restart, the swap operation reverts all changes to the source slot and stops the operation.
-
-1. If local cache is enabled, trigger local cache initialization by making an HTTP request to the application root ("/") on each instance of the source slot. Wait until each instance returns any HTTP response. Local cache initialization causes another restart on each instance.
-
-1. If auto swap is enabled with custom warm-up, trigger Application Initiation by making an HTTP request to the application root ("/") on each instance of the source slot.
-
-   - If `applicationInitialization` isn't specified, trigger an HTTP request to the application root of the source slot on each instance.
-
-   - An instance is considered warmed up if it returns any HTTP response.
-
-1. If all instances on the source slot are warmed up successfully, swap the two slots by switching the routing rules for the two slots. After this step, the target slot (for example, the production slot) has the app previously warmed up in the source slot.
-
-1. Now that the source slot has the pre-swap app previously in the target slot, perform the same operation by applying all settings and restarting the instances.
-
-At any point of the swap operation, all work of initializing the swapped apps happens on the source slot. The target slot remains online while the source slot is being prepared and warmed up, regardless of where the swap succeeds or fails. To swap a staging slot with the production slot, make sure that the production slot is always the target slot. This way, the swap operation doesn't affect your production app.
-
-When you clone configuration from another deployment slot, the cloned configuration is editable. Some configuration elements follow the content across a swap (not slot specific), whereas other configuration elements stay in the same slot after a swap (slot specific). The following table shows the settings that change when you swap slots.
-
-| Settings that are swapped                                           | Settings that aren't swapped                            |
+| Cài đặt được hoán đổi                                           | Cài đặt không được hoán đổi                            |
 | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| General settings, such as framework version, 32/64-bit, web sockets | Publishing endpoints                                    |
-| App settings (can be configured to stick to a slot)                 | Custom domain names                                     |
-| Connection strings (can be configured to stick to a slot)           | Nonpublic certificates and TLS/SSL settings             |
+| Cài đặt chung, chẳng hạn như phiên bản framework, 32/64-bit, web sockets | Publishing endpoints                                    |
+| App settings (có thể được cấu hình để gắn vào một slot)                 | Custom domain names                                     |
+| Connection strings (có thể được cấu hình để gắn vào một slot)           | Nonpublic certificates và TLS/SSL settings             |
 | Handler mappings                                                    | Scale settings                                          |
 | Public certificates                                                 | WebJobs schedulers                                      |
 | WebJobs content                                                     | IP restrictions                                         |
@@ -933,67 +868,67 @@ When you clone configuration from another deployment slot, the cloned configurat
 | Service endpoints                                                   | Cross-origin resource sharing (CORS)                    |
 | Path mappings                                                       | Virtual network integration                             |
 |                                                                     | Managed identities                                      |
-|                                                                     | Settings that end with the suffix `\_EXTENSION_VERSION` |
+|                                                                     | Cài đặt kết thúc bằng hậu tố `_EXTENSION_VERSION` |
 
-:information_source: To make settings swappable, add the app setting `WEBSITE_OVERRIDE_PRESERVE_DEFAULT_STICKY_SLOT_SETTINGS` in every slot of the app and set its value to `0` or `false`. These settings are either all swappable or not at all. You can't make just some settings swappable and not the others. Managed identities are never swapped and aren't affected by this override app setting.
+:information_source: Để làm cho cài đặt có thể hoán đổi được, hãy thêm app setting `WEBSITE_OVERRIDE_PRESERVE_DEFAULT_STICKY_SLOT_SETTINGS` vào mọi slot của ứng dụng và đặt giá trị của nó thành `0` hoặc `false`. Các cài đặt này hoặc tất cả đều có thể hoán đổi được hoặc không. Bạn không thể chỉ làm cho một số cài đặt có thể hoán đổi được mà không làm cho các cài đặt khác. Managed identities không bao giờ được hoán đổi và không bị ảnh hưởng bởi app setting ghi đè này.
 
-To configure an app setting or connection string to stick to a specific slot (not swapped), go to the Configuration page for that slot. Add or edit a setting, and then select **Deployment slot setting**. Selecting this check box tells App Service that the setting isn't swappable.
+Để cấu hình một app setting hoặc connection string để gắn vào một slot cụ thể (không được hoán đổi), hãy truy cập trang Configuration cho slot đó. Thêm hoặc chỉnh sửa một cài đặt, và sau đó chọn **Deployment slot setting**. Chọn hộp kiểm này cho App Service biết rằng cài đặt không thể hoán đổi được.
 
-### Swap deployment slots
+### Hoán đổi deployment slot
 
-You can swap deployment slots on your app's Deployment slots page and the Overview page. Before you swap an app from a deployment slot into production, make sure that production is your target slot and that all settings in the source slot are configured exactly as you want to have them in production.
+Bạn có thể hoán đổi deployment slot trên trang Deployment slots và trang Overview của ứng dụng của bạn. Trước khi bạn hoán đổi một ứng dụng từ một deployment slot sang production, hãy đảm bảo rằng production là target slot của bạn và tất cả các cài đặt trong source slot được cấu hình chính xác như bạn muốn chúng có trong production.
 
-#### Manually swapping deployment slots
+#### Hoán đổi deployment slot thủ công
 
-To swap deployment slots:
+Để hoán đổi deployment slot:
 
-1. Go to your app's **Deployment slots** page and select **Swap**. The **Swap** dialog box shows settings in the selected source and target slots that are changed.
+1. Truy cập trang **Deployment slots** của ứng dụng của bạn và chọn **Swap**. Hộp thoại **Swap** hiển thị các cài đặt trong source và target slot đã chọn bị thay đổi.
 
-1. Select the desired **Source** and **Target** slots. Usually, the target is the production slot. Also, select the **Source Changes** and **Target Changes** tabs and verify that the configuration changes are expected. When you're finished, you can swap the slots immediately by selecting **Swap**.
+1. Chọn **Source** và **Target** slot mong muốn. Thông thường, target là production slot. Ngoài ra, hãy chọn các tab **Source Changes** và **Target Changes** và xác minh rằng các thay đổi cấu hình là như mong đợi. Khi bạn hoàn tất, bạn có thể hoán đổi các slot ngay lập tức bằng cách chọn **Swap**.
 
-   To see how your target slot would run with the new settings before the swap actually happens, don't select Swap, but follow the instructions in _Swap with preview_.
+   Để xem target slot của bạn sẽ chạy như thế nào với các cài đặt mới trước khi hoán đổi thực sự xảy ra, đừng chọn Swap, mà hãy làm theo hướng dẫn trong _Swap with preview_.
 
-1. When you're finished, close the dialog box by selecting **Close**.
+1. Khi bạn hoàn tất, hãy đóng hộp thoại bằng cách chọn **Close**.
 
-##### Swap with preview (multi-phase swap)
+##### Hoán đổi với bản xem trước (hoán đổi nhiều giai đoạn)
 
-Before you swap into production as the target slot, validate that the app runs with the swapped settings. The source slot is also warmed up before the swap completion, which is desirable for mission-critical applications.
+Trước khi bạn hoán đổi vào production làm target slot, hãy xác thực rằng ứng dụng chạy với các cài đặt đã hoán đổi. Source slot cũng được làm ấm trước khi hoàn thành hoán đổi, điều này mong muốn cho các ứng dụng quan trọng.
 
-When you perform a swap with preview, App Service performs the same swap operation but pauses after the first step. You can then verify the result on the staging slot before completing the swap.
+Khi bạn thực hiện một swap with preview, App Service thực hiện cùng một thao tác hoán đổi nhưng tạm dừng sau bước đầu tiên. Sau đó, bạn có thể xác minh kết quả trên staging slot trước khi hoàn thành hoán đổi.
 
-If you cancel the swap, App Service reapplies configuration elements to the source slot.
+Nếu bạn hủy hoán đổi, App Service sẽ áp dụng lại các yếu tố cấu hình cho source slot.
 
-To swap with preview:
+Để hoán đổi với bản xem trước:
 
-1. Follow the steps in Swap deployment slots section, but select the **Perform swap with preview** checkbox. The dialog box shows you how the configuration in the source slot changes in phase 1, and how the source and target slot change in phase 2.
+1. Làm theo các bước trong phần Swap deployment slots, nhưng chọn hộp kiểm **Perform swap with preview**. Hộp thoại hiển thị cho bạn cách cấu hình trong source slot thay đổi trong giai đoạn 1 và cách source và target slot thay đổi trong giai đoạn 2.
 
-1. When you're ready to start the swap, select **Start Swap**.
+1. Khi bạn đã sẵn sàng bắt đầu hoán đổi, chọn **Start Swap**.
 
-   When phase 1 finishes, you're notified in the dialog box. Preview the swap in the source slot by going to `https://<app_name>-<source-slot-name>.azurewebsites.net.`
+   Khi giai đoạn 1 hoàn tất, bạn sẽ được thông báo trong hộp thoại. Xem trước hoán đổi trong source slot bằng cách truy cập `https://<app_name>-<source-slot-name>.azurewebsites.net.`
 
-1. When you're ready to complete the pending swap, select **Complete Swap** in **Swap action** and select **Complete Swap**.
+1. Khi bạn đã sẵn sàng hoàn thành hoán đổi đang chờ xử lý, chọn **Complete Swap** trong **Swap action** và chọn **Complete Swap**.
 
-   To cancel a pending swap, select **Cancel Swap** instead.
+   Để hủy một hoán đổi đang chờ xử lý, chọn **Cancel Swap** thay vào đó.
 
-1. When you're finished, close the dialog box by selecting **Close**.
+1. Khi bạn hoàn tất, hãy đóng hộp thoại bằng cách chọn **Close**.
 
-#### Configure auto swap
+#### Cấu hình auto swap
 
-Auto swap streamlines Azure DevOps Services scenarios where you want to deploy your app continuously with zero cold starts and zero downtime for customers of the app. When auto swap is enabled from a slot into production, every time you push your code changes to that slot, App Service automatically swaps the app into production after the source slot is warmed up.
+Auto swap hợp lý hóa các kịch bản Azure DevOps Services nơi bạn muốn triển khai ứng dụng của mình liên tục với zero cold start và zero downtime cho khách hàng của ứng dụng. Khi auto swap được bật từ một slot vào production, mỗi khi bạn đẩy các thay đổi code của mình vào slot đó, App Service sẽ tự động hoán đổi ứng dụng vào production sau khi source slot được làm ấm.
 
-:information_source: Auto swap isn't currently supported in web apps on Linux and Web App for Containers.
+:information_source: Auto swap hiện không được hỗ trợ trong các ứng dụng web trên Linux và Web App for Containers.
 
-To configure auto swap:
+Để cấu hình auto swap:
 
-1. Go to your app's resource page and select the deployment slot you want to configure to auto swap. The setting is on the **Configuration** > **General settings** page.
+1. Truy cập trang tài nguyên của ứng dụng của bạn và chọn deployment slot bạn muốn cấu hình để auto swap. Cài đặt nằm trên trang **Configuration** > **General settings**.
 
-1. Set **Auto swap enabled** to **On**. Then select the desired target slot for **Auto swap deployment slot**, and select **Save** on the command bar.
+1. Đặt **Auto swap enabled** thành **On**. Sau đó chọn target slot mong muốn cho **Auto swap deployment slot**, và chọn **Save** trên command bar.
 
-1. Execute a code push to the source slot. Auto swap happens after a short time, and the update is reflected at your target slot's URL.
+1. Thực hiện một code push đến source slot. Auto swap xảy ra sau một thời gian ngắn và bản cập nhật được phản ánh tại URL của target slot của bạn.
 
-#### Specify custom warm-up
+#### Chỉ định làm ấm tùy chỉnh
 
-Some apps might require custom warm-up actions before the swap. The `applicationInitialization` configuration element in web.config lets you specify custom initialization actions. The swap operation waits for this custom warm-up to finish before swapping with the target slot. Here's a sample web.config fragment.
+Một số ứng dụng có thể yêu cầu các hành động làm ấm tùy chỉnh trước khi hoán đổi. Yếu tố cấu hình `applicationInitialization` trong web.config cho phép bạn chỉ định các hành động khởi tạo tùy chỉnh. Thao tác hoán đổi chờ hành động làm ấm tùy chỉnh này hoàn thành trước khi hoán đổi với target slot. Đây là một đoạn web.config mẫu.
 
 ```xml
 <system.webServer>
@@ -1004,45 +939,45 @@ Some apps might require custom warm-up actions before the swap. The `application
 </system.webServer>
 ```
 
-For more information on customizing the `applicationInitialization` element, see [Most common deployment slot swap failures and how to fix them](https://ruslany.net/2017/11/most-common-deployment-slot-swap-failures-and-how-to-fix-them/).
+Để biết thêm thông tin về tùy chỉnh yếu tố `applicationInitialization`, hãy xem [Most common deployment slot swap failures and how to fix them](https://ruslany.net/2017/11/most-common-deployment-slot-swap-failures-and-how-to-fix-them/).
 
-You can also customize the warm-up behavior with one or both of the following app settings:
+Bạn cũng có thể tùy chỉnh hành vi làm ấm với một hoặc cả hai app settings sau:
 
-- `WEBSITE_SWAP_WARMUP_PING_PATH`: The path to ping to warm up your site. Add this app setting by specifying a custom path that begins with a slash as the value. An example is `/statuscheck`. The default value is `/`.
-- `WEBSITE_SWAP_WARMUP_PING_STATUSES`: Valid HTTP response codes for the warm-up operation. Add this app setting with a comma-separated list of HTTP codes. An example is `200,202`. If the returned status code isn't in the list, the warmup and swap operations are stopped. By default, all response codes are valid.
-- `WEBSITE_WARMUP_PATH`: A relative path on the site that should be pinged whenever the site restarts (not only during slot swaps). Example values include `/statuscheck` or the root path, `/`.
+- `WEBSITE_SWAP_WARMUP_PING_PATH`: Đường dẫn để ping để làm ấm site của bạn. Thêm app setting này bằng cách chỉ định một đường dẫn tùy chỉnh bắt đầu bằng dấu gạch chéo làm giá trị. Ví dụ là `/statuscheck`. Giá trị mặc định là `/`.
+- `WEBSITE_SWAP_WARMUP_PING_STATUSES`: Các HTTP response code hợp lệ cho thao tác làm ấm. Thêm app setting này với một danh sách các HTTP code được phân tách bằng dấu phẩy. Ví dụ là `200,202`. Nếu status code trả về không có trong danh sách, các thao tác làm ấm và hoán đổi sẽ bị dừng. Theo mặc định, tất cả các response code đều hợp lệ.
+- `WEBSITE_WARMUP_PATH`: Một đường dẫn tương đối trên site nên được ping bất cứ khi nào site khởi động lại (không chỉ trong các lần hoán đổi slot). Các giá trị ví dụ bao gồm `/statuscheck` hoặc đường dẫn gốc, `/`.
 
-#### Roll back and monitor a swap
+#### Khôi phục và giám sát một lần hoán đổi
 
-If any errors occur in the target slot (for example, the production slot) after a slot swap, restore the slots to their pre-swap states by swapping the same two slots immediately.
+Nếu bất kỳ lỗi nào xảy ra trong target slot (ví dụ: production slot) sau khi hoán đổi slot, hãy khôi phục các slot về trạng thái trước khi hoán đổi của chúng bằng cách hoán đổi ngay lập tức hai slot đó.
 
-If the swap operation takes a long time to complete, you can get information on the swap operation in the activity log.
+Nếu thao tác hoán đổi mất nhiều thời gian để hoàn thành, bạn có thể lấy thông tin về thao tác hoán đổi trong activity log.
 
-1. On your app's resource page in the portal, in the left pane, select **Activity log**.
+1. Trên trang tài nguyên của ứng dụng của bạn trong portal, trong ngăn bên trái, chọn **Activity log**.
 
-1. A swap operation appears in the log query as **Swap Web App Slots**. You can expand it and select one of the suboperations or errors to see the details.
+1. Một thao tác hoán đổi xuất hiện trong log query dưới dạng **Swap Web App Slots**. Bạn có thể mở rộng nó và chọn một trong các suboperation hoặc lỗi để xem chi tiết.
 
-### Route traffic in App Service
+### Định tuyến traffic trong App Service
 
-By default, all client requests to the app's production URL (`http://<app_name>.azurewebsites.net`) are routed to the production slot. You can route a portion of the traffic to another slot. This feature is useful if you need user feedback for a new update, but you're not ready to release it to production.
+Theo mặc định, tất cả các client request đến URL production của ứng dụng (`http://<app_name>.azurewebsites.net`) được định tuyến đến production slot. Bạn có thể định tuyến một phần traffic đến một slot khác. Tính năng này hữu ích nếu bạn cần phản hồi của người dùng cho một bản cập nhật mới, nhưng bạn chưa sẵn sàng phát hành nó ra production.
 
-#### Route production traffic automatically
+#### Tự động định tuyến traffic production
 
-To route production traffic automatically:
+Để tự động định tuyến traffic production:
 
-1. Go to your app's resource page and select **Deployment slots**.
+1. Truy cập trang tài nguyên của ứng dụng của bạn và chọn **Deployment slots**.
 
-1. In the **Traffic** % column of the slot you want to route to, specify a percentage (between 0 and 100) to represent the amount of total traffic you want to route. Select **Save**.
+1. Trong cột **Traffic** % của slot bạn muốn định tuyến đến, chỉ định một phần trăm (từ 0 đến 100) để biểu thị lượng traffic tổng cộng bạn muốn định tuyến. Chọn **Save**.
 
-After the setting is saved, the specified percentage of clients is randomly routed to the nonproduction slot.
+Sau khi cài đặt được lưu, phần trăm client được chỉ định sẽ được định tuyến ngẫu nhiên đến nonproduction slot.
 
-After a client is automatically routed to a specific slot, it's "pinned" to that slot for the life of that client session. On the client browser, you can see which slot your session is pinned to by looking at the `x-ms-routing-name` cookie in your HTTP headers. A request routed to the "staging" slot has the cookie `x-ms-routing-name=staging`. A request routed to the production slot has the cookie `x-ms-routing-name=self`.
+Sau khi một client được tự động định tuyến đến một slot cụ thể, nó sẽ được "gắn chặt" vào slot đó trong suốt vòng đời của phiên client đó. Trên trình duyệt client, bạn có thể xem phiên của mình được gắn vào slot nào bằng cách xem cookie `x-ms-routing-name` trong HTTP headers của bạn. Một request được định tuyến đến slot "staging" có cookie `x-ms-routing-name=staging`. Một request được định tuyến đến production slot có cookie `x-ms-routing-name=self`.
 
-#### Route production traffic manually
+#### Định tuyến traffic production thủ công
 
-In addition to automatic traffic routing, App Service can route requests to a specific slot. This is useful when you want your users to be able to opt in to or opt out of your beta app. To route production traffic manually, you use the `x-ms-routing-name` query parameter.
+Ngoài việc định tuyến traffic tự động, App Service có thể định tuyến các request đến một slot cụ thể. Điều này hữu ích khi bạn muốn người dùng của mình có thể chọn tham gia hoặc không tham gia ứng dụng beta của bạn. Để định tuyến traffic production thủ công, bạn sử dụng query parameter `x-ms-routing-name`.
 
-To let users opt out of your beta app, for example, you can put this link on your webpage:
+Để cho phép người dùng không tham gia ứng dụng beta của bạn, ví dụ, bạn có thể đặt liên kết này trên trang web của mình:
 
 ```html
 <a href="<webappname>.azurewebsites.net/?x-ms-routing-name=self">
@@ -1050,12 +985,12 @@ To let users opt out of your beta app, for example, you can put this link on you
 </a>
 ```
 
-The string `x-ms-routing-name=self` specifies the production slot. The client browser is redirected production slot after accessing the link. Every subsequent request has the `x-ms-routing-name=self` cookie that pins the session to the production slot.
+Chuỗi `x-ms-routing-name=self` chỉ định production slot. Trình duyệt client được chuyển hướng đến production slot sau khi truy cập liên kết. Mỗi request tiếp theo có cookie `x-ms-routing-name=self` gắn phiên vào production slot.
 
-Enable users opt in to your beta app, set the same query parameter to the name of the nonproduction slot. Here's an example:
+Cho phép người dùng tham gia ứng dụng beta của bạn, đặt cùng query parameter với tên của nonproduction slot. Đây là một ví dụ:
 
 ```xml
 <webappname>.azurewebsites.net/?x-ms-routing-name=staging</webappname>
 ```
 
-New slots are given a routing rule of `0%` by default. Default values are displayed in grey. When you explicitly set the routing rule value to `0%` the value is displayed in black, your users can access the staging slot manually by using the `x-ms-routing-name` query parameter. They aren't routed to the slot automatically because the routing percentage is set to 0. This is an advanced scenario where you can "hide" your staging slot from the public while allowing internal teams to test changes on the slot.
+Các slot mới được gán một routing rule là `0%` theo mặc định. Các giá trị mặc định được hiển thị bằng màu xám. Khi bạn đặt rõ ràng giá trị routing rule thành `0%` giá trị được hiển thị bằng màu đen, người dùng của bạn có thể truy cập staging slot thủ công bằng cách sử dụng query parameter `x-ms-routing-name`. Họ không được định tuyến đến slot tự động vì routing percentage được đặt thành 0. Đây là một kịch bản nâng cao trong đó bạn có thể "ẩn" staging slot của mình khỏi công chúng trong khi cho phép các nhóm nội bộ kiểm tra các thay đổi trên slot.

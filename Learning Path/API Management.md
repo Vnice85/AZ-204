@@ -1,100 +1,100 @@
 # API Management
 
-## Explore API Management
+## Khám phá API Management
 
-API Management helps organizations publish APIs to external, partner, and internal developers to unlock the potential of their data and services.
+API Management giúp các tổ chức xuất bản API cho các nhà phát triển bên ngoài, đối tác và nội bộ để khai phá tiềm năng của dữ liệu và dịch vụ của họ.
 
-### Discover the API Management service
+### Khám phá dịch vụ API Management
 
-API Management provides the core functionality to ensure a successful API program through developer engagement, business insights, analytics, security, and protection. Each API consists of one or more operations, and each API can be added to one or more products. To use an API, developers subscribe to a product that contains that API, and then they can call the API's operation, subject to any usage policies that might be in effect.
+API Management cung cấp các chức năng cốt lõi để đảm bảo một chương trình API thành công thông qua sự tham gia của nhà phát triển, thông tin chi tiết kinh doanh, phân tích, bảo mật và bảo vệ. Mỗi API bao gồm một hoặc nhiều hoạt động và mỗi API có thể được thêm vào một hoặc nhiều sản phẩm. Để sử dụng một API, các nhà phát triển đăng ký một sản phẩm có chứa API đó, và sau đó họ có thể gọi hoạt động của API, tuân theo bất kỳ chính sách sử dụng nào có thể có hiệu lực.
 
-#### API Management components
+#### Các thành phần của API Management
 
-Azure API Management is made up of an _API gateway_, a _management plane_, and a _developer portal_. These components are Azure-hosted and fully managed by default. API Management is available in various [tiers](https://learn.microsoft.com/en-us/azure/api-management/api-management-features) differing in capacity and features.
+Azure API Management được tạo thành từ một _API gateway_, một _management plane_, và một _developer portal_. Các thành phần này được lưu trữ trên Azure và được quản lý hoàn toàn theo mặc định. API Management có sẵn ở nhiều [bậc](https://learn.microsoft.com/en-us/azure/api-management/api-management-features) khác nhau về dung lượng và tính năng.
 
-- The **API gateway** is the endpoint that:
-  - Accepts API calls and routes them to appropriate backends
-  - Verifies API keys and other credentials presented with requests
-  - Enforces usage quotas and rate limits
-  - Transforms requests and responses specified in policy statements
-  - Caches responses to improve response latency and minimize the load on backend services
-  - Emits logs, metrics, and traces for monitoring, reporting, and troubleshooting
-- The **management plane** is the administrative interface where you set up your API program. Use it to:
-  - Provision and configure API Management service settings
-  - Define or import API schema
-  - Package APIs into products
-  - Set up policies like quotas or transformations on the APIs
-  - Get insights from analytics
-  - Manage users
-- The **Developer portal** is an automatically generated, fully customizable website with the documentation of your APIs. Using the developer portal, developers can:
-  - Read API documentation
-  - Call an API via the interactive console
-  - Create an account and subscribe to get API keys
-  - Access analytics on their own usage
-  - Download API definitions
-  - Manage API keys
+- **API gateway** là điểm cuối có chức năng:
+  - Chấp nhận các cuộc gọi API và định tuyến chúng đến các backend thích hợp
+  - Xác minh các khóa API và các thông tin xác thực khác được trình bày cùng với các yêu cầu
+  - Thực thi hạn ngạch sử dụng và giới hạn tốc độ
+  - Chuyển đổi các yêu cầu và phản hồi được chỉ định trong các câu lệnh chính sách
+  - Lưu vào bộ nhớ đệm các phản hồi để cải thiện độ trễ phản hồi và giảm thiểu tải cho các dịch vụ backend
+  - Phát ra nhật ký, số liệu và dấu vết để giám sát, báo cáo và khắc phục sự cố
+- **Management plane** là giao diện quản trị nơi bạn thiết lập chương trình API của mình. Sử dụng nó để:
+  - Cung cấp và định cấu hình các cài đặt dịch vụ API Management
+  - Định nghĩa hoặc nhập lược đồ API
+  - Đóng gói các API thành các sản phẩm
+  - Thiết lập các chính sách như hạn ngạch hoặc chuyển đổi trên các API
+  - Nhận thông tin chi tiết từ phân tích
+  - Quản lý người dùng
+- **Developer portal** là một trang web được tạo tự động, hoàn toàn có thể tùy chỉnh với tài liệu về các API của bạn. Sử dụng developer portal, các nhà phát triển có thể:
+  - Đọc tài liệu API
+  - Gọi một API thông qua giao diện điều khiển tương tác
+  - Tạo một tài khoản và đăng ký để nhận các khóa API
+  - Truy cập phân tích về việc sử dụng của chính họ
+  - Tải xuống các định nghĩa API
+  - Quản lý các khóa API
 
 #### Products
 
-Products are how APIs are surfaced to developers. Products in API Management have one or more APIs, and are configured with a title, description, and terms of use. Products can be **Open** or **Protected**. Protected products must be subscribed to before they can be used, while open products can be used without a subscription. Subscription approval is configured at the product level and can either require administrator approval, or be autoapproved.
+Products là cách các API được hiển thị cho các nhà phát triển. Products trong API Management có một hoặc nhiều API, và được định cấu hình với một tiêu đề, mô tả và các điều khoản sử dụng. Products có thể là **Open** hoặc **Protected**. Các sản phẩm được bảo vệ phải được đăng ký trước khi có thể sử dụng, trong khi các sản phẩm mở có thể được sử dụng mà không cần đăng ký. Việc phê duyệt đăng ký được định cấu hình ở cấp độ sản phẩm và có thể yêu cầu sự chấp thuận của quản trị viên hoặc được tự động phê duyệt.
 
 #### Groups
 
-Groups are used to manage the visibility of products to developers. API Management has the following immutable system groups:
+Groups được sử dụng để quản lý khả năng hiển thị của các sản phẩm đối với các nhà phát triển. API Management có các nhóm hệ thống bất biến sau:
 
-- **Administrators** - Manage API Management service instances and create the APIs, operations, and products that are used by developers. Azure subscription administrators are members of this group.
-- **Developers** - Authenticated developer portal users that build applications using your APIs. Developers are granted access to the developer portal and build applications that call the operations of an API.
-- **Guests** - Unauthenticated developer portal users. They can be granted certain read-only access, like the ability to view APIs but not call them.
+- **Administrators** - Quản lý các phiên bản dịch vụ API Management và tạo ra các API, hoạt động và sản phẩm được các nhà phát triển sử dụng. Các quản trị viên đăng ký Azure là thành viên của nhóm này.
+- **Developers** - Những người dùng developer portal đã được xác thực xây dựng các ứng dụng bằng API của bạn. Các nhà phát triển được cấp quyền truy cập vào developer portal và xây dựng các ứng dụng gọi các hoạt động của một API.
+- **Guests** - Những người dùng developer portal chưa được xác thực. Họ có thể được cấp một số quyền truy cập chỉ đọc nhất định, chẳng hạn như khả năng xem các API nhưng không thể gọi chúng.
 
-In addition to these system groups, administrators can create custom groups or use external groups in associated Microsoft Entra tenants.
+Ngoài các nhóm hệ thống này, quản trị viên có thể tạo các nhóm tùy chỉnh hoặc sử dụng các nhóm bên ngoài trong các đối tượng thuê Microsoft Entra được liên kết.
 
 #### Developers
 
-Developers represent the user accounts in an API Management service instance. Developers can be created or invited to join by administrators, or they can sign up from the Developer portal. Each developer is a member of one or more groups, and can subscribe to the products that grant visibility to those groups.
+Developers đại diện cho các tài khoản người dùng trong một phiên bản dịch vụ API Management. Các nhà phát triển có thể được tạo hoặc mời tham gia bởi quản trị viên, hoặc họ có thể đăng ký từ Developer portal. Mỗi nhà phát triển là thành viên của một hoặc nhiều nhóm, và có thể đăng ký các sản phẩm cấp quyền hiển thị cho các nhóm đó.
 
 #### Policies
 
-Policies are a collection of statements that are executed sequentially on the request or response of an API. Popular statements include format conversion from XML to JSON and call rate limiting to restrict the number of incoming calls from a developer, and many other policies are available.
+Policies là một tập hợp các câu lệnh được thực thi tuần tự theo yêu cầu hoặc phản hồi của một API. Các câu lệnh phổ biến bao gồm chuyển đổi định dạng từ XML sang JSON và giới hạn tốc độ cuộc gọi để hạn chế số lượng cuộc gọi đến từ một nhà phát triển, và nhiều chính sách khác có sẵn.
 
-Policy expressions can be used as attribute values or text values in any of the API Management policies, unless the policy specifies otherwise. Some policies such as the Control flow and Set variable policies are based on policy expressions.
+Các biểu thức chính sách có thể được sử dụng làm giá trị thuộc tính hoặc giá trị văn bản trong bất kỳ chính sách API Management nào, trừ khi chính sách đó quy định khác. Một số chính sách như các chính sách Control flow và Set variable được dựa trên các biểu thức chính sách.
 
-Policies can be applied at different scopes, depending on your needs: global (all APIs), a product, a specific API, or an API operation.
+Các chính sách có thể được áp dụng ở các phạm vi khác nhau, tùy thuộc vào nhu cầu của bạn: toàn cục (tất cả các API), một sản phẩm, một API cụ thể, hoặc một hoạt động API.
 
-### Explore API gateways
+### Khám phá các API gateways
 
-Your solution may contain several front- and back-end services. In this scenario, how does a client know what endpoints to call? What happens when new services are introduced, or existing services are refactored? How do services handle SSL termination, authentication, and other concerns?
+Giải pháp của bạn có thể chứa một số dịch vụ front-end và back-end. Trong trường hợp này, làm thế nào để một máy khách biết điểm cuối nào để gọi? Điều gì xảy ra khi các dịch vụ mới được giới thiệu, hoặc các dịch vụ hiện có được tái cấu trúc? Làm thế nào để các dịch vụ xử lý việc chấm dứt SSL, xác thực và các mối quan tâm khác?
 
-The API Management gateway (also called data plane or runtime) is the service component that's responsible for proxying API requests, applying policies, and collecting telemetry.
+API Management gateway (còn gọi là data plane hoặc runtime) là thành phần dịch vụ chịu trách nhiệm ủy quyền các yêu cầu API, áp dụng các chính sách và thu thập đo lường từ xa.
 
-An API gateway sits between clients and services. It acts as a reverse proxy, routing requests from clients to services. It may also perform various cross-cutting tasks such as authentication, SSL termination, and rate limiting. If you don't deploy a gateway, clients must send requests directly to back-end services. However, there are some potential problems with exposing services directly to clients:
+Một API gateway nằm giữa các máy khách và dịch vụ. Nó hoạt động như một proxy ngược, định tuyến các yêu cầu từ máy khách đến dịch vụ. Nó cũng có thể thực hiện các tác vụ chéo khác nhau như xác thực, chấm dứt SSL và giới hạn tốc độ. Nếu bạn không triển khai một gateway, các máy khách phải gửi yêu cầu trực tiếp đến các dịch vụ back-end. Tuy nhiên, có một số vấn đề tiềm ẩn với việc phơi bày các dịch vụ trực tiếp cho các máy khách:
 
-- It can result in complex client code. The client must keep track of multiple endpoints, and handle failures in a resilient way.
-- It creates coupling between the client and the backend. The client needs to know how the individual services are decomposed. That makes it harder to maintain the client and also harder to refactor services.
-- A single operation might require calls to multiple services.
-- Each public-facing service must handle concerns such as authentication, SSL, and client rate limiting.
-- Services must expose a client-friendly protocol such as HTTP or WebSocket. This limits the choice of communication protocols.
-- Services with public endpoints are a potential attack surface, and must be hardened.
+- Nó có thể dẫn đến mã máy khách phức tạp. Máy khách phải theo dõi nhiều điểm cuối, và xử lý các lỗi một cách linh hoạt.
+- Nó tạo ra sự kết nối chặt chẽ giữa máy khách và backend. Máy khách cần biết các dịch vụ riêng lẻ được phân tách như thế nào. Điều đó làm cho việc duy trì máy khách và cũng khó khăn hơn trong việc tái cấu trúc các dịch vụ.
+- Một hoạt động duy nhất có thể yêu cầu các cuộc gọi đến nhiều dịch vụ.
+- Mỗi dịch vụ hướng ra công chúng phải xử lý các mối quan tâm như xác thực, SSL và giới hạn tốc độ của máy khách.
+- Các dịch vụ phải phơi bày một giao thức thân thiện với máy khách như HTTP hoặc WebSocket. Điều này giới hạn sự lựa chọn các giao thức truyền thông.
+- Các dịch vụ có điểm cuối công cộng là một bề mặt tấn công tiềm ẩn và phải được củng cố.
 
-A gateway helps to address these issues by decoupling clients from services.
+Một gateway giúp giải quyết những vấn đề này bằng cách tách rời các máy khách khỏi các dịch vụ.
 
 #### Managed and self-hosted
 
-API Management offers both managed and self-hosted gateways:
+API Management cung cấp cả các gateway được quản lý và tự lưu trữ:
 
-- **Managed** - The managed gateway is the default gateway component that is deployed in Azure for every API Management instance in every service tier. With the managed gateway, all API traffic flows through Azure regardless of where backends implementing the APIs are hosted.
-- **Self-hosted** - The self-hosted gateway is an optional, containerized version of the default managed gateway. It's useful for hybrid and multicloud scenarios where there's a requirement to run the gateways off of Azure in the same environments where API backends are hosted. The self-hosted gateway enables customers with hybrid IT infrastructure to manage APIs hosted on-premises and across clouds from a single API Management service in Azure.
+- **Managed** - Gateway được quản lý là thành phần gateway mặc định được triển khai trong Azure cho mỗi phiên bản API Management ở mọi bậc dịch vụ. Với gateway được quản lý, tất cả lưu lượng API đều đi qua Azure bất kể các backend thực hiện các API được lưu trữ ở đâu.
+- **Self-hosted** - Gateway tự lưu trữ là một phiên bản được đóng gói tùy chọn của gateway được quản lý mặc định. Nó hữu ích cho các kịch bản hybrid và multicloud nơi có yêu cầu chạy các gateway ngoài Azure trong cùng một môi trường nơi các API backend được lưu trữ. Gateway tự lưu trữ cho phép khách hàng có cơ sở hạ tầng CNTT hybrid quản lý các API được lưu trữ tại chỗ và trên các đám mây từ một dịch vụ API Management duy nhất trong Azure.
 
-### Explore API Management policies
+### Khám phá các chính sách của API Management
 
-In Azure API Management, policies allow the publisher to change the behavior of the API through configuration. Policies are a collection of Statements that are executed sequentially on the request or response of an API.
+Trong Azure API Management, các chính sách cho phép nhà xuất bản thay đổi hành vi của API thông qua cấu hình. Các chính sách là một tập hợp các Câu lệnh được thực thi tuần tự theo yêu cầu hoặc phản hồi của một API.
 
-Policies are applied inside the gateway that sits between the API consumer and the managed API. The gateway receives all requests and usually forwards them unaltered to the underlying API. However a policy can apply changes to both the inbound request and outbound response. Policy expressions can be used as attribute values or text values in any of the API Management policies, unless the policy specifies otherwise.
+Các chính sách được áp dụng bên trong gateway nằm giữa người tiêu dùng API và API được quản lý. Gateway nhận tất cả các yêu cầu và thường chuyển tiếp chúng không thay đổi đến API cơ bản. Tuy nhiên, một chính sách có thể áp dụng các thay đổi cho cả yêu cầu đến và phản hồi đi. Các biểu thức chính sách có thể được sử dụng làm giá trị thuộc tính hoặc giá trị văn bản trong bất kỳ chính sách nào của API Management, trừ khi chính sách đó quy định khác.
 
-#### Understanding policy configuration
+#### Hiểu cấu hình chính sách
 
-The policy definition is a simple XML document that describes a sequence of inbound and outbound statements. The XML can be edited directly in the definition window.
+Định nghĩa chính sách là một tài liệu XML đơn giản mô tả một chuỗi các câu lệnh đến và đi. XML có thể được chỉnh sửa trực tiếp trong cửa sổ định nghĩa.
 
-The configuration is divided into `inbound`, `backend`, `outbound`, and `on-error`. The series of specified policy statements is executed in order for a request and a response.
+Cấu hình được chia thành `inbound`, `backend`, `outbound`, và `on-error`. Chuỗi các câu lệnh chính sách được chỉ định được thực thi theo thứ tự cho một yêu cầu và một phản hồi.
 
 ```xml
 <policies>
@@ -114,20 +114,20 @@ The configuration is divided into `inbound`, `backend`, `outbound`, and `on-erro
 </policies>
 ```
 
-If there's an error during the processing of a request, any remaining steps in the `inbound`, `backend`, or `outbound` sections are skipped and execution jumps to the statements in the `on-error` section. By placing policy statements in the `on-error` section you can review the error by using the `context.LastError` property, inspect and customize the error response using the `set-body` policy, and configure what happens if an error occurs.
+Nếu có lỗi trong quá trình xử lý yêu cầu, mọi bước còn lại trong các phần `inbound`, `backend`, hoặc `outbound` sẽ bị bỏ qua và việc thực thi sẽ chuyển đến các câu lệnh trong phần `on-error`. Bằng cách đặt các câu lệnh chính sách trong phần `on-error`, bạn có thể xem xét lỗi bằng cách sử dụng thuộc tính `context.LastError`, kiểm tra và tùy chỉnh phản hồi lỗi bằng cách sử dụng chính sách `set-body`, và định cấu hình những gì sẽ xảy ra nếu có lỗi.
 
-#### Policy expressions
+#### Biểu thức chính sách
 
-Unless the policy specifies otherwise, policy expressions can be used as attribute values or text values in any of the API Management policies. A policy expression is either:
+Trừ khi chính sách chỉ định khác, các biểu thức chính sách có thể được sử dụng làm giá trị thuộc tính hoặc giá trị văn bản trong bất kỳ chính sách API Management nào. Một biểu thức chính sách là:
 
-- a single C# statement enclosed in `@(expression)`, or
-- a multi-statement C# code block, enclosed in `@{expression}`, that returns a value
+- một câu lệnh C# duy nhất được đặt trong `@(expression)`, hoặc
+- một khối mã C# nhiều câu lệnh, được đặt trong `@{expression}`, trả về một giá trị
 
-Each expression has access to the implicitly provided `context` variable and an allowed subset of .NET Framework types.
+Mỗi biểu thức có quyền truy cập vào biến `context` được cung cấp ngầm và một tập hợp con được phép của các loại .NET Framework.
 
-[Policy expressions](https://learn.microsoft.com/en-us/azure/api-management/api-management-policy-expressions) provide a sophisticated means to control traffic and modify API behavior without requiring you to write specialized code or modify backend services.
+[Biểu thức chính sách](https://learn.microsoft.com/en-us/azure/api-management/api-management-policy-expressions) cung cấp một phương tiện tinh vi để kiểm soát lưu lượng và sửa đổi hành vi của API mà không yêu cầu bạn viết mã chuyên biệt hoặc sửa đổi các dịch vụ backend.
 
-The following example uses policy expressions and the set-header policy to add user data to the incoming request. The added header includes the user ID associated with the subscription key in the request, and the region where the gateway processing the request is hosted.
+Ví dụ sau đây sử dụng các biểu thức chính sách và chính sách set-header để thêm dữ liệu người dùng vào yêu cầu đến. Tiêu đề được thêm vào bao gồm ID người dùng được liên kết với khóa đăng ký trong yêu cầu và khu vực nơi gateway xử lý yêu cầu được lưu trữ.
 
 ```xml
 <policies>
@@ -141,9 +141,9 @@ The following example uses policy expressions and the set-header policy to add u
 </policies>
 ```
 
-#### Apply policies specified at different scopes
+#### Áp dụng các chính sách được chỉ định ở các phạm vi khác nhau
 
-If you have a policy at the global level and a policy configured for an API, then whenever that particular API is used both policies are applied. API Management allows for deterministic ordering of combined policy statements via the base element.
+Nếu bạn có một chính sách ở cấp độ toàn cục và một chính sách được định cấu hình cho một API, thì bất cứ khi nào API cụ thể đó được sử dụng, cả hai chính sách đều được áp dụng. API Management cho phép sắp xếp thứ tự xác định của các câu lệnh chính sách kết hợp thông qua phần tử base.
 
 ```xml
 <policies>
@@ -155,13 +155,13 @@ If you have a policy at the global level and a policy configured for an API, the
 </policies>
 ```
 
-In the previous example policy definition, The `cross-domain` statement would execute first. The `find-and-replace` policy would execute after any policies at a broader scope.
+Trong định nghĩa chính sách ví dụ trước, câu lệnh `cross-domain` sẽ thực thi trước. Chính sách `find-and-replace` sẽ thực thi sau bất kỳ chính sách nào ở phạm vi rộng hơn.
 
-### Filter response content
+### Lọc nội dung phản hồi
 
-The policy defined in following example demonstrates how to filter data elements from the response payload based on the product associated with the request.
+Chính sách được định nghĩa trong ví dụ sau đây minh họa cách lọc các phần tử dữ liệu khỏi tải trọng phản hồi dựa trên sản phẩm được liên kết với yêu cầu.
 
-The snippet assumes that response content is formatted as JSON and contains root-level properties named _minutely_, _hourly_, _daily_, and _flags_.
+Đoạn mã giả định rằng nội dung phản hồi được định dạng dưới dạng JSON và chứa các thuộc tính cấp gốc có tên là _minutely_, _hourly_, _daily_ và _flags_.
 
 ```xml
 <policies>
@@ -194,20 +194,20 @@ The snippet assumes that response content is formatted as JSON and contains root
 </policies>
 ```
 
-### Create advanced policies
+### Tạo các chính sách nâng cao
 
-This unit provides a reference for the following API Management policies:
+Đơn vị này cung cấp một tài liệu tham khảo cho các chính sách API Management sau đây:
 
-- Control flow - Conditionally applies policy statements based on the results of the evaluation of Boolean expressions.
-- Forward request - Forwards the request to the backend service.
-- Limit concurrency - Prevents enclosed policies from executing by more than the specified number of requests at a time.
-- Log to Event Hub - Sends messages in the specified format to an Event Hub defined by a Logger entity.
-- Mock response - Aborts pipeline execution and returns a mocked response directly to the caller.
-- Retry - Retries execution of the enclosed policy statements, if and until the condition is met. Execution repeats at the specified time intervals and up to the specified retry count.
+- Control flow - Áp dụng có điều kiện các câu lệnh chính sách dựa trên kết quả đánh giá các biểu thức Boolean.
+- Forward request - Chuyển tiếp yêu cầu đến dịch vụ backend.
+- Limit concurrency - Ngăn chặn các chính sách được đính kèm thực thi bởi nhiều hơn số lượng yêu cầu được chỉ định tại một thời điểm.
+- Log to Event Hub - Gửi tin nhắn ở định dạng được chỉ định đến một Event Hub được định nghĩa bởi một thực thể Logger.
+- Mock response - Hủy bỏ thực thi đường ống và trả về một phản hồi giả trực tiếp cho người gọi.
+- Retry - Thử lại thực thi các câu lệnh chính sách được đính kèm, nếu và cho đến khi điều kiện được đáp ứng. Việc thực thi lặp lại ở các khoảng thời gian được chỉ định và cho đến số lần thử lại được chỉ định.
 
 #### Control flow
 
-The `choose` policy applies enclosed policy statements based on the outcome of evaluation of boolean expressions, similar to an if-then-else or a switch construct in a programming language.
+Chính sách `choose` áp dụng các câu lệnh chính sách được đính kèm dựa trên kết quả đánh giá các biểu thức boolean, tương tự như một cấu trúc if-then-else hoặc switch trong một ngôn ngữ lập trình.
 
 ```xml
 <choose>
@@ -223,13 +223,13 @@ The `choose` policy applies enclosed policy statements based on the outcome of e
 </choose>
 ```
 
-The control flow policy must contain at least one `<when/>` element. The `<otherwise/>` element is optional. Conditions in `<when/>` elements are evaluated in order of their appearance within the policy. Policy statements enclosed within the first `<when/>` element are applied when the condition attribute is true. Policies enclosed within the `<otherwise/>` element, if present, are applied if all of the `<when/>` element condition attributes are false.
+Chính sách luồng điều khiển phải chứa ít nhất một phần tử `<when/>`. Phần tử `<otherwise/>` là tùy chọn. Các điều kiện trong các phần tử `<when/>` được đánh giá theo thứ tự xuất hiện của chúng trong chính sách. Các câu lệnh chính sách được đính kèm trong phần tử `<when/>` đầu tiên được áp dụng khi thuộc tính điều kiện là true. Các chính sách được đính kèm trong phần tử `<otherwise/>`, nếu có, được áp dụng nếu tất cả các thuộc tính điều kiện của phần tử `<when/>` đều là false.
 
 #### Forward request
 
-The `forward-request` policy forwards the incoming request to the backend service specified in the request context. The backend service URL is specified in the API settings and can be changed using the set backend service policy.
+Chính sách `forward-request` chuyển tiếp yêu cầu đến dịch vụ backend được chỉ định trong ngữ cảnh yêu cầu. URL dịch vụ backend được chỉ định trong cài đặt API và có thể được thay đổi bằng cách sử dụng chính sách set backend service.
 
-Removing this policy results in the request not being forwarded to the backend service. The policies in the outbound section are evaluated immediately upon the successful completion of the policies in the inbound section.
+Việc xóa chính sách này dẫn đến yêu cầu không được chuyển tiếp đến dịch vụ backend. Các chính sách trong phần outbound được đánh giá ngay lập tức sau khi hoàn thành thành công các chính sách trong phần inbound.
 
 ```xml
 <forward-request timeout="time in seconds" follow-redirects="true | false"/>
@@ -237,7 +237,7 @@ Removing this policy results in the request not being forwarded to the backend s
 
 #### Limit concurrency
 
-The `limit-concurrency` policy prevents enclosed policies from executing by more than the specified number of requests at any time. When requests exceed that number, new requests fail immediately with a _429 Too Many Requests_ status code.
+Chính sách `limit-concurrency` ngăn chặn các chính sách được đính kèm thực thi bởi nhiều hơn số lượng yêu cầu được chỉ định tại bất kỳ thời điểm nào. Khi các yêu cầu vượt quá số lượng đó, các yêu cầu mới sẽ thất bại ngay lập tức với mã trạng thái _429 Too Many Requests_.
 
 ```xml
 <limit-concurrency key="expression" max-count="number">
@@ -247,7 +247,7 @@ The `limit-concurrency` policy prevents enclosed policies from executing by more
 
 #### Log to Event Hub
 
-The `log-to-eventhub` policy sends messages in the specified format to an Event Hub defined by a Logger entity. As its name implies, the policy is used for saving selected request or response context information for online or offline analysis.
+Chính sách `log-to-eventhub` gửi tin nhắn ở định dạng được chỉ định đến một Event Hub được định nghĩa bởi một thực thể Logger. Như tên của nó cho thấy, chính sách này được sử dụng để lưu thông tin ngữ cảnh yêu cầu hoặc phản hồi đã chọn để phân tích trực tuyến hoặc ngoại tuyến.
 
 ```xml
 <log-to-eventhub logger-id="id of the logger entity" partition-id="index of the partition where messages are sent" partition-key="value used for partition assignment">
@@ -257,7 +257,7 @@ The `log-to-eventhub` policy sends messages in the specified format to an Event 
 
 #### Mock response
 
-The `mock-response`, as the name implies, is used to mock APIs and operations. It aborts normal pipeline execution and returns a mocked response to the caller. The policy always tries to return responses of highest fidelity. It prefers response content examples, whenever available. It generates sample responses from schemas, when schemas are provided and examples aren't. If examples or schemas aren't found, responses with no content are returned.
+Chính sách `mock-response`, như tên của nó cho thấy, được sử dụng để giả lập các API và hoạt động. Nó hủy bỏ thực thi đường ống bình thường và trả về một phản hồi giả cho người gọi. Chính sách này luôn cố gắng trả về các phản hồi có độ trung thực cao nhất. Nó ưu tiên các ví dụ nội dung phản hồi, bất cứ khi nào có sẵn. Nó tạo ra các phản hồi mẫu từ các lược đồ, khi các lược đồ được cung cấp và không có ví dụ. Nếu không tìm thấy ví dụ hoặc lược đồ, các phản hồi không có nội dung sẽ được trả về.
 
 ```xml
 <mock-response status-code="code" content-type="media type"/>
@@ -265,7 +265,7 @@ The `mock-response`, as the name implies, is used to mock APIs and operations. I
 
 #### Retry
 
-The `retry` policy executes its child policies once and then retries their execution until the retry `condition` becomes `false` or retry `count` is exhausted.
+Chính sách `retry` thực thi các chính sách con của nó một lần và sau đó thử lại thực thi của chúng cho đến khi `condition` thử lại trở thành `false` hoặc `count` thử lại đã hết.
 
 ```xml
 <retry
@@ -281,7 +281,7 @@ The `retry` policy executes its child policies once and then retries their execu
 
 #### Return response
 
-The `return-response` policy aborts pipeline execution and returns either a default or custom response to the caller. Default response is `200 OK` with no body. Custom response can be specified via a context variable or policy statements. When both are provided, the policy statement modifies the context variable before being returned to the caller.
+Chính sách `return-response` hủy bỏ thực thi đường ống và trả về một phản hồi mặc định hoặc tùy chỉnh cho người gọi. Phản hồi mặc định là `200 OK` không có nội dung. Phản hồi tùy chỉnh có thể được chỉ định thông qua một biến ngữ cảnh hoặc các câu lệnh chính sách. Khi cả hai được cung cấp, câu lệnh chính sách sẽ sửa đổi biến ngữ cảnh trước khi được trả về cho người gọi.
 
 ```xml
 <return-response response-variable-name="existing context variable">
@@ -293,100 +293,100 @@ The `return-response` policy aborts pipeline execution and returns either a defa
 
 #### Other resources
 
-- Visit [API Management policies](https://learn.microsoft.com/en-us/azure/api-management/api-management-policies) for more policy examples.
-- [Error handling in API Management policies](https://learn.microsoft.com/en-us/azure/api-management/api-management-error-handling-policies)
+- Truy cập [chính sách API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-policies) để biết thêm ví dụ về chính sách.
+- [Xử lý lỗi trong các chính sách API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-error-handling-policies)
 
-### Secure APIs by using subscriptions
+### Bảo mật API bằng cách sử dụng các subscription
 
-When you publish APIs through API Management, it's easy and common to secure access to those APIs by using subscription keys. Developers who need to consume the published APIs must include a valid subscription key in HTTP requests when they make calls to those APIs. The API Management gateway rejects calls without a subscription key and the calls aren't forwarded to the back-end services.
+Khi bạn xuất bản các API thông qua API Management, việc bảo mật quyền truy cập vào các API đó bằng cách sử dụng các khóa subscription là dễ dàng và phổ biến. Các nhà phát triển cần sử dụng các API đã xuất bản phải bao gồm một khóa subscription hợp lệ trong các yêu cầu HTTP khi họ thực hiện các cuộc gọi đến các API đó. Cổng API Management từ chối các cuộc gọi không có khóa subscription và các cuộc gọi không được chuyển tiếp đến các dịch vụ back-end.
 
-To get a subscription key for accessing APIs, a subscription is required. A subscription is essentially a named container for a pair of subscription keys. Developers who need to consume the published APIs can get subscriptions. And they don't need approval from API publishers. API publishers can also create subscriptions directly for API consumers.
+Để có được một khóa subscription để truy cập các API, cần phải có một subscription. Một subscription về cơ bản là một bộ chứa có tên cho một cặp khóa subscription. Các nhà phát triển cần sử dụng các API đã xuất bản có thể nhận được các subscription. Và họ không cần sự chấp thuận từ các nhà xuất bản API. Các nhà xuất bản API cũng có thể tạo các subscription trực tiếp cho người tiêu dùng API.
 
-:information_source: API Management also supports other mechanisms for securing access to APIs, including: OAuth2.0, Client certificates, and IP allow listing.
+:information_source: API Management cũng hỗ trợ các cơ chế khác để bảo mật quyền truy cập vào các API, bao gồm: OAuth2.0, chứng chỉ khách hàng và danh sách cho phép IP.
 
 #### Subscriptions and Keys
 
-A subscription key is a unique autogenerated key that can be passed through in the headers of the client request or as a query string parameter. The key is directly related to a subscription, which can be scoped to different areas. Subscriptions give you granular control over permissions and policies.
+Một khóa subscription là một khóa được tạo tự động duy nhất có thể được chuyển qua trong các tiêu đề của yêu cầu của khách hàng hoặc dưới dạng một tham số chuỗi truy vấn. Khóa này liên quan trực tiếp đến một subscription, có thể được giới hạn ở các khu vực khác nhau. Các subscription cung cấp cho bạn quyền kiểm soát chi tiết đối với các quyền và chính sách.
 
-The three main subscription scopes are:
+Ba phạm vi subscription chính là:
 
-| Scope      | Details                                                                                                                                                                                                                                                                     |
+| Phạm vi      | Chi tiết                                                                                                                                                                                                                                                                     |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| All APIs   | Applies to every API accessible from the gateway. This scope provides access to all APIs configured in the API Management service.                                                                                                                                          |
-| Single API | This scope applies to a single imported API and all of its endpoints. It allows fine-grained access control and can be used to limit access to specific APIs within the API Management service.                                                                             |
-| Product    | A product is a collection of one or more APIs that you configure in API Management. You can assign APIs to more than one product. Products can have different access rules, usage quotas, and terms of use. This scope applies to a specific product within API Management. |
+| Tất cả các API   | Áp dụng cho mọi API có thể truy cập từ cổng. Phạm vi này cung cấp quyền truy cập vào tất cả các API được định cấu hình trong dịch vụ API Management.                                                                                                                                          |
+| Một API duy nhất | Phạm vi này áp dụng cho một API được nhập duy nhất và tất cả các điểm cuối của nó. Nó cho phép kiểm soát truy cập chi tiết và có thể được sử dụng để giới hạn quyền truy cập vào các API cụ thể trong dịch vụ API Management.                                                                             |
+| Sản phẩm    | Một sản phẩm là một tập hợp của một hoặc nhiều API mà bạn định cấu hình trong API Management. Bạn có thể gán các API cho nhiều hơn một sản phẩm. Các sản phẩm có thể có các quy tắc truy cập, hạn ngạch sử dụng và điều khoản sử dụng khác nhau. Phạm vi này áp dụng cho một sản phẩm cụ thể trong API Management. |
 
-Applications that call a protected API must include the key in every request.
+Các ứng dụng gọi một API được bảo vệ phải bao gồm khóa trong mọi yêu cầu.
 
-You can regenerate these subscription keys at any time, for example, if you suspect that a key has been shared with unauthorized users.
+Bạn có thể tạo lại các khóa subscription này bất cứ lúc nào, ví dụ, nếu bạn nghi ngờ rằng một khóa đã được chia sẻ với những người dùng không được ủy quyền.
 
 ![Image showing the Subscriptions screen.](https://learn.microsoft.com/en-us/training/wwl-azure/explore-api-management/media/subscription-keys.png)
 
-Every subscription has two keys, a primary and a secondary. Having two keys makes it easier when you do need to regenerate a key. For example, if you want to change the primary key and avoid downtime, use the secondary key in your apps.
+Mỗi subscription có hai khóa, một khóa chính và một khóa phụ. Có hai khóa giúp dễ dàng hơn khi bạn cần tạo lại một khóa. Ví dụ, nếu bạn muốn thay đổi khóa chính và tránh thời gian chết, hãy sử dụng khóa phụ trong các ứng dụng của bạn.
 
-For products where subscriptions are enabled, clients must supply a key when making calls to APIs in that product. Developers can obtain a key by submitting a subscription request. If you approve the request, you must send them the subscription key securely, for example, in an encrypted message. This step is a core part of the API Management workflow.
+Đối với các sản phẩm có bật subscription, khách hàng phải cung cấp một khóa khi thực hiện các cuộc gọi đến các API trong sản phẩm đó. Các nhà phát triển có thể có được một khóa bằng cách gửi một yêu cầu subscription. Nếu bạn chấp thuận yêu cầu, bạn phải gửi cho họ khóa subscription một cách an toàn, ví dụ, trong một tin nhắn được mã hóa. Bước này là một phần cốt lõi của quy trình làm việc của API Management.
 
-#### Call an API with the subscription key
+#### Gọi một API với khóa subscription
 
-Applications must include a valid key in all HTTP requests when they make calls to API endpoints that are protected by a subscription. Keys can be passed in the request header, or as a query string in the URL.
+Các ứng dụng phải bao gồm một khóa hợp lệ trong tất cả các yêu cầu HTTP khi chúng thực hiện các cuộc gọi đến các điểm cuối API được bảo vệ bởi một subscription. Các khóa có thể được chuyển trong tiêu đề yêu cầu, hoặc dưới dạng một chuỗi truy vấn trong URL.
 
-The default header name is **Ocp-Apim-Subscription-Key**, and the default query string is **subscription-key**.
+Tên tiêu đề mặc định là **Ocp-Apim-Subscription-Key**, và chuỗi truy vấn mặc định là **subscription-key**.
 
-To test out your API calls, you can use the developer portal, or command-line tools, such as curl. Here's an example of a `GET` request using the developer portal, which shows the subscription key header:
+Để kiểm tra các cuộc gọi API của bạn, bạn có thể sử dụng cổng thông tin dành cho nhà phát triển, hoặc các công cụ dòng lệnh, chẳng hạn như curl. Dưới đây là một ví dụ về một yêu cầu `GET` sử dụng cổng thông tin dành cho nhà phát triển, cho thấy tiêu đề khóa subscription:
 
 ![Call API from developer portal](https://learn.microsoft.com/en-us/training/wwl-azure/explore-api-management/media/key-header-portal.png)
 
-Here's how you can pass a key in the request header using **curl**:
+Đây là cách bạn có thể chuyển một khóa trong tiêu đề yêu cầu bằng **curl**:
 
 ```sh
 curl --header "Ocp-Apim-Subscription-Key: <key string>" https://<apim gateway>.azure-api.net/api/path
 ```
 
-Here's an example curl command that passes a key in the URL as a query string:
+Đây là một ví dụ lệnh curl chuyển một khóa trong URL dưới dạng một chuỗi truy vấn:
 
 ```sh
 curl https://<apim gateway>.azure-api.net/api/path?subscription-key=<key string>
 ```
 
-If the key isn't passed in the header, or as a query string in the URL, you get a **401 Access Denied** response from the API gateway.
+Nếu khóa không được chuyển trong tiêu đề, hoặc dưới dạng một chuỗi truy vấn trong URL, bạn sẽ nhận được một phản hồi **401 Access Denied** từ cổng API.
 
-### Secure APIs by using certificates
+### Bảo mật API bằng cách sử dụng chứng chỉ
 
-Certificates can be used to provide Transport Layer Security (TLS) mutual authentication between the client and the API gateway. You can configure the API Management gateway to allow only requests with certificates containing a specific thumbprint. The authorization at the gateway level is handled through inbound policies.
+Chứng chỉ có thể được sử dụng để cung cấp xác thực lẫn nhau Transport Layer Security (TLS) giữa máy khách và cổng API. Bạn có thể định cấu hình cổng API Management để chỉ cho phép các yêu cầu có chứng chỉ chứa một dấu vân tay cụ thể. Việc ủy quyền ở cấp cổng được xử lý thông qua các chính sách đến.
 
-#### Transport Layer Security client authentication
+#### Xác thực máy khách Transport Layer Security
 
-With TLS client authentication, the API Management gateway can inspect the certificate contained within the client request and check for properties like:
+Với xác thực máy khách TLS, cổng API Management có thể kiểm tra chứng chỉ có trong yêu cầu của máy khách và kiểm tra các thuộc tính như:
 
-| Property                   | Description                                          |
+| Thuộc tính                   | Mô tả                                          |
 | -------------------------- | ---------------------------------------------------- |
-| Certificate Authority (CA) | Only allow certificates signed by a particular CA    |
-| Thumbprint                 | Allow certificates containing a specified thumbprint |
-| Subject                    | Only allow certificates with a specified subject     |
-| Expiration Date            | Don't allow expired certificates                     |
+| Certificate Authority (CA) | Chỉ cho phép các chứng chỉ được ký bởi một CA cụ thể    |
+| Thumbprint                 | Cho phép các chứng chỉ chứa một dấu vân tay được chỉ định |
+| Subject                    | Chỉ cho phép các chứng chỉ có một chủ đề được chỉ định     |
+| Expiration Date            | Không cho phép các chứng chỉ đã hết hạn                     |
 
-These properties aren't mutually exclusive and they can be mixed together to form your own policy requirements. For instance, you can specify that the certificate passed in the request is signed and isn't expired.
+Các thuộc tính này không loại trừ lẫn nhau và chúng có thể được kết hợp với nhau để tạo thành các yêu cầu chính sách của riêng bạn. Ví dụ, bạn có thể chỉ định rằng chứng chỉ được chuyển trong yêu cầu được ký và không hết hạn.
 
-Client certificates are signed to ensure that they aren't tampered with. When a partner sends you a certificate, verify that it comes from them and not an imposter. There are two common ways to verify a certificate:
+Chứng chỉ máy khách được ký để đảm bảo rằng chúng không bị giả mạo. Khi một đối tác gửi cho bạn một chứng chỉ, hãy xác minh rằng nó đến từ họ chứ không phải là một kẻ mạo danh. Có hai cách phổ biến để xác minh một chứng chỉ:
 
-- Check who issued the certificate. If the issuer was a certificate authority that you trust, you can use the certificate. You can configure the trusted certificate authorities in the Azure portal to automate this process.
-- If the certificate is issued by the partner, verify that it came from them. For example, if they deliver the certificate in person, you can be sure of its authenticity. These are known as self-signed certificates.
+- Kiểm tra ai đã cấp chứng chỉ. Nếu nhà phát hành là một cơ quan cấp chứng chỉ mà bạn tin tưởng, bạn có thể sử dụng chứng chỉ đó. Bạn có thể định cấu hình các cơ quan cấp chứng chỉ đáng tin cậy trong cổng thông tin Azure để tự động hóa quy trình này.
+- Nếu chứng chỉ được cấp bởi đối tác, hãy xác minh rằng nó đến từ họ. Ví dụ, nếu họ giao chứng chỉ trực tiếp, bạn có thể chắc chắn về tính xác thực của nó. Đây được gọi là các chứng chỉ tự ký.
 
-#### Accepting client certificates in the Consumption tier
+#### Chấp nhận chứng chỉ máy khách trong bậc Consumption
 
-The Consumption tier in API Management is designed to conform with serverless design principals. If you build your APIs from serverless technologies, such as Azure Functions, this tier is a good fit. In the Consumption tier, you must explicitly enable the use of client certificates, which you can do on the **Custom domains** page. This step isn't necessary in other tiers.
+Bậc Consumption trong API Management được thiết kế để tuân thủ các nguyên tắc thiết kế không có máy chủ. Nếu bạn xây dựng các API của mình từ các công nghệ không có máy chủ, chẳng-hạn-như-Azure-Functions, bậc này là một lựa chọn tốt. Trong bậc Consumption, bạn phải bật rõ ràng việc sử dụng chứng chỉ máy khách, điều này bạn có thể thực hiện trên trang **Custom domains**. Bước này không cần thiết ở các bậc khác.
 
 ![Configure the gateway to request certificates](https://learn.microsoft.com/en-us/training/wwl-azure/explore-api-management/media/configure-request-certificates.png)
 
-#### Certificate Authorization Policies
+#### Chính sách ủy quyền chứng chỉ
 
-Create these policies in the inbound processing policy file within the API Management gateway:
+Tạo các chính sách này trong tệp chính sách xử lý đến trong cổng API Management:
 
 ![Inbound processing policy button](https://learn.microsoft.com/en-us/training/wwl-azure/explore-api-management/media/inbound-policy.png)
 
-##### Check the thumbprint of a client certificate
+##### Kiểm tra dấu vân tay của chứng chỉ máy khách
 
-Every client certificate includes a thumbprint, which is a hash, calculated from other certificate properties. The thumbprint ensures that the values in the certificate haven't been altered since the certificate was issued by the certificate authority. You can check the thumbprint in your policy. The following example checks the thumbprint of the certificate passed in the request:
+Mỗi chứng chỉ máy khách bao gồm một dấu vân tay, là một hàm băm, được tính toán từ các thuộc tính chứng chỉ khác. Dấu vân tay đảm bảo rằng các giá trị trong chứng chỉ không bị thay đổi kể từ khi chứng chỉ được cấp bởi cơ quan cấp chứng chỉ. Bạn có thể kiểm tra dấu vân tay trong chính sách của mình. Ví dụ sau đây kiểm tra dấu vân tay của chứng chỉ được chuyển trong yêu cầu:
 
 ```xml
 <choose>
@@ -398,9 +398,9 @@ Every client certificate includes a thumbprint, which is a hash, calculated from
 </choose>
 ```
 
-##### Check the thumbprint against certificates uploaded to API Management
+##### Kiểm tra dấu vân tay so với các chứng chỉ được tải lên API Management
 
-In the previous example, only one thumbprint would work so only one certificate would be validated. Usually, each customer or partner company would pass a different certificate with a different thumbprint. To support this scenario, obtain the certificates from your partners and use the **Client certificates** page in the Azure portal to upload them to the API Management resource. Then add this code to your policy:
+Trong ví dụ trước, chỉ một dấu vân tay sẽ hoạt động, vì vậy chỉ một chứng chỉ sẽ được xác thực. Thông thường, mỗi khách hàng hoặc công ty đối tác sẽ chuyển một chứng chỉ khác nhau với một dấu vân tay khác nhau. Để hỗ trợ kịch bản này, hãy lấy chứng chỉ từ các đối tác của bạn và sử dụng trang **Client certificates** trong cổng thông tin Azure để tải chúng lên tài nguyên API Management. Sau đó, thêm mã này vào chính sách của bạn:
 
 ```xml
 <choose>
@@ -412,9 +412,9 @@ In the previous example, only one thumbprint would work so only one certificate 
 </choose>
 ```
 
-##### Check the issuer and subject of a client certificate
+##### Kiểm tra nhà phát hành và chủ đề của chứng chỉ máy khách
 
-This example checks the issuer and subject of the certificate passed in the request:
+Ví dụ này kiểm tra nhà phát hành và chủ đề của chứng chỉ được chuyển trong yêu cầu:
 
 ```xml
 <choose>

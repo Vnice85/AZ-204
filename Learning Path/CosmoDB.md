@@ -1,231 +1,231 @@
 # Azure Cosmos DB
 
-## Explore Azure Cosmos DB
+## Khám phá Azure Cosmos DB
 
-Azure Cosmos DB is a globally distributed database system that allows you to read and write data from the local replicas of your database and it transparently replicates the data to all the regions associated with your Cosmos account.
+Azure Cosmos DB là một hệ thống cơ sở dữ liệu phân tán toàn cầu cho phép bạn đọc và ghi dữ liệu từ các bản sao cục bộ của cơ sở dữ liệu của bạn và nó sao chép dữ liệu một cách minh bạch đến tất cả các khu vực được liên kết với tài khoản Cosmos của bạn.
 
-### Identify key benefits of Azure Cosmos DB
+### Xác định các lợi ích chính của Azure Cosmos DB
 
-Azure Cosmos DB is a fully managed NoSQL database designed to provide low latency, elastic scalability of throughput, well-defined semantics for data consistency, and high availability.
+Azure Cosmos DB là một cơ sở dữ liệu NoSQL được quản lý hoàn toàn được thiết kế để cung cấp độ trễ thấp, khả năng mở rộng đàn hồi của thông lượng, ngữ nghĩa được xác định rõ ràng cho tính nhất quán của dữ liệu và tính sẵn sàng cao.
 
-You can configure your databases to be globally distributed and available in any of the Azure regions. To lower the latency, place the data close to where your users are. Choosing the required regions depends on the global reach of your application and where your users are located.
+Bạn có thể định cấu hình cơ sở dữ liệu của mình để được phân phối toàn cầu và có sẵn ở bất kỳ khu vực Azure nào. Để giảm độ trễ, hãy đặt dữ liệu gần nơi người dùng của bạn. Việc chọn các khu vực cần thiết phụ thuộc vào phạm vi tiếp cận toàn cầu của ứng dụng của bạn và nơi người dùng của bạn.
 
-With Azure Cosmos DB, you can add or remove the regions associated with your account at any time. Your application doesn't need to be paused or redeployed to add or remove a region.
+Với Azure Cosmos DB, bạn có thể thêm hoặc xóa các khu vực được liên kết với tài khoản của mình bất cứ lúc nào. Ứng dụng của bạn không cần phải tạm dừng hoặc triển khai lại để thêm hoặc xóa một khu vực.
 
-#### Key benefits of global distribution
+#### Các lợi ích chính của việc phân phối toàn cầu
 
-With its novel multi-master replication protocol, every region supports both writes and reads. The multi-master capability also enables:
+Với giao thức sao chép đa chủ mới lạ của mình, mọi khu vực đều hỗ trợ cả ghi và đọc. Khả năng đa chủ cũng cho phép:
 
-- Unlimited elastic write and read scalability.
-- 99.999% read and write availability all around the world.
-- Guaranteed reads and writes served in less than 10 milliseconds at the 99th percentile.
+- Khả năng mở rộng ghi và đọc đàn hồi không giới hạn.
+- Tính sẵn sàng đọc và ghi 99,999% trên toàn thế giới.
+- Đảm bảo đọc và ghi được phục vụ trong vòng chưa đầy 10 mili giây ở phân vị thứ 99.
 
-Your application can perform near real-time reads and writes against all the regions you chose for your database. Azure Cosmos DB internally handles the data replication between regions with consistency level guarantees of the level you selected.
+Ứng dụng của bạn có thể thực hiện các thao tác đọc và ghi gần như thời gian thực đối với tất cả các khu vực bạn đã chọn cho cơ sở dữ liệu của mình. Azure Cosmos DB xử lý nội bộ việc sao chép dữ liệu giữa các khu vực với các đảm bảo về mức độ nhất quán của cấp độ bạn đã chọn.
 
-Running a database in multiple regions worldwide increases the availability of a database. If one region is unavailable, other regions automatically handle application requests. Azure Cosmos DB offers 99.999% read and write availability for multi-region databases.
+Việc chạy một cơ sở dữ liệu ở nhiều khu vực trên toàn thế giới làm tăng tính khả dụng của một cơ sở dữ liệu. Nếu một khu vực không khả dụng, các khu vực khác sẽ tự động xử lý các yêu cầu của ứng dụng. Azure Cosmos DB cung cấp tính khả dụng đọc và ghi 99,999% cho các cơ sở dữ liệu đa khu vực.
 
-### Explore the resource hierarchy
+### Khám phá hệ thống phân cấp tài nguyên
 
-The Azure Cosmos DB account is the fundamental unit of global distribution and high availability. Your Azure Cosmos DB account contains a unique Domain Name System (DNS) name and you can manage an account by using the Azure portal or the Azure CLI, or by using different language-specific SDKs. For globally distributing your data and throughput across multiple Azure regions, you can add and remove Azure regions to your account at any time.
+Tài khoản Azure Cosmos DB là đơn vị cơ bản của phân phối toàn cầu và tính sẵn sàng cao. Tài khoản Azure Cosmos DB của bạn chứa một tên Hệ thống tên miền (DNS) duy nhất và bạn có thể quản lý một tài khoản bằng cách sử dụng cổng thông tin Azure hoặc Azure CLI, hoặc bằng cách sử dụng các SDK dành riêng cho ngôn ngữ khác nhau. Để phân phối dữ liệu và thông lượng của bạn trên nhiều khu vực Azure, bạn có thể thêm và xóa các khu vực Azure khỏi tài khoản của mình bất cứ lúc nào.
 
-#### Elements in an Azure Cosmos DB account
+#### Các yếu tố trong một tài khoản Azure Cosmos DB
 
-An Azure Cosmos DB container is the fundamental unit of scalability. You can virtually have an unlimited provisioned throughput (RU/s) and storage on a container. Azure Cosmos DB transparently partitions your container using the logical partition key that you specify in order to elastically scale your provisioned throughput and storage.
+Một container Azure Cosmos DB là đơn vị cơ bản của khả năng mở rộng. Bạn có thể có gần như không giới hạn thông lượng được cung cấp (RU/s) và dung lượng lưu trữ trên một container. Azure Cosmos DB phân vùng container của bạn một cách minh bạch bằng cách sử dụng khóa phân vùng logic mà bạn chỉ định để mở rộng đàn hồi thông lượng và dung lượng lưu trữ được cung cấp của bạn.
 
-Currently, you can create a maximum of 50 Azure Cosmos DB accounts under an Azure subscription (can be increased via support request). After you create an account under your Azure subscription, you can manage the data in your account by creating databases, containers, and items.
+Hiện tại, bạn có thể tạo tối đa 50 tài khoản Azure Cosmos DB trong một đăng ký Azure (có thể tăng lên thông qua yêu cầu hỗ trợ). Sau khi bạn tạo một tài khoản trong đăng ký Azure của mình, bạn có thể quản lý dữ liệu trong tài khoản của mình bằng cách tạo cơ sở dữ liệu, container và các mục.
 
-The following image shows the hierarchy of different entities in an Azure Cosmos DB account:
+Hình ảnh sau đây cho thấy hệ thống phân cấp của các thực thể khác nhau trong một tài khoản Azure Cosmos DB:
 
 ![Image showing the hierarchy of Azure Cosmos DB entities: Database accounts are at the top, databases are grouped under accounts, and containers are grouped under databases.](https://learn.microsoft.com/en-us/training/wwl-azure/explore-azure-cosmos-db/media/cosmos-entities.png)
 
-#### Azure Cosmos DB databases
+#### Các cơ sở dữ liệu Azure Cosmos DB
 
-You can create one or multiple Azure Cosmos DB databases under your account. A database is analogous to a namespace. A database is the unit of management for a set of Azure Cosmos DB containers.
+Bạn có thể tạo một hoặc nhiều cơ sở dữ liệu Azure Cosmos DB trong tài khoản của mình. Một cơ sở dữ liệu tương tự như một không gian tên. Một cơ sở dữ liệu là đơn vị quản lý cho một tập hợp các container Azure Cosmos DB.
 
-#### Azure Cosmos DB containers
+#### Các container Azure Cosmos DB
 
-An Azure Cosmos DB container is where data is stored. Unlike most relational databases, which scale up with larger sizes of virtual machines, Azure Cosmos DB scales out.
+Một container Azure Cosmos DB là nơi dữ liệu được lưu trữ. Không giống như hầu hết các cơ sở dữ liệu quan hệ, mở rộng quy mô với các kích thước lớn hơn của các máy ảo, Azure Cosmos DB mở rộng quy mô ra ngoài.
 
-Data is stored on one or more servers called _partitions_. To increase partitions, you increase throughput, or they grow automatically as storage increases. This relationship provides a virtually unlimited amount of throughput and storage for a container.
+Dữ liệu được lưu trữ trên một hoặc nhiều máy chủ được gọi là _partitions_. Để tăng số lượng phân vùng, bạn tăng thông lượng, hoặc chúng sẽ tự động phát triển khi dung lượng lưu trữ tăng lên. Mối quan hệ này cung cấp một lượng thông lượng và dung lượng lưu trữ gần như không giới hạn cho một container.
 
-When you create a container, you need to supply a partition key. The partition key is a property that you select from your items to help Azure Cosmos DB distribute the data efficiently across partitions. Azure Cosmos DB uses the value of this property to route data to the appropriate partition to be written, updated, or deleted. You can also use the partition key in the `WHERE` clause in queries for efficient data retrieval.
+Khi bạn tạo một container, bạn cần cung cấp một khóa phân vùng. Khóa phân vùng là một thuộc tính mà bạn chọn từ các mục của mình để giúp Azure Cosmos DB phân phối dữ liệu một cách hiệu quả trên các phân vùng. Azure Cosmos DB sử dụng giá trị của thuộc tính này để định tuyến dữ liệu đến phân vùng thích hợp để được ghi, cập nhật hoặc xóa. Bạn cũng có thể sử dụng khóa phân vùng trong mệnh đề `WHERE` trong các truy vấn để truy xuất dữ liệu hiệu quả.
 
-The underlying storage mechanism for data in Azure Cosmos DB is called a _physical partition_. Physical partitions can have a throughput amount up to 10,000 Request Units per second, and they can store up to 50 GB of data. Azure Cosmos DB abstracts this partitioning concept with a logical partition, which can store up to 20 GB of data.
+Cơ chế lưu trữ cơ bản cho dữ liệu trong Azure Cosmos DB được gọi là _physical partition_. Các phân vùng vật lý có thể có một lượng thông lượng lên đến 10.000 Đơn vị yêu cầu mỗi giây, và chúng có thể lưu trữ đến 50 GB dữ liệu. Azure Cosmos DB trừu tượng hóa khái niệm phân vùng này bằng một phân vùng logic, có thể lưu trữ đến 20 GB dữ liệu.
 
-When you create a container, you configure throughput in one of the following modes:
+Khi bạn tạo một container, bạn định cấu hình thông lượng ở một trong các chế độ sau:
 
-- **Dedicated throughput**: The throughput on a container is exclusively reserved for that container. There are two types of dedicated throughput: standard and autoscale.
-- **Shared throughput**: Throughput is specified at the database level and then shared with up to 25 containers within the database. Sharing of throughput excludes containers that are configured with their own dedicated throughput.
+- **Thông lượng chuyên dụng**: Thông lượng trên một container được dành riêng cho container đó. Có hai loại thông lượng chuyên dụng: tiêu chuẩn và tự động thay đổi quy mô.
+- **Thông lượng được chia sẻ**: Thông lượng được chỉ định ở cấp cơ sở dữ liệu và sau đó được chia sẻ với tối đa 25 container trong cơ sở dữ liệu. Việc chia sẻ thông lượng không bao gồm các container được định cấu hình với thông lượng chuyên dụng của riêng chúng.
 
-#### Azure Cosmos DB items
+#### Các mục Azure Cosmos DB
 
-Depending on which API you use, individual data entities can be represented in various ways:
+Tùy thuộc vào API bạn sử dụng, các thực thể dữ liệu riêng lẻ có thể được biểu diễn theo nhiều cách khác nhau:
 
-| Azure Cosmos DB entity | API for NoSQL | API for Cassandra | API for MongoDB | API for Gremlin | API for Table |
+| Thực thể Azure Cosmos DB | API for NoSQL | API for Cassandra | API for MongoDB | API for Gremlin | API for Table |
 | ---------------------- | ------------- | ----------------- | --------------- | --------------- | ------------- |
-| Azure Cosmos DB item   | Item          | Row               | Document        | Node or edge    | Item          |
+| Mục Azure Cosmos DB   | Mục          | Hàng               | Tài liệu        | Nút hoặc cạnh    | Mục          |
 
-### Explore consistency levels
+### Khám phá các cấp độ nhất quán
 
-Azure Cosmos DB approaches data consistency as a spectrum of choices instead of two extremes. Strong consistency and eventual consistency are at the ends of the spectrum, but there are many consistency choices along the spectrum. Developers can use these options to make precise choices and granular tradeoffs with respect to high availability and performance.
+Azure Cosmos DB tiếp cận tính nhất quán của dữ liệu như một phổ các lựa chọn thay vì hai thái cực. Tính nhất quán mạnh và tính nhất quán cuối cùng nằm ở hai đầu của phổ, nhưng có nhiều lựa chọn về tính nhất quán dọc theo phổ. Các nhà phát triển có thể sử dụng các tùy chọn này để đưa ra các lựa chọn chính xác và các đánh đổi chi tiết liên quan đến tính sẵn sàng cao và hiệu suất.
 
-Azure Cosmos DB offers five well-defined levels. From strongest to weakest, the levels are:
+Azure Cosmos DB cung cấp năm cấp độ được xác định rõ. Từ mạnh nhất đến yếu nhất, các cấp độ là:
 
-- Strong
-- Bounded staleness
-- Session
-- Consistent prefix
-- Eventual
+- Mạnh
+- Độ trễ giới hạn
+- Phiên
+- Tiền tố nhất quán
+- Cuối cùng
 
-Each level provides availability and performance tradeoffs. The following image shows the different consistency levels as a spectrum.
+Mỗi cấp độ cung cấp các đánh đổi về tính khả dụng và hiệu suất. Hình ảnh sau đây cho thấy các cấp độ nhất quán khác nhau dưới dạng một phổ.
 
 ![Image showing data consistency as a spectrum.](https://learn.microsoft.com/en-us/training/wwl-azure/explore-azure-cosmos-db/media/five-consistency-levels.png)
 
-The consistency levels are region-agnostic and are guaranteed for all operations, regardless of:
+Các cấp độ nhất quán không phụ thuộc vào khu vực và được đảm bảo cho tất cả các hoạt động, bất kể:
 
-- The region where the reads and writes are served
-- The number of regions associated with your Azure Cosmos DB account
-- Whether your account is configured with a single or multiple write regions.
+- Khu vực nơi các thao tác đọc và ghi được phục vụ
+- Số lượng các khu vực được liên kết với tài khoản Azure Cosmos DB của bạn
+- Tài khoản của bạn được định cấu hình với một hay nhiều khu vực ghi.
 
-Read consistency applies to a single read operation scoped within a partition-key range or a logical partition.
+Tính nhất quán của việc đọc áp dụng cho một thao tác đọc duy nhất được giới hạn trong một phạm vi khóa phân vùng hoặc một phân vùng logic.
 
-### Choose the right consistency level
+### Chọn mức độ nhất quán phù hợp
 
-Each of the consistency models can be used for specific real-world scenarios. Each provides precise availability and performance tradeoffs backed by comprehensive SLAs. The following simple considerations help you make the right choice in many common scenarios.
+Mỗi mô hình nhất quán có thể được sử dụng cho các kịch bản thực tế cụ thể. Mỗi mô hình cung cấp các đánh đổi về tính khả dụng và hiệu suất chính xác được hỗ trợ bởi các SLA toàn diện. Các cân nhắc đơn giản sau đây giúp bạn đưa ra lựa chọn đúng trong nhiều kịch bản phổ biến.
 
-#### Configure the default consistency level
+#### Định cấu hình mức độ nhất quán mặc định
 
-You can configure the default consistency level on your Azure Cosmos DB account at any time. The default consistency level configured on your account applies to all Azure Cosmos DB databases and containers under that account. All reads and queries issued against a container or a database use the specified consistency level by default.
+Bạn có thể định cấu hình mức độ nhất quán mặc định trên tài khoản Azure Cosmos DB của mình bất cứ lúc nào. Mức độ nhất quán mặc định được định cấu hình trên tài khoản của bạn áp dụng cho tất cả các cơ sở dữ liệu và container Azure Cosmos DB trong tài khoản đó. Tất cả các thao tác đọc và truy vấn được thực hiện đối với một container hoặc một cơ sở dữ liệu đều sử dụng mức độ nhất quán được chỉ định theo mặc định.
 
-Read consistency applies to a single read operation scoped within a logical partition. The read operation can be issued by a remote client or a stored procedure.
+Tính nhất quán của việc đọc áp dụng cho một thao tác đọc duy nhất được giới hạn trong một phân vùng logic. Thao tác đọc có thể được thực hiện bởi một máy khách từ xa hoặc một thủ tục được lưu trữ.
 
-#### Guarantees associated with consistency levels
+#### Các đảm bảo liên quan đến các cấp độ nhất quán
 
-Azure Cosmos DB guarantees that 100 percent of read requests meet the consistency guarantee for the consistency level chosen. The precise definitions of the five consistency levels in Azure Cosmos DB using the TLA+ specification language are provided in the [azure-cosmos-tla](https://github.com/Azure/azure-cosmos-tla) GitHub repo.
+Azure Cosmos DB đảm bảo rằng 100% các yêu cầu đọc đáp ứng đảm bảo về tính nhất quán cho mức độ nhất quán đã chọn. Các định nghĩa chính xác của năm cấp độ nhất quán trong Azure Cosmos DB sử dụng ngôn ngữ đặc tả TLA+ được cung cấp trong kho GitHub [azure-cosmos-tla](https://github.com/Azure/azure-cosmos-tla).
 
-##### Strong consistency
+##### Tính nhất quán mạnh
 
-Strong consistency offers a linearizability guarantee. Linearizability refers to serving requests concurrently. The reads are guaranteed to return the most recent committed version of an item. A client never sees an uncommitted or partial write. Users are always guaranteed to read the latest committed write.
+Tính nhất quán mạnh cung cấp một đảm bảo về tính tuyến tính. Tính tuyến tính đề cập đến việc phục vụ các yêu cầu đồng thời. Các thao tác đọc được đảm bảo trả về phiên bản đã cam kết gần đây nhất của một mục. Một máy khách không bao giờ thấy một bản ghi chưa được cam kết hoặc một phần. Người dùng luôn được đảm bảo đọc được bản ghi đã cam kết mới nhất.
 
-##### Bounded staleness consistency
+##### Tính nhất quán độ trễ giới hạn
 
-In bounded staleness consistency, the lag of data between any two regions is always less than a specified amount. The amount can be "K" versions (that is, "updates") of an item or by "T" time intervals, whichever is reached first. In other words, when you choose bounded staleness, the maximum "staleness" of the data in any region can be configured in two ways:
+Trong tính nhất quán độ trễ giới hạn, độ trễ của dữ liệu giữa hai khu vực bất kỳ luôn nhỏ hơn một lượng được chỉ định. Lượng này có thể là "K" phiên bản (tức là "cập nhật") của một mục hoặc theo "T" khoảng thời gian, tùy thuộc vào điều kiện nào được đạt đến trước. Nói cách khác, khi bạn chọn độ trễ giới hạn, "độ trễ" tối đa của dữ liệu ở bất kỳ khu vực nào cũng có thể được định cấu hình theo hai cách:
 
-- The number of versions (_K_) of the item
-- The time interval (_T_) reads might lag behind the writes
+- Số lượng phiên bản (_K_) của mục
+- Khoảng thời gian (_T_) mà các thao tác đọc có thể bị trễ so với các thao tác ghi
 
-Bounded Staleness is beneficial primarily to single-region write accounts with two or more regions. If the data lag in a region (determined per physical partition) exceeds the configured staleness value, writes for that partition are throttled until staleness is back within the configured upper bound.
+Độ trễ giới hạn có lợi chủ yếu cho các tài khoản ghi một khu vực có hai hoặc nhiều khu vực. Nếu độ trễ dữ liệu trong một khu vực (được xác định cho mỗi phân vùng vật lý) vượt quá giá trị độ trễ được định cấu hình, các thao tác ghi cho phân vùng đó sẽ bị điều tiết cho đến khi độ trễ trở lại trong giới hạn trên được định cấu hình.
 
-For a single-region account, Bounded Staleness provides the same write consistency guarantees as Session and Eventual Consistency. With Bounded Staleness, data is replicated to a local majority (three replicas in a four replica set) in the single region.
+Đối với một tài khoản một khu vực, Độ trễ giới hạn cung cấp các đảm bảo về tính nhất quán của việc ghi giống như Tính nhất quán phiên và Tính nhất quán cuối cùng. Với Độ trễ giới hạn, dữ liệu được sao chép đến một đa số cục bộ (ba bản sao trong một bộ bốn bản sao) trong khu vực duy nhất.
 
-##### Session consistency
+##### Tính nhất quán của phiên
 
-In session consistency, within a single client session, reads are guaranteed to honor the read-your-writes, and write-follows-reads guarantees. This guarantee assumes a single “writer” session or sharing the session token for multiple writers.
+Trong tính nhất quán của phiên, trong một phiên máy khách duy nhất, các thao tác đọc được đảm bảo tuân thủ các đảm bảo đọc-ghi-của-bạn và ghi-theo-đọc. Đảm bảo này giả định một phiên "người ghi" duy nhất hoặc chia sẻ mã thông báo phiên cho nhiều người ghi.
 
-Like all consistency levels weaker than Strong, writes are replicated to a minimum of three replicas (in a four replica set) in the local region, with asynchronous replication to all other regions.
+Giống như tất cả các cấp độ nhất quán yếu hơn Strong, các thao tác ghi được sao chép đến tối thiểu ba bản sao (trong một bộ bốn bản sao) ở khu vực cục bộ, với việc sao chép không đồng bộ đến tất cả các khu vực khác.
 
-##### Consistent prefix consistency
+##### Tính nhất quán tiền tố
 
-In consistent prefix, updates made as single document writes see eventual consistency. Updates made as a batch within a transaction, are returned consistent to the transaction in which they were committed. Write operations within a transaction of multiple documents are always visible together.
+Trong tiền tố nhất quán, các bản cập nhật được thực hiện dưới dạng các bản ghi tài liệu đơn lẻ sẽ thấy tính nhất quán cuối cùng. Các bản cập nhật được thực hiện dưới dạng một lô trong một giao dịch, được trả về nhất quán với giao dịch mà chúng đã được cam kết. Các hoạt động ghi trong một giao dịch của nhiều tài liệu luôn được hiển thị cùng nhau.
 
-Assume two write operations are performed on documents Doc1 and Doc2, within transactions T1 and T2. When client does a read in any replica, the user sees either “Doc1 v1 and Doc2 v1” or “ Doc1 v2 and Doc2 v2”, but never “Doc1 v1 and Doc2 v2” or “Doc1 v2 and Doc2 v1” for the same read or query operation.
+Giả sử hai hoạt động ghi được thực hiện trên các tài liệu Doc1 và Doc2, trong các giao dịch T1 và T2. Khi máy khách thực hiện một thao tác đọc ở bất kỳ bản sao nào, người dùng sẽ thấy "Doc1 v1 và Doc2 v1" hoặc " Doc1 v2 và Doc2 v2", nhưng không bao giờ thấy "Doc1 v1 và Doc2 v2" hoặc "Doc1 v2 và Doc1 v1" cho cùng một thao tác đọc hoặc truy vấn.
 
-##### Eventual consistency
+##### Tính nhất quán cuối cùng
 
-In eventual consistency, there's no ordering guarantee for reads. In the absence of any further writes, the replicas eventually converge.
+Trong tính nhất quán cuối cùng, không có đảm bảo về thứ tự cho các thao tác đọc. Trong trường hợp không có các thao tác ghi nào khác, các bản sao cuối cùng sẽ hội tụ.
 
-Eventual consistency is the weakest form of consistency because a client might read the values that are older than the ones it read before. Eventual consistency is ideal where the application doesn't require any ordering guarantees. Examples include count of Retweets, Likes, or nonthreaded comments.
+Tính nhất quán cuối cùng là dạng nhất quán yếu nhất vì một máy khách có thể đọc các giá trị cũ hơn những giá trị mà nó đã đọc trước đó. Tính nhất quán cuối cùng là lý tưởng khi ứng dụng không yêu cầu bất kỳ đảm bảo nào về thứ tự. Các ví dụ bao gồm số lượng Retweet, Lượt thích hoặc các bình luận không theo luồng.
 
-### Explore supported APIs
+### Khám phá các API được hỗ trợ
 
-Azure Cosmos DB offers multiple database APIs, which include NoSQL, MongoDB, PostgreSQL, Cassandra, Gremlin, and Table. By using these APIs, you can model real world data using documents, key-value, graph, and column-family data models. These APIs allow your applications to treat Azure Cosmos DB as if it were various other databases technologies, without the overhead of management, and scaling approaches. Azure Cosmos DB helps you to use the ecosystems, tools, and skills you already have for data modeling and querying with its various APIs.
+Azure Cosmos DB cung cấp nhiều API cơ sở dữ liệu, bao gồm NoSQL, MongoDB, PostgreSQL, Cassandra, Gremlin và Table. Bằng cách sử dụng các API này, bạn có thể mô hình hóa dữ liệu thế giới thực bằng cách sử dụng các mô hình dữ liệu tài liệu, khóa-giá trị, đồ thị và họ cột. Các API này cho phép các ứng dụng của bạn coi Azure Cosmos DB như thể nó là các công nghệ cơ sở dữ liệu khác, mà không có chi phí quản lý và các phương pháp mở rộng quy mô. Azure Cosmos DB giúp bạn sử dụng các hệ sinh thái, công cụ và kỹ năng bạn đã có để mô hình hóa và truy vấn dữ liệu với các API khác nhau của nó.
 
-All the APIs offer automatic scaling of storage and throughput, flexibility, and performance guarantees. There's no one best API, and you can choose any one of the APIs to build your application
+Tất cả các API đều cung cấp khả năng mở rộng quy mô tự động của dung lượng lưu trữ và thông lượng, tính linh hoạt và các đảm bảo về hiệu suất. Không có API nào là tốt nhất, và bạn có thể chọn bất kỳ API nào để xây dựng ứng dụng của mình
 
-#### Considerations when choosing an API
+#### Những cân nhắc khi chọn một API
 
-API for NoSQL is native to Azure Cosmos DB.
+API for NoSQL là API gốc của Azure Cosmos DB.
 
-API for MongoDB, PostgreSQL, Cassandra, Gremlin, and Table implement the wire protocol of open-source database engines. These APIs are best suited if the following conditions are true:
+API for MongoDB, PostgreSQL, Cassandra, Gremlin, và Table triển khai giao thức dây của các công cụ cơ sở dữ liệu mã nguồn mở. Các API này phù hợp nhất nếu các điều kiện sau là đúng:
 
-- If you have existing MongoDB, PostgreSQL, Cassandra, or Gremlin applications
-- If you don't want to rewrite your entire data access layer
-- If you want to use the open-source developer ecosystem, client-drivers, expertise, and resources for your database
+- Nếu bạn có các ứng dụng MongoDB, PostgreSQL, Cassandra hoặc Gremlin hiện có
+- Nếu bạn không muốn viết lại toàn bộ tầng truy cập dữ liệu của mình
+- Nếu bạn muốn sử dụng hệ sinh thái nhà phát triển mã nguồn mở, các trình điều khiển máy khách, chuyên môn và tài nguyên cho cơ sở dữ liệu của bạn
 
 #### API for NoSQL
 
-The Azure Cosmos DB API for NoSQL stores data in document format. It offers the best end-to-end experience as we have full control over the interface, service, and the SDK client libraries. Any new feature that is rolled out to Azure Cosmos DB is first available on API for NoSQL accounts. NoSQL accounts provide support for querying items using the Structured Query Language (SQL) syntax.
+Azure Cosmos DB API for NoSQL lưu trữ dữ liệu ở định dạng tài liệu. Nó cung cấp trải nghiệm từ đầu đến cuối tốt nhất vì chúng tôi có toàn quyền kiểm soát giao diện, dịch vụ và các thư viện SDK máy khách. Bất kỳ tính năng mới nào được tung ra cho Azure Cosmos DB đều có sẵn đầu tiên trên các tài khoản API for NoSQL. Các tài khoản NoSQL cung cấp hỗ trợ truy vấn các mục bằng cú pháp Ngôn ngữ truy vấn có cấu trúc (SQL).
 
 #### API for MongoDB
 
-The Azure Cosmos DB API for MongoDB stores data in a document structure, via BSON format. It's compatible with MongoDB wire protocol; however, it doesn't use any native MongoDB related code. The API for MongoDB is a great choice if you want to use the broader MongoDB ecosystem and skills, without compromising on using Azure Cosmos DB features.
+Azure Cosmos DB API for MongoDB lưu trữ dữ liệu trong một cấu trúc tài liệu, thông qua định dạng BSON. Nó tương thích với giao thức dây của MongoDB; tuy nhiên, nó không sử dụng bất kỳ mã nào liên quan đến MongoDB gốc. API for MongoDB là một lựa chọn tuyệt vời nếu bạn muốn sử dụng hệ sinh thái và các kỹ năng MongoDB rộng lớn hơn, mà không ảnh hưởng đến việc sử dụng các tính năng của Azure Cosmos DB.
 
 #### API for PostgreSQL
 
-Azure Cosmos DB for PostgreSQL is a managed service for running PostgreSQL at any scale, with the [Citus open source](https://github.com/citusdata/citus) superpower of distributed tables. It stores data either on a single node, or distributed in a multi-node configuration.
+Azure Cosmos DB for PostgreSQL là một dịch vụ được quản lý để chạy PostgreSQL ở mọi quy mô, với siêu năng lực [Citus mã nguồn mở](https://github.com/citusdata/citus) của các bảng phân tán. Nó lưu trữ dữ liệu trên một nút duy nhất, hoặc phân tán trong một cấu hình đa nút.
 
 #### API for Apache Cassandra
 
-The Azure Cosmos DB API for Cassandra stores data in column-oriented schema. Apache Cassandra offers a highly distributed, horizontally scaling approach to storing large volumes of data while offering a flexible approach to a column-oriented schema. API for Cassandra in Azure Cosmos DB aligns with this philosophy to approaching distributed NoSQL databases. This API for Cassandra is wire protocol compatible with native Apache Cassandra.
+Azure Cosmos DB API for Cassandra lưu trữ dữ liệu trong lược đồ hướng cột. Apache Cassandra cung cấp một phương pháp tiếp cận có khả năng mở rộng theo chiều ngang, phân tán cao để lưu trữ một lượng lớn dữ liệu trong khi cung cấp một phương pháp tiếp cận linh hoạt cho một lược đồ hướng cột. API for Cassandra trong Azure Cosmos DB phù hợp với triết lý này để tiếp cận các cơ sở dữ liệu NoSQL phân tán. API for Cassandra này tương thích với giao thức dây với Apache Cassandra gốc.
 
 #### API for Apache Gremlin
 
-The Azure Cosmos DB API for Gremlin allows users to make graph queries and stores data as edges and vertices.
+Azure Cosmos DB API for Gremlin cho phép người dùng thực hiện các truy vấn đồ thị và lưu trữ dữ liệu dưới dạng các cạnh và đỉnh.
 
-Use the API for Gremlin for scenarios:
+Sử dụng API for Gremlin cho các kịch bản:
 
-- Involving dynamic data
-- Involving data with complex relations
-- Involving data that is too complex to be modeled with relational databases
-- If you want to use the existing Gremlin ecosystem and skills
+- Liên quan đến dữ liệu động
+- Liên quan đến dữ liệu có các mối quan hệ phức tạp
+- Liên quan đến dữ liệu quá phức tạp để có thể mô hình hóa bằng các cơ sở dữ liệu quan hệ
+- Nếu bạn muốn sử dụng hệ sinh thái và các kỹ năng Gremlin hiện có
 
 #### API for Table
 
-The Azure Cosmos DB API for Table stores data in key/value format. If you're currently using Azure Table storage, you might see some limitations in latency, scaling, throughput, global distribution, index management, low query performance. API for Table overcomes these limitations and the recommendation is to migrate your app if you want to use the benefits of Azure Cosmos DB. API for Table only supports OLTP scenarios.
+Azure Cosmos DB API for Table lưu trữ dữ liệu ở định dạng khóa/giá trị. Nếu bạn hiện đang sử dụng Azure Table storage, bạn có thể thấy một số hạn chế về độ trễ, khả năng mở rộng, thông lượng, phân phối toàn cầu, quản lý chỉ mục, hiệu suất truy vấn thấp. API for Table khắc phục những hạn chế này và khuyến nghị là di chuyển ứng dụng của bạn nếu bạn muốn sử dụng các lợi ích của Azure Cosmos DB. API for Table chỉ hỗ trợ các kịch bản OLTP.
 
-### Discover request units
+### Khám phá các đơn vị yêu cầu
 
-With Azure Cosmos DB, you pay for the throughput you provision and the storage you consume on an hourly basis. Throughput must be provisioned to ensure that sufficient system resources are available for your Azure Cosmos database always.
+Với Azure Cosmos DB, bạn trả tiền cho thông lượng bạn cung cấp và dung lượng lưu trữ bạn tiêu thụ hàng giờ. Thông lượng phải được cung cấp để đảm bảo rằng có đủ tài nguyên hệ thống cho cơ sở dữ liệu Azure Cosmos của bạn luôn luôn.
 
-The cost of all database operations is normalized in Azure Cosmos DB and expressed by _request units_ (or RUs, for short). A request unit represents the system resources such as CPU, IOPS, and memory that are required to perform the database operations supported by Azure Cosmos DB.
+Chi phí của tất cả các hoạt động cơ sở dữ liệu được chuẩn hóa trong Azure Cosmos DB và được thể hiện bằng _request units_ (hoặc RU, viết tắt). Một đơn vị yêu cầu đại diện cho các tài nguyên hệ thống như CPU, IOPS và bộ nhớ cần thiết để thực hiện các hoạt động cơ sở dữ liệu được hỗ trợ bởi Azure Cosmos DB.
 
-The cost to do a point read, which is fetching a single item by its ID and partition key value, for a 1-KB item is 1RU. All other database operations are similarly assigned a cost using RUs. No matter which API you use to interact with your Azure Cosmos container, costs are measured by RUs. Whether the database operation is a write, point read, or query, costs are measured in RUs.
+Chi phí để thực hiện một lần đọc điểm, là tìm nạp một mục duy nhất theo ID và giá trị khóa phân vùng của nó, cho một mục 1 KB là 1RU. Tất cả các hoạt động cơ sở dữ liệu khác đều được gán một chi phí tương tự bằng cách sử dụng RU. Bất kể bạn sử dụng API nào để tương tác với container Azure Cosmos của mình, chi phí đều được đo bằng RU. Cho dù hoạt động cơ sở dữ liệu là ghi, đọc điểm hay truy vấn, chi phí đều được đo bằng RU.
 
-The following image shows the high-level idea of RUs:
+Hình ảnh sau đây cho thấy ý tưởng cấp cao về RU:
 
 ![Image showing how database operations consume request units.](https://learn.microsoft.com/en-us/training/wwl-azure/explore-azure-cosmos-db/media/request-units.png)
 
-The type of Azure Cosmos DB account you're using determines the way consumed RUs get charged. There are three modes in which you can create an account:
+Loại tài khoản Azure Cosmos DB bạn đang sử dụng sẽ xác định cách tính phí các RU đã tiêu thụ. Có ba chế độ mà bạn có thể tạo một tài khoản:
 
-- **Provisioned throughput mode**: In this mode, you provision the number of RUs for your application on a per-second basis in increments of 100 RUs per second. To scale the provisioned throughput for your application, you can increase or decrease the number of RUs at any time in increments or decrements of 100 RUs. You can make your changes either programmatically or by using the Azure portal. You can provision throughput at container and database granularity level.
-- **Serverless mode**: In this mode, you don't have to provision any throughput when creating resources in your Azure Cosmos DB account. At the end of your billing period, you get billed for the number of request units consumed by your database operations.
-- **Autoscale mode**: In this mode, you can automatically and instantly scale the throughput (RU/s) of your database or container based on its usage. This scaling operation doesn't affect the availability, latency, throughput, or performance of the workload. This mode is well suited for mission-critical workloads that have variable or unpredictable traffic patterns, and require SLAs on high performance and scale.
+- **Chế độ thông lượng được cung cấp**: Ở chế độ này, bạn cung cấp số lượng RU cho ứng dụng của mình trên cơ sở mỗi giây theo gia số 100 RU mỗi giây. Để thay đổi quy mô thông lượng được cung cấp cho ứng dụng của bạn, bạn có thể tăng hoặc giảm số lượng RU bất cứ lúc nào theo gia số hoặc giảm dần 100 RU. Bạn có thể thực hiện các thay đổi của mình theo chương trình hoặc bằng cách sử dụng cổng thông tin Azure. Bạn có thể cung cấp thông lượng ở cấp độ chi tiết của container và cơ sở dữ liệu.
+- **Chế độ không máy chủ**: Ở chế độ này, bạn không phải cung cấp bất kỳ thông lượng nào khi tạo tài nguyên trong tài khoản Azure Cosmos DB của mình. Vào cuối kỳ thanh toán của bạn, bạn sẽ bị tính phí cho số lượng đơn vị yêu cầu được tiêu thụ bởi các hoạt động cơ sở dữ liệu của bạn.
+- **Chế độ tự động thay đổi quy mô**: Ở chế độ này, bạn có thể tự động và ngay lập tức thay đổi quy mô thông lượng (RU/s) của cơ sở dữ liệu hoặc container của mình dựa trên việc sử dụng của nó. Hoạt động thay đổi quy mô này không ảnh hưởng đến tính khả dụng, độ trễ, thông lượng hoặc hiệu suất của khối lượng công việc. Chế độ này rất phù hợp cho các khối lượng công việc quan trọng có các mẫu lưu lượng truy cập thay đổi hoặc không thể đoán trước, và yêu cầu các SLA về hiệu suất và quy mô cao.
 
-## Work with Azure Cosmos DB
+## Làm việc với Azure Cosmos DB
 
-### Explore Microsoft .NET SDK v3 for Azure Cosmos DB
+### Khám phá Microsoft .NET SDK v3 cho Azure Cosmos DB
 
-This **unit** focuses on Azure Cosmos DB .NET SDK v3 for API for NoSQL. (**Microsoft.Azure.Cosmos** NuGet package.) If you're familiar with the previous version of the .NET SDK, you might be familiar with the terms collection and document.
+**Đơn vị** này tập trung vào Azure Cosmos DB .NET SDK v3 cho API for NoSQL. (Gói NuGet **Microsoft.Azure.Cosmos**.) Nếu bạn quen thuộc với phiên bản trước của .NET SDK, bạn có thể quen thuộc với các thuật ngữ bộ sưu tập và tài liệu.
 
-The [azure-cosmos-dotnet-v3](https://github.com/Azure/azure-cosmos-dotnet-v3/tree/master/Microsoft.Azure.Cosmos.Samples/Usage) GitHub repository includes the latest .NET sample solutions. You use these solutions to perform CRUD (create, read, update, and delete) and other common operations on Azure Cosmos DB resources.
+Kho lưu trữ GitHub [azure-cosmos-dotnet-v3](https://github.com/Azure/azure-cosmos-dotnet-v3/tree/master/Microsoft.Azure.Cosmos.Samples/Usage) bao gồm các giải pháp mẫu .NET mới nhất. Bạn sử dụng các giải pháp này để thực hiện các thao tác CRUD (tạo, đọc, cập nhật và xóa) và các thao tác phổ biến khác trên các tài nguyên Azure Cosmos DB.
 
-Because Azure Cosmos DB supports multiple API models, version 3 of the .NET SDK uses the generic terms _container_ and _item_. A _**container**_ can be a collection, graph, or table. An _**item**_ can be a document, edge/vertex, or row, and is the content inside a container.
+Bởi vì Azure Cosmos DB hỗ trợ nhiều mô hình API, phiên bản 3 của .NET SDK sử dụng các thuật ngữ chung là _container_ và _item_. Một _**container**_ có thể là một bộ sưu tập, đồ thị hoặc bảng. Một _**item**_ có thể là một tài liệu, cạnh/đỉnh hoặc hàng, và là nội dung bên trong một container.
 
-Following are examples showing some of the key operations you should be familiar with. For more examples, please visit the GitHub link shown earlier. The examples below all use the async version of the methods.
+Sau đây là các ví dụ cho thấy một số hoạt động chính mà bạn nên quen thuộc. Để biết thêm các ví dụ, vui lòng truy cập liên kết GitHub được hiển thị trước đó. Các ví dụ dưới đây đều sử dụng phiên bản không đồng bộ của các phương thức.
 
 #### CosmosClient
 
-Creates a new `CosmosClient` with a connection string. `CosmosClient` is thread-safe. The recommendation is to maintain a single instance of `CosmosClient` per lifetime of the application that enables efficient connection management and performance.
+Tạo một `CosmosClient` mới với một chuỗi kết nối. `CosmosClient` là an toàn cho luồng. Khuyến nghị là duy trì một phiên bản duy nhất của `CosmosClient` cho mỗi vòng đời của ứng dụng cho phép quản lý kết nối và hiệu suất hiệu quả.
 
 ```csharp
 CosmosClient client = new CosmosClient(endpoint, key);
 ```
 
-#### Database examples
+#### Các ví dụ về cơ sở dữ liệu
 
-##### Create a database
+##### Tạo một cơ sở dữ liệu
 
-The `CosmosClient.CreateDatabaseAsync` method throws an exception if a database with the same name already exists.
+Phương thức `CosmosClient.CreateDatabaseAsync` sẽ ném ra một ngoại lệ nếu một cơ sở dữ liệu có cùng tên đã tồn tại.
 
 ```csharp
 // New instance of Database class referencing the server-side database
@@ -234,7 +234,7 @@ Database database1 = await client.CreateDatabaseAsync(
 );
 ```
 
-The `CosmosClient.CreateDatabaseIfNotExistsAsync` checks if a database exists, and if it doesn't, creates it. Only the database `id` is used to verify if there's an existing database.
+`CosmosClient.CreateDatabaseIfNotExistsAsync` kiểm tra xem một cơ sở dữ liệu có tồn tại hay không, và nếu không, nó sẽ tạo ra nó. Chỉ có `id` của cơ sở dữ liệu được sử dụng để xác minh xem có một cơ sở dữ liệu hiện có hay không.
 
 ```csharp
 // New instance of Database class referencing the server-side database
@@ -243,27 +243,27 @@ Database database2 = await client.CreateDatabaseIfNotExistsAsync(
 );
 ```
 
-##### Read a database by ID
+##### Đọc một cơ sở dữ liệu theo ID
 
-Reads a database from the Azure Cosmos DB service as an asynchronous operation.
+Đọc một cơ sở dữ liệu từ dịch vụ Azure Cosmos DB dưới dạng một hoạt động không đồng bộ.
 
 ```csharp
 DatabaseResponse readResponse = await database.ReadAsync();
 ```
 
-##### Delete a database
+##### Xóa một cơ sở dữ liệu
 
-Delete a Database as an asynchronous operation.
+Xóa một Cơ sở dữ liệu dưới dạng một hoạt động không đồng bộ.
 
 ```csharp
 await database.DeleteAsync();
 ```
 
-#### Container examples
+#### Các ví dụ về container
 
-##### Create a container
+##### Tạo một container
 
-The `Database.CreateContainerIfNotExistsAsync` method checks if a container exists, and if it doesn't, it creates it. Only the container `id` is used to verify if there's an existing container.
+Phương thức `Database.CreateContainerIfNotExistsAsync` kiểm tra xem một container có tồn tại hay không, và nếu không, nó sẽ tạo ra nó. Chỉ có `id` của container được sử dụng để xác minh xem có một container hiện có hay không.
 
 ```csharp
 // Set throughput to the minimum value of 400 RU/s
@@ -273,34 +273,34 @@ ContainerResponse simpleContainer = await database.CreateContainerIfNotExistsAsy
     throughput: 400);
 ```
 
-##### Get a container by ID
+##### Lấy một container theo ID
 
 ```csharp
 Container container = database.GetContainer(containerId);
 ContainerProperties containerProperties = await container.ReadContainerAsync();
 ```
 
-##### Delete a container
+##### Xóa một container
 
-Delete a Container as an asynchronous operation.
+Xóa một Container dưới dạng một hoạt động không đồng bộ.
 
 ```csharp
 await database.GetContainer(containerId).DeleteContainerAsync();
 ```
 
-#### Item examples
+#### Các ví dụ về mục
 
-##### Create an item
+##### Tạo một mục
 
-Use the `Container.CreateItemAsync` method to create an item. The method requires a JSON serializable object that must contain an id property, and a `partitionKey`.
+Sử dụng phương thức `Container.CreateItemAsync` để tạo một mục. Phương thức này yêu cầu một đối tượng có thể tuần tự hóa JSON phải chứa một thuộc tính id và một `partitionKey`.
 
 ```csharp
 ItemResponse<SalesOrder> response = await container.CreateItemAsync(salesOrder, new PartitionKey(salesOrder.AccountNumber));
 ```
 
-##### Read an item
+##### Đọc một mục
 
-Use the `Container.ReadItemAsync` method to read an item. The method requires type to serialize the item to along with an `id` property, and a `partitionKey`.
+Sử dụng phương thức `Container.ReadItemAsync` để đọc một mục. Phương thức này yêu cầu loại để tuần tự hóa mục thành cùng với một thuộc tính `id` và một `partitionKey`.
 
 ```csharp
 string id = "[id]";
@@ -308,9 +308,9 @@ string accountNumber = "[partition-key]";
 ItemResponse<SalesOrder> response = await container.ReadItemAsync(id, new PartitionKey(accountNumber));
 ```
 
-##### Query an item
+##### Truy vấn một mục
 
-The `Container.GetItemQueryIterator` method creates a query for items under a container in an Azure Cosmos database using a SQL statement with parameterized values. It returns a `FeedIterator`.
+Phương thức `Container.GetItemQueryIterator` tạo một truy vấn cho các mục trong một container trong một cơ sở dữ liệu Azure Cosmos bằng cách sử dụng một câu lệnh SQL với các giá trị được tham số hóa. Nó trả về một `FeedIterator`.
 
 ```csharp
 QueryDefinition query = new QueryDefinition(
@@ -326,22 +326,22 @@ FeedIterator<SalesOrder> resultSet = container.GetItemQueryIterator<SalesOrder>(
     });
 ```
 
-#### Other resources
+#### Các tài nguyên khác
 
-- The [azure-cosmos-dotnet-v3](https://github.com/Azure/azure-cosmos-dotnet-v3/tree/master/Microsoft.Azure.Cosmos.Samples/Usage) GitHub repository includes the latest .NET sample solutions to perform CRUD and other common operations on Azure Cosmos DB resources.
-- Visit this article [Azure Cosmos DB.NET V3 SDK (Microsoft.Azure.Cosmos) examples for the SQL API](https://learn.microsoft.com/en-us/azure/cosmos-db/sql-api-dotnet-v3sdk-samples) for direct links to specific examples in the GitHub repository.
+- Kho lưu trữ GitHub [azure-cosmos-dotnet-v3](https://github.com/Azure/azure-cosmos-dotnet-v3/tree/master/Microsoft.Azure.Cosmos.Samples/Usage) bao gồm các giải pháp mẫu .NET mới nhất để thực hiện các thao tác CRUD và các thao tác phổ biến khác trên các tài nguyên Azure Cosmos DB.
+- Truy cập bài viết này [Ví dụ về SDK Azure Cosmos DB.NET V3 (Microsoft.Azure.Cosmos) cho API SQL](https://learn.microsoft.com/en-us/azure/cosmos-db/sql-api-dotnet-v3sdk-samples) để có các liên kết trực tiếp đến các ví dụ cụ thể trong kho lưu trữ GitHub.
 
-### Create stored procedures
+### Tạo các thủ tục được lưu trữ
 
-Azure Cosmos DB provides language-integrated, transactional execution of JavaScript that lets you write **stored procedures**, triggers, and **user-defined functions (UDFs)**. To call a stored procedure, trigger, or user-defined function, you need to register it. For more information, see [How to work with stored procedures, triggers, user-defined functions in Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs).
+Azure Cosmos DB cung cấp việc thực thi giao dịch tích hợp ngôn ngữ của JavaScript cho phép bạn viết **các thủ tục được lưu trữ**, các trình kích hoạt và **các hàm do người dùng định nghĩa (UDF)**. Để gọi một thủ tục được lưu trữ, trình kích hoạt hoặc hàm do người dùng định nghĩa, bạn cần phải đăng ký nó. Để biết thêm thông tin, hãy xem [Cách làm việc với các thủ tục được lưu trữ, các trình kích hoạt, các hàm do người dùng định nghĩa trong Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs).
 
-:information_source: This unit focuses on stored procedures, the following unit covers triggers and user-defined functions.
+:information_source: Đơn vị này tập trung vào các thủ tục được lưu trữ, đơn vị sau sẽ bao gồm các trình kích hoạt và các hàm do người dùng định nghĩa.
 
-#### Writing stored procedures
+#### Viết các thủ tục được lưu trữ
 
-Stored procedures can create, update, read, query, and delete items inside an Azure Cosmos container. Stored procedures are registered per collection, and can operate on any document or an attachment present in that collection.
+Các thủ tục được lưu trữ có thể tạo, cập nhật, đọc, truy vấn và xóa các mục bên trong một container Azure Cosmos. Các thủ tục được lưu trữ được đăng ký cho mỗi bộ sưu tập, và có thể hoạt động trên bất kỳ tài liệu hoặc một tệp đính kèm nào có trong bộ sưu tập đó.
 
-Here's a simple stored procedure that returns a "Hello World" response.
+Đây là một thủ tục được lưu trữ đơn giản trả về một phản hồi "Hello World".
 
 ```js
 var helloWorldStoredProc = {
@@ -355,15 +355,15 @@ var helloWorldStoredProc = {
 };
 ```
 
-The context object provides access to all operations that can be performed in Azure Cosmos DB, and access to the request and response objects. In this case, you use the response object to set the body of the response to be sent back to the client.
+Đối tượng ngữ cảnh cung cấp quyền truy cập vào tất cả các hoạt động có thể được thực hiện trong Azure Cosmos DB, và quyền truy cập vào các đối tượng yêu cầu và phản hồi. Trong trường hợp này, bạn sử dụng đối tượng phản hồi để đặt phần thân của phản hồi sẽ được gửi lại cho máy khách.
 
-#### Create an item using stored procedure
+#### Tạo một mục bằng cách sử dụng thủ tục được lưu trữ
 
-When you create an item by using a stored procedure, the item is inserted into the Azure Cosmos DB container and an ID for the newly created item is returned. Creating an item is an asynchronous operation and depends on the JavaScript callback functions. The callback function has two parameters: one for the error object in case the operation fails, and another for a return value, in this case, the created object. Inside the callback, you can either handle the exception or throw an error. If a callback isn't provided and there's an error, the Azure Cosmos DB runtime throws an error.
+Khi bạn tạo một mục bằng cách sử dụng một thủ tục được lưu trữ, mục đó được chèn vào container Azure Cosmos DB và một ID cho mục mới được tạo sẽ được trả về. Việc tạo một mục là một hoạt động không đồng bộ và phụ thuộc vào các hàm gọi lại JavaScript. Hàm gọi lại có hai tham số: một cho đối tượng lỗi trong trường hợp hoạt động không thành công, và một tham số khác cho một giá trị trả về, trong trường hợp này, là đối tượng đã tạo. Bên trong hàm gọi lại, bạn có thể xử lý ngoại lệ hoặc ném ra một lỗi. Nếu không có hàm gọi lại nào được cung cấp và có lỗi, thời gian chạy Azure Cosmos DB sẽ ném ra một lỗi.
 
-The stored procedure also includes a parameter to set the description as a boolean value. When the parameter is set to true and the description is missing, the stored procedure throws an exception. Otherwise, the rest of the stored procedure continues to run.
+Thủ tục được lưu trữ cũng bao gồm một tham số để đặt mô tả dưới dạng một giá trị boolean. Khi tham số được đặt thành true và mô tả bị thiếu, thủ tục được lưu trữ sẽ ném ra một ngoại lệ. Nếu không, phần còn lại của thủ tục được lưu trữ sẽ tiếp tục chạy.
 
-This stored procedure takes as input `documentToCreate`, the body of a document to be created in the current collection. All such operations are asynchronous and depend on JavaScript function callbacks.
+Thủ tục được lưu trữ này nhận đầu vào là `documentToCreate`, phần thân của một tài liệu sẽ được tạo trong bộ sưu tập hiện tại. Tất cả các hoạt động như vậy đều không đồng bộ và phụ thuộc vào các lệnh gọi lại hàm JavaScript.
 
 ```js
 var createDocumentStoredProc = {
@@ -384,9 +384,9 @@ var createDocumentStoredProc = {
 };
 ```
 
-#### Arrays as input parameters for stored procedures
+#### Các mảng làm tham số đầu vào cho các thủ tục được lưu trữ
 
-When defining a stored procedure in the Azure portal, input parameters are always sent as a string to the stored procedure. Even if you pass an array of strings as an input, the array is converted to string and sent to the stored procedure. To work around this, you can define a function within your stored procedure to parse the string as an array. The following code shows how to parse a string input parameter as an array:
+Khi định nghĩa một thủ tục được lưu trữ trong cổng thông tin Azure, các tham số đầu vào luôn được gửi dưới dạng một chuỗi đến thủ tục được lưu trữ. Ngay cả khi bạn chuyển một mảng các chuỗi làm đầu vào, mảng đó được chuyển đổi thành chuỗi và được gửi đến thủ tục được lưu trữ. Để giải quyết vấn đề này, bạn có thể định nghĩa một hàm trong thủ tục được lưu trữ của mình để phân tích cú pháp chuỗi dưới dạng một mảng. Đoạn mã sau đây cho thấy cách phân tích cú pháp một tham số đầu vào chuỗi dưới dạng một mảng:
 
 ```js
 function sample(arr) {
@@ -399,25 +399,25 @@ function sample(arr) {
 }
 ```
 
-#### Bounded execution
+#### Thực thi có giới hạn
 
-All Azure Cosmos DB operations must complete within a limited amount of time. Stored procedures have a limited amount of time to run on the server. All collection functions return a Boolean value that represents whether that operation completes or not.
+Tất cả các hoạt động của Azure Cosmos DB phải hoàn thành trong một khoảng thời gian giới hạn. Các thủ tục được lưu trữ có một khoảng thời gian giới hạn để chạy trên máy chủ. Tất cả các hàm của bộ sưu tập trả về một giá trị Boolean đại diện cho việc hoạt động đó có hoàn thành hay không.
 
-#### Transactions within stored procedures
+#### Các giao dịch trong các thủ tục được lưu trữ
 
-You can implement transactions on items within a container by using a stored procedure. JavaScript functions can implement a continuation-based model to batch or resume execution. The continuation value can be any value of your choice and your applications can then use this value to resume a transaction from a new starting point. The diagram below depicts how the transaction continuation model can be used to repeat a server-side function until the function finishes its entire processing workload.
+Bạn có thể triển khai các giao dịch trên các mục trong một container bằng cách sử dụng một thủ tục được lưu trữ. Các hàm JavaScript có thể triển khai một mô hình dựa trên sự tiếp nối để xử lý hàng loạt hoặc tiếp tục thực thi. Giá trị tiếp nối có thể là bất kỳ giá trị nào bạn chọn và các ứng dụng của bạn sau đó có thể sử dụng giá trị này để tiếp tục một giao dịch từ một điểm bắt đầu mới. Sơ đồ dưới đây mô tả cách mô hình tiếp nối giao dịch có thể được sử dụng để lặp lại một hàm phía máy chủ cho đến khi hàm đó hoàn thành toàn bộ khối lượng công việc xử lý của mình.
 
 ![This diagram depicts how the transaction continuation model can be used to repeat a server-side function until the function finishes its entire processing workload.](https://learn.microsoft.com/en-us/training/wwl-azure/work-with-cosmos-db/media/transaction-continuation-model.png)
 
-### Create triggers and user-defined functions
+### Tạo các trình kích hoạt và các hàm do người dùng định nghĩa
 
-Azure Cosmos DB supports pretriggers and post-triggers. Pretriggers are executed before modifying a database item and post-triggers are executed after modifying a database item. Triggers aren't automatically executed. They must be specified for each database operation where you want them to execute. After you define a trigger, you should register it by using the Azure Cosmos DB SDKs.
+Azure Cosmos DB hỗ trợ các trình kích hoạt trước và sau. Các trình kích hoạt trước được thực thi trước khi sửa đổi một mục cơ sở dữ liệu và các trình kích hoạt sau được thực thi sau khi sửa đổi một mục cơ sở dữ liệu. Các trình kích hoạt không được thực thi tự động. Chúng phải được chỉ định cho mỗi hoạt động cơ sở dữ liệu mà bạn muốn chúng thực thi. Sau khi bạn định nghĩa một trình kích hoạt, bạn nên đăng ký nó bằng cách sử dụng các SDK của Azure Cosmos DB.
 
-For examples of how to register and call a trigger, see [pretriggers](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#pre-triggers) and [post-triggers](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#post-triggers).
+Để biết các ví dụ về cách đăng ký và gọi một trình kích hoạt, hãy xem [trình kích hoạt trước](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#pre-triggers) và [trình kích hoạt sau](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#post-triggers).
 
-#### Pretriggers
+#### Các trình kích hoạt trước
 
-The following example shows how a pretrigger is used to validate the properties of an Azure Cosmos item that is being created. It adds a timestamp property to a newly added item if it doesn't contain one.
+Ví dụ sau đây cho thấy cách một trình kích hoạt trước được sử dụng để xác thực các thuộc tính của một mục Azure Cosmos đang được tạo. Nó thêm một thuộc tính dấu thời gian vào một mục mới được thêm nếu nó không chứa một thuộc tính.
 
 ```js
 function validateToDoItemTimestamp() {
@@ -438,15 +438,15 @@ function validateToDoItemTimestamp() {
 }
 ```
 
-Pretriggers can't have any input parameters. The request object in the trigger is used to manipulate the request message associated with the operation. In the previous example, the pretrigger is run when creating an Azure Cosmos item and the request message body contains the item to be created in JSON format.
+Các trình kích hoạt trước không thể có bất kỳ tham số đầu vào nào. Đối tượng yêu cầu trong trình kích hoạt được sử dụng để thao tác thông điệp yêu cầu được liên kết với hoạt động. Trong ví dụ trước, trình kích hoạt trước được chạy khi tạo một mục Azure Cosmos và phần thân thông điệp yêu cầu chứa mục sẽ được tạo ở định dạng JSON.
 
-When triggers are registered, you can specify the operations that it can run with. This trigger should be created with a `TriggerOperation` value of `TriggerOperation.Create`, using the trigger in a replace operation isn't permitted.
+Khi các trình kích hoạt được đăng ký, bạn có thể chỉ định các hoạt động mà nó có thể chạy. Trình kích hoạt này nên được tạo với một giá trị `TriggerOperation` là `TriggerOperation.Create`, việc sử dụng trình kích hoạt trong một hoạt động thay thế là không được phép.
 
-For examples of how to register and call a pretrigger, visit the [pretriggers](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#pre-triggers) article.
+Để biết các ví dụ về cách đăng ký và gọi một trình kích hoạt trước, hãy truy cập bài viết [trình kích hoạt trước](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/how-to-use-stored-procedures-triggers-udfs#pre-triggers).
 
-#### Post-triggers
+#### Các trình kích hoạt sau
 
-The following example shows a post-trigger. This trigger queries for the metadata item and updates it with details about the newly created item.
+Ví dụ sau đây cho thấy một trình kích hoạt sau. Trình kích hoạt này truy vấn mục siêu dữ liệu và cập nhật nó với các chi tiết về mục mới được tạo.
 
 ```js
 function updateMetadata() {
@@ -488,11 +488,11 @@ function updateMetadata() {
 }
 ```
 
-One thing that is important to note is the transactional execution of triggers in Azure Cosmos DB. The post-trigger runs as part of the same transaction for the underlying item itself. An exception during the post-trigger execution fails the whole transaction. Anything committed is rolled back and an exception returned.
+Một điều quan trọng cần lưu ý là việc thực thi giao dịch của các trình kích hoạt trong Azure Cosmos DB. Trình kích hoạt sau chạy như một phần của cùng một giao dịch cho chính mục cơ bản. Một ngoại lệ trong quá trình thực thi trình kích hoạt sau sẽ làm hỏng toàn bộ giao dịch. Mọi thứ đã cam kết sẽ được khôi phục và một ngoại lệ sẽ được trả về.
 
-#### User-defined functions
+#### Các hàm do người dùng định nghĩa
 
-The following sample creates a UDF to calculate income tax for various income brackets. This user-defined function would then be used inside a query. For the purposes of this example assume there's a container called "Incomes" with properties as follows:
+Mẫu sau đây tạo một UDF để tính thuế thu nhập cho các mức thu nhập khác nhau. Hàm do người dùng định nghĩa này sau đó sẽ được sử dụng bên trong một truy vấn. Vì mục đích của ví dụ này, giả sử có một container có tên là "Incomes" với các thuộc tính như sau:
 
 ```js
 {
@@ -502,7 +502,7 @@ The following sample creates a UDF to calculate income tax for various income br
 }
 ```
 
-The following code sample is a function definition to calculate income tax for various income brackets:
+Mẫu mã sau đây là một định nghĩa hàm để tính thuế thu nhập cho các mức thu nhập khác nhau:
 
 ```js
 function tax(income) {
@@ -514,53 +514,53 @@ function tax(income) {
 }
 ```
 
-### Explore change feed in Azure Cosmos DB
+### Khám phá nguồn cấp dữ liệu thay đổi trong Azure Cosmos DB
 
-Change feed in Azure Cosmos DB is a persistent record of changes to a container in the order they occur. Change feed support in Azure Cosmos DB works by listening to an Azure Cosmos DB container for any changes. It then outputs the sorted list of documents that were changed in the order in which they were modified. The persisted changes can be processed asynchronously and incrementally, and the output can be distributed across one or more consumers for parallel processing.
+Nguồn cấp dữ liệu thay đổi trong Azure Cosmos DB là một bản ghi liên tục các thay đổi đối với một container theo thứ tự chúng xảy ra. Hỗ trợ nguồn cấp dữ liệu thay đổi trong Azure Cosmos DB hoạt động bằng cách lắng nghe một container Azure Cosmos DB cho bất kỳ thay đổi nào. Sau đó, nó xuất ra danh sách được sắp xếp của các tài liệu đã được thay đổi theo thứ tự chúng được sửa đổi. Các thay đổi được duy trì có thể được xử lý không đồng bộ và tăng dần, và đầu ra có thể được phân phối trên một hoặc nhiều người tiêu dùng để xử lý song song.
 
-#### Change feed and different operations
+#### Nguồn cấp dữ liệu thay đổi và các hoạt động khác nhau
 
-Today, you see all inserts and updates in the change feed. You can't filter the change feed for a specific type of operation. Currently change feed doesn't log delete operations. As a workaround, you can add a soft marker on the items that are being deleted. For example, you can add an attribute in the item called "deleted," set its value to "true," and then set a time-to-live (TTL) value on the item. Setting the TTL ensures that the item is automatically deleted.
+Hôm nay, bạn thấy tất cả các lần chèn và cập nhật trong nguồn cấp dữ liệu thay đổi. Bạn không thể lọc nguồn cấp dữ liệu thay đổi cho một loại hoạt động cụ thể. Hiện tại, nguồn cấp dữ liệu thay đổi không ghi lại các hoạt động xóa. Để giải quyết vấn đề này, bạn có thể thêm một điểm đánh dấu mềm trên các mục đang bị xóa. Ví dụ, bạn có thể thêm một thuộc tính trong mục có tên là "deleted," đặt giá trị của nó thành "true," và sau đó đặt một giá trị thời gian tồn tại (TTL) trên mục đó. Việc đặt TTL đảm bảo rằng mục đó được tự động xóa.
 
-#### Reading Azure Cosmos DB change feed
+#### Đọc nguồn cấp dữ liệu thay đổi Azure Cosmos DB
 
-You can work with the Azure Cosmos DB change feed using either a push model or a pull model. With a push model, the change feed processor pushes work to a client that has business logic for processing this work. However, the complexity in checking for work and storing state for the last processed work is handled within the change feed processor.
+Bạn có thể làm việc với nguồn cấp dữ liệu thay đổi Azure Cosmos DB bằng cách sử dụng mô hình đẩy hoặc mô hình kéo. Với mô hình đẩy, bộ xử lý nguồn cấp dữ liệu thay đổi đẩy công việc đến một máy khách có logic nghiệp vụ để xử lý công việc này. Tuy nhiên, sự phức tạp trong việc kiểm tra công việc và lưu trữ trạng thái cho công việc được xử lý lần cuối được xử lý trong bộ xử lý nguồn cấp dữ liệu thay đổi.
 
-With a pull model, the client has to pull the work from the server. In this case, the client has business logic for processing work and also stores state for the last processed work. The client handles load balancing across multiple clients processing work in parallel, and handling errors.
+Với mô hình kéo, máy khách phải kéo công việc từ máy chủ. Trong trường hợp này, máy khách có logic nghiệp vụ để xử lý công việc và cũng lưu trữ trạng thái cho công việc được xử lý lần cuối. Máy khách xử lý việc cân bằng tải trên nhiều máy khách xử lý công việc song song và xử lý các lỗi.
 
-:information_source: It is recommended to use the push model because you won't need to worry about polling the change feed for future changes, storing state for the last processed change, and other benefits.
+:information_source: Nên sử dụng mô hình đẩy vì bạn sẽ không cần phải lo lắng về việc thăm dò nguồn cấp dữ liệu thay đổi cho các thay đổi trong tương lai, lưu trữ trạng thái cho thay đổi được xử lý lần cuối và các lợi ích khác.
 
-Most scenarios that use the Azure Cosmos DB change feed use one of the push model options. However, there are some scenarios where you might want the extra low level control of the pull model. The extra low-level control includes:
+Hầu hết các kịch bản sử dụng nguồn cấp dữ liệu thay đổi Azure Cosmos DB đều sử dụng một trong các tùy chọn mô hình đẩy. Tuy nhiên, có một số kịch bản mà bạn có thể muốn có thêm quyền kiểm soát cấp thấp của mô hình kéo. Quyền kiểm soát cấp thấp bổ sung bao gồm:
 
-- Reading changes from a particular partition key
-- Controlling the pace at which your client receives changes for processing
-- Doing a one-time read of the existing data in the change feed (for example, to do a data migration)
+- Đọc các thay đổi từ một khóa phân vùng cụ thể
+- Kiểm soát tốc độ mà máy khách của bạn nhận được các thay đổi để xử lý
+- Thực hiện một lần đọc duy nhất dữ liệu hiện có trong nguồn cấp dữ liệu thay đổi (ví dụ, để thực hiện di chuyển dữ liệu)
 
-#### Reading change feed with a push model
+#### Đọc nguồn cấp dữ liệu thay đổi bằng mô hình đẩy
 
-There are two ways you can read from the change feed with a push model: Azure Functions Azure Cosmos DB triggers, and the change feed processor library. Azure Functions uses the change feed processor behind the scenes, so these are both similar ways to read the change feed. Think of Azure Functions as simply a hosting platform for the change feed processor, not an entirely different way of reading the change feed. Azure Functions uses the change feed processor behind the scenes. It automatically parallelizes change processing across your container's partitions.
+Có hai cách bạn có thể đọc từ nguồn cấp dữ liệu thay đổi bằng mô hình đẩy: trình kích hoạt Azure Functions Azure Cosmos DB và thư viện bộ xử lý nguồn cấp dữ liệu thay đổi. Azure Functions sử dụng bộ xử lý nguồn cấp dữ liệu thay đổi ở hậu trường, vì vậy đây là hai cách tương tự để đọc nguồn cấp dữ liệu thay đổi. Hãy coi Azure Functions đơn giản là một nền tảng lưu trữ cho bộ xử lý nguồn cấp dữ liệu thay đổi, không phải là một cách hoàn toàn khác để đọc nguồn cấp dữ liệu thay đổi. Azure Functions sử dụng bộ xử lý nguồn cấp dữ liệu thay đổi ở hậu trường. Nó tự động song song hóa việc xử lý thay đổi trên các phân vùng của container của bạn.
 
 ##### Azure Functions
 
-You can create small reactive Azure Functions that are automatically triggered on each new event in your Azure Cosmos DB container's change feed. With the [Azure Functions trigger for Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-cosmosdb-v2-trigger), you can use the Change Feed Processor's scaling and reliable event detection functionality without the need to maintain any worker infrastructure.
+Bạn có thể tạo các Azure Functions phản ứng nhỏ được kích hoạt tự động trên mỗi sự kiện mới trong nguồn cấp dữ liệu thay đổi của container Azure Cosmos DB của bạn. Với [trình kích hoạt Azure Functions cho Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-cosmosdb-v2-trigger), bạn có thể sử dụng chức năng mở rộng quy mô và phát hiện sự kiện đáng tin cậy của Bộ xử lý nguồn cấp dữ liệu thay đổi mà không cần phải duy trì bất kỳ cơ sở hạ tầng nhân viên nào.
 
 ![Diagram showing the change feed triggering Azure Functions for processing.](https://learn.microsoft.com/en-us/training/wwl-azure/work-with-cosmos-db/media/functions-change-feed.png)
 
-##### Change feed processor
+##### Bộ xử lý nguồn cấp dữ liệu thay đổi
 
-The change feed processor is part of the Azure Cosmos DB [.NET V3](https://github.com/Azure/azure-cosmos-dotnet-v3) and [Java V4](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/cosmos/azure-cosmos) SDKs. It simplifies the process of reading the change feed and distributes the event processing across multiple consumers effectively.
+Bộ xử lý nguồn cấp dữ liệu thay đổi là một phần của Azure Cosmos DB [.NET V3](https://github.com/Azure/azure-cosmos-dotnet-v3) và [Java V4](https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/cosmos/azure-cosmos) SDK. Nó đơn giản hóa quá trình đọc nguồn cấp dữ liệu thay đổi và phân phối việc xử lý sự kiện trên nhiều người tiêu dùng một cách hiệu quả.
 
-There are four main components of implementing the change feed processor:
+Có bốn thành phần chính của việc triển khai bộ xử lý nguồn cấp dữ liệu thay đổi:
 
-1. **The monitored container**: The monitored container has the data from which the change feed is generated. Any inserts and updates to the monitored container are reflected in the change feed of the container.
+1. **Container được giám sát**: Container được giám sát có dữ liệu từ đó nguồn cấp dữ liệu thay đổi được tạo. Mọi lần chèn và cập nhật vào container được giám sát đều được phản ánh trong nguồn cấp dữ liệu thay đổi của container.
 
-1. **The lease container**: The lease container acts as a state storage and coordinates processing the change feed across multiple workers. The lease container can be stored in the same account as the monitored container or in a separate account.
+1. **Container cho thuê**: Container cho thuê hoạt động như một kho lưu trữ trạng thái và điều phối việc xử lý nguồn cấp dữ liệu thay đổi trên nhiều nhân viên. Container cho thuê có thể được lưu trữ trong cùng một tài khoản với container được giám sát hoặc trong một tài khoản riêng biệt.
 
-1. **The compute instance**: A compute instance hosts the change feed processor to listen for changes. Depending on the platform, it might represented by a VM, a kubernetes pod, an Azure App Service instance, an actual physical machine. It has a unique identifier referenced as the instance name throughout this article.
+1. **Phiên bản tính toán**: Một phiên bản tính toán lưu trữ bộ xử lý nguồn cấp dữ liệu thay đổi để lắng nghe các thay đổi. Tùy thuộc vào nền tảng, nó có thể được đại diện bởi một máy ảo, một pod kubernetes, một phiên bản Azure App Service, một máy vật lý thực tế. Nó có một định danh duy nhất được tham chiếu là tên phiên bản trong suốt bài viết này.
 
-1. **The delegate**: The delegate is the code that defines what you, the developer, want to do with each batch of changes that the change feed processor reads.
+1. **Đại biểu**: Đại biểu là mã xác định những gì bạn, nhà phát triển, muốn làm với mỗi lô thay đổi mà bộ xử lý nguồn cấp dữ liệu thay đổi đọc được.
 
-When implementing the change feed processor the point of entry is always the monitored container, from a `Container` instance you call `GetChangeFeedProcessorBuilder`:
+Khi triển khai bộ xử lý nguồn cấp dữ liệu thay đổi, điểm vào luôn là container được giám sát, từ một phiên bản `Container`, bạn gọi `GetChangeFeedProcessorBuilder`:
 
 ```csharp
 /// <summary>
@@ -588,7 +588,7 @@ private static async Task<ChangeFeedProcessor> StartChangeFeedProcessorAsync(
 }
 ```
 
-Where the first parameter is a distinct name that describes the goal of this processor and the second name is the delegate implementation that handles changes. Following is an example of a delegate:
+Trong đó tham số đầu tiên là một tên riêng biệt mô tả mục tiêu của bộ xử lý này và tên thứ hai là việc triển khai đại biểu xử lý các thay đổi. Sau đây là một ví dụ về một đại biểu:
 
 ```csharp
 /// <summary>
@@ -621,13 +621,13 @@ static async Task HandleChangesAsync(
 }
 ```
 
-Afterwards, you define the compute instance name or unique identifier with `WithInstanceName`, this should be unique and different in each compute instance you're deploying, and finally, which is the container to maintain the lease state with `WithLeaseContainer`.
+Sau đó, bạn xác định tên phiên bản tính toán hoặc định danh duy nhất bằng `WithInstanceName`, tên này phải là duy nhất và khác nhau trong mỗi phiên bản tính toán bạn đang triển khai, và cuối cùng, là container để duy trì trạng thái thuê bằng `WithLeaseContainer`.
 
-Calling `Build` gives you the processor instance that you can start by calling `StartAsync`.
+Việc gọi `Build` cung cấp cho bạn phiên bản bộ xử lý mà bạn có thể bắt đầu bằng cách gọi `StartAsync`.
 
-The normal life cycle of a host instance is:
+Vòng đời bình thường của một phiên bản máy chủ là:
 
-1. Read the change feed.
-1. If there are no changes, sleep for a predefined amount of time (customizable with `WithPollInterval` in the `Builder`) and go to #1.
-1. If there are changes, send them to the delegate.
-1. When the delegate finishes processing the changes successfully, update the lease store with the latest processed point in time and go to #1.
+1. Đọc nguồn cấp dữ liệu thay đổi.
+1. Nếu không có thay đổi, hãy ngủ trong một khoảng thời gian được xác định trước (có thể tùy chỉnh bằng `WithPollInterval` trong `Builder`) và chuyển đến bước 1.
+1. Nếu có thay đổi, hãy gửi chúng cho đại biểu.
+1. Khi đại biểu hoàn tất việc xử lý các thay đổi thành công, hãy cập nhật kho cho thuê với thời điểm được xử lý mới nhất và chuyển đến bước 1.

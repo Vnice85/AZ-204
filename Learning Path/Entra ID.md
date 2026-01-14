@@ -1,141 +1,141 @@
-# Authentication and authorization
+# Xác thực và ủy quyền
 
-## Explore Microsoft identity platform
+## Khám phá nền tảng định danh của Microsoft
 
-The Microsoft identity platform for developers is a set of tools that includes authentication service, open-source libraries, and application management tools.
+Nền tảng định danh của Microsoft dành cho nhà phát triển là một bộ công cụ bao gồm dịch vụ xác thực, các thư viện mã nguồn mở và các công cụ quản lý ứng dụng.
 
-### Explore the Microsoft identity platform
+### Khám phá nền tảng định danh của Microsoft
 
-The Microsoft identity platform helps you build applications your users and customers can sign in to using their Microsoft identities or social accounts, and provide authorized access to your own APIs or Microsoft APIs like Microsoft Graph.
+Nền tảng định danh của Microsoft giúp bạn xây dựng các ứng dụng mà người dùng và khách hàng của bạn có thể đăng nhập bằng cách sử dụng danh tính Microsoft hoặc tài khoản xã hội của họ, và cung cấp quyền truy cập được ủy quyền vào các API của riêng bạn hoặc các API của Microsoft như Microsoft Graph.
 
-There are several components that make up the Microsoft identity platform:
+Có một số thành phần tạo nên nền tảng định danh của Microsoft:
 
-- **OAuth 2.0 and OpenID Connect standard-compliant authentication service** enabling developers to authenticate several identity types, including:
+- **Dịch vụ xác thực tuân thủ tiêu chuẩn OAuth 2.0 và OpenID Connect** cho phép các nhà phát triển xác thực một số loại danh tính, bao gồm:
 
-  - Work or school accounts, provisioned through Microsoft Entra ID
-  - Personal Microsoft account, like Skype, Xbox, and Outlook.com
-  - Social or local accounts, by using Azure Active Directory B2C
-  - Social or local customer accounts, by using Microsoft Entra External ID
+  - Tài khoản công việc hoặc trường học, được cung cấp thông qua Microsoft Entra ID
+  - Tài khoản Microsoft cá nhân, như Skype, Xbox và Outlook.com
+  - Tài khoản xã hội hoặc cục bộ, bằng cách sử dụng Azure Active Directory B2C
+  - Tài khoản khách hàng xã hội hoặc cục bộ, bằng cách sử dụng Microsoft Entra External ID
 
-- **Open-source libraries**: Microsoft Authentication Libraries (MSAL) and support for other standards-compliant libraries
+- **Các thư viện mã nguồn mở**: Microsoft Authentication Libraries (MSAL) và hỗ trợ cho các thư viện tuân thủ tiêu chuẩn khác
 
-- **Microsoft identity platform endpoint**: Works with the Microsoft Authentication Libraries (MSAL) or any other standards-compliant library. It implements human readable scopes, in accordance with industry standards.
+- **Điểm cuối nền tảng định danh của Microsoft**: Hoạt động với Microsoft Authentication Libraries (MSAL) hoặc bất kỳ thư viện tuân thủ tiêu chuẩn nào khác. Nó triển khai các phạm vi dễ đọc, phù hợp với các tiêu chuẩn ngành.
 
-- **Application management portal**: A registration and configuration experience in the Azure portal, along with the other Azure management capabilities.
+- **Cổng quản lý ứng dụng**: Trải nghiệm đăng ký và cấu hình trong cổng thông tin Azure, cùng với các khả năng quản lý Azure khác.
 
-- **Application configuration API and PowerShell**: Programmatic configuration of your applications through the Microsoft Graph API and PowerShell so you can automate your DevOps tasks.
+- **API cấu hình ứng dụng và PowerShell**: Cấu hình ứng dụng của bạn theo chương trình thông qua Microsoft Graph API và PowerShell để bạn có thể tự động hóa các tác vụ DevOps của mình.
 
-For developers, the Microsoft identity platform offers integration of modern innovations in the identity and security space like passwordless authentication, step-up authentication, and Conditional Access. You don’t need to implement such functionality yourself: applications integrated with the Microsoft identity platform natively take advantage of such innovations.
+Đối với các nhà phát triển, nền tảng định danh của Microsoft cung cấp tích hợp các đổi mới hiện đại trong không gian định danh và bảo mật như xác thực không mật khẩu, xác thực nâng cao và Truy cập có điều kiện. Bạn không cần tự triển khai chức năng như vậy: các ứng dụng tích hợp với nền tảng định danh của Microsoft tận dụng tự nhiên các đổi mới như vậy.
 
-### Explore service principals
+### Khám phá các hiệu trưởng dịch vụ
 
-To delegate Identity and Access Management functions to Microsoft Entra ID, an application must be registered with a Microsoft Entra tenant. When you register your application with Microsoft Entra ID, you're creating an identity configuration for your application that allows it to integrate with Microsoft Entra ID. When you register an app in the Azure portal, you choose whether it is:
+Để ủy quyền các chức năng Quản lý danh tính và Truy cập cho Microsoft Entra ID, một ứng dụng phải được đăng ký với một đối tượng thuê Microsoft Entra. Khi bạn đăng ký ứng dụng của mình với Microsoft Entra ID, bạn đang tạo một cấu hình định danh cho ứng dụng của mình cho phép nó tích hợp với Microsoft Entra ID. Khi bạn đăng ký một ứng dụng trong cổng thông tin Azure, bạn chọn xem nó là:
 
-- **Single tenant**: only accessible in your tenant
-- **Multi-tenant**: accessible in other tenants
+- **Đơn đối tượng thuê**: chỉ có thể truy cập trong đối tượng thuê của bạn
+- **Đa đối tượng thuê**: có thể truy cập trong các đối tượng thuê khác
 
-If you register an application in the portal, an application object (the globally unique instance of the app) and a service principal object are automatically created in your home tenant. You also have a globally unique ID for your app (the app or client ID). In the portal, you can then add secrets or certificates and scopes to make your app work, customize the branding of your app in the sign-in dialog, and more.
+Nếu bạn đăng ký một ứng dụng trong cổng thông tin, một đối tượng ứng dụng (thể hiện duy nhất trên toàn cầu của ứng dụng) và một đối tượng hiệu trưởng dịch vụ sẽ tự động được tạo trong đối tượng thuê gốc của bạn. Bạn cũng có một ID duy nhất trên toàn cầu cho ứng dụng của mình (ID ứng dụng hoặc máy khách). Trong cổng thông tin, bạn sau đó có thể thêm bí mật hoặc chứng chỉ và phạm vi để làm cho ứng dụng của bạn hoạt động, tùy chỉnh thương hiệu của ứng dụng trong hộp thoại đăng nhập, và nhiều hơn nữa.
 
-:information_source: You can also create service principal objects in a tenant using Azure PowerShell, Azure CLI, Microsoft Graph, and other tools.
+:information_source: Bạn cũng có thể tạo các đối tượng hiệu trưởng dịch vụ trong một đối tượng thuê bằng cách sử dụng Azure PowerShell, Azure CLI, Microsoft Graph và các công cụ khác.
 
-#### Application object
+#### Đối tượng ứng dụng
 
-A Microsoft Entra application is scoped to its one and only application object. The application object resides in the Microsoft Entra tenant where the application was registered (known as the application's "home" tenant). An application object is used as a template or blueprint to create one or more service principal objects. A service principal is created in every tenant where the application is used. Similar to a class in object-oriented programming, the application object has some static properties that are applied to all the created service principals (or application instances).
+Một ứng dụng Microsoft Entra được giới hạn trong đối tượng ứng dụng duy nhất của nó. Đối tượng ứng dụng nằm trong đối tượng thuê Microsoft Entra nơi ứng dụng được đăng ký (được gọi là đối tượng thuê "gốc" của ứng dụng). Một đối tượng ứng dụng được sử dụng làm mẫu hoặc bản thiết kế để tạo một hoặc nhiều đối tượng hiệu trưởng dịch vụ. Một hiệu trưởng dịch vụ được tạo trong mọi đối tượng thuê nơi ứng dụng được sử dụng. Tương tự như một lớp trong lập trình hướng đối tượng, đối tượng ứng dụng có một số thuộc tính tĩnh được áp dụng cho tất cả các hiệu trưởng dịch vụ (hoặc phiên bản ứng dụng) được tạo.
 
-The application object describes three aspects of an application:
+Đối tượng ứng dụng mô tả ba khía cạnh của một ứng dụng:
 
-- How the service can issue tokens in order to access the application.
-- Resources that the application might need to access.
-- The actions that the application can take.
+- Cách dịch vụ có thể cấp mã thông báo để truy cập ứng dụng.
+- Các tài nguyên mà ứng dụng có thể cần truy cập.
+- Các hành động mà ứng dụng có thể thực hiện.
 
-The Microsoft Graph [Application entity](https://learn.microsoft.com/en-us/graph/api/resources/application) defines the schema for an application object's properties.
+[Thực thể ứng dụng](https://learn.microsoft.com/en-us/graph/api/resources/application) của Microsoft Graph định nghĩa lược đồ cho các thuộc tính của đối tượng ứng dụng.
 
-#### Service principal object
+#### Đối tượng hiệu trưởng dịch vụ
 
-To access resources secured by a Microsoft Entra tenant, the entity that is requesting access must be represented by a security principal. This is true for both users (user principal) and applications (service principal).
+Để truy cập các tài nguyên được bảo mật bởi một đối tượng thuê Microsoft Entra, thực thể yêu cầu quyền truy cập phải được đại diện bởi một hiệu trưởng bảo mật. Điều này đúng cho cả người dùng (hiệu trưởng người dùng) và ứng dụng (hiệu trưởng dịch vụ).
 
-The security principal defines the access policy and permissions for the user/application in the Microsoft Entra tenant. This enables core features such as authentication of the user/application during sign-in, and authorization during resource access.
+Hiệu trưởng bảo mật định nghĩa chính sách truy cập và quyền cho người dùng/ứng dụng trong đối tượng thuê Microsoft Entra. Điều này cho phép các tính năng cốt lõi như xác thực người dùng/ứng dụng trong quá trình đăng nhập, và ủy quyền trong quá trình truy cập tài nguyên.
 
-There are three types of service principal:
+Có ba loại hiệu trưởng dịch vụ:
 
-- **Application** - This type of service principal is the local representation, or application instance, of a global application object in a single tenant or directory. A service principal is created in each tenant where the application is used, and references the globally unique app object. The service principal object defines what the app can actually do in the specific tenant, who can access the app, and what resources the app can access.
-- **Managed identity** - This type of service principal is used to represent a [managed identity](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview). Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication. When a managed identity is enabled, a service principal representing that managed identity is created in your tenant. Service principals representing managed identities can be granted access and permissions, but can't be updated or modified directly.
-- **Legacy** - This type of service principal represents a legacy app, which is an app created before app registrations were introduced or an app created through legacy experiences. A legacy service principal can have:
-  - credentials
-  - service principal names
-  - reply URLs
-  - and other properties that an authorized user can edit, but doesn't have an associated app registration.
+- **Ứng dụng** - Loại hiệu trưởng dịch vụ này là đại diện cục bộ, hoặc phiên bản ứng dụng, của một đối tượng ứng dụng toàn cầu trong một đối tượng thuê hoặc thư mục duy nhất. Một hiệu trưởng dịch vụ được tạo trong mỗi đối tượng thuê nơi ứng dụng được sử dụng, và tham chiếu đến đối tượng ứng dụng duy nhất trên toàn cầu. Đối tượng hiệu trưởng dịch vụ định nghĩa những gì ứng dụng thực sự có thể làm trong đối tượng thuê cụ thể, ai có thể truy cập ứng dụng và ứng dụng có thể truy cập tài nguyên nào.
+- **Danh tính được quản lý** - Loại hiệu trưởng dịch vụ này được sử dụng để đại diện cho một [danh tính được quản lý](https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview). Danh tính được quản lý cung cấp một danh tính cho các ứng dụng để sử dụng khi kết nối với các tài nguyên hỗ trợ xác thực Microsoft Entra. Khi một danh tính được quản lý được bật, một hiệu trưởng dịch vụ đại diện cho danh tính được quản lý đó được tạo trong đối tượng thuê của bạn. Các hiệu trưởng dịch vụ đại diện cho danh tính được quản lý có thể được cấp quyền truy cập và quyền, nhưng không thể được cập nhật hoặc sửa đổi trực tiếp.
+- **Cũ** - Loại hiệu trưởng dịch vụ này đại diện cho một ứng dụng cũ, là một ứng dụng được tạo trước khi các đăng ký ứng dụng được giới thiệu hoặc một ứng dụng được tạo thông qua các trải nghiệm cũ. Một hiệu trưởng dịch vụ cũ có thể có:
+  - thông tin xác thực
+  - tên hiệu trưởng dịch vụ
+  - URL phản hồi
+  - và các thuộc tính khác mà một người dùng được ủy quyền có thể chỉnh sửa, nhưng không có đăng ký ứng dụng liên quan.
 
-#### Relationship between application objects and service principals
+#### Mối quan hệ giữa các đối tượng ứng dụng và các hiệu trưởng dịch vụ
 
-The application object is the _global_ representation of your application for use across all tenants, and the service principal is the _local_ representation for use in a specific tenant. The application object serves as the template from which common and default properties are _derived_ for use in creating corresponding service principal objects.
+Đối tượng ứng dụng là đại diện _toàn cầu_ của ứng dụng của bạn để sử dụng trên tất cả các đối tượng thuê, và hiệu trưởng dịch vụ là đại diện _cục bộ_ để sử dụng trong một đối tượng thuê cụ thể. Đối tượng ứng dụng đóng vai trò là mẫu từ đó các thuộc tính chung và mặc định được _xuất phát_ để sử dụng trong việc tạo các đối tượng hiệu trưởng dịch vụ tương ứng.
 
-An application object has:
+Một đối tượng ứng dụng có:
 
-- A one to one relationship with the software application, and
-- A one to many relationships with its corresponding service principal objects.
+- Mối quan hệ một-một với ứng dụng phần mềm, và
+- Mối quan hệ một-nhiều với các đối tượng hiệu trưởng dịch vụ tương ứng của nó.
 
-A service principal must be created in each tenant where the application is used to establish an identity for sign-in and/or access to resources being secured by the tenant. A single-tenant application has only one service principal (in its home tenant), created and consented for use during application registration. A multitenant application also has a service principal created in each tenant where a user from that tenant consented to its use.
+Một hiệu trưởng dịch vụ phải được tạo trong mỗi đối tượng thuê nơi ứng dụng được sử dụng để thiết lập một danh tính để đăng nhập và/hoặc truy cập vào các tài nguyên được bảo mật bởi đối tượng thuê. Một ứng dụng đơn đối tượng thuê chỉ có một hiệu trưởng dịch vụ (trong đối tượng thuê gốc của nó), được tạo và đồng ý sử dụng trong quá trình đăng ký ứng dụng. Một ứng dụng đa đối tượng thuê cũng có một hiệu trưởng dịch vụ được tạo trong mỗi đối tượng thuê nơi một người dùng từ đối tượng thuê đó đồng ý sử dụng nó.
 
-### Discover permissions and consent
+### Khám phá các quyền và sự đồng ý
 
-Applications that integrate with the Microsoft identity platform follow an authorization model that gives users and administrators control over how data can be accessed.
+Các ứng dụng tích hợp với nền tảng định danh của Microsoft tuân theo một mô hình ủy quyền cho phép người dùng và quản trị viên kiểm soát cách dữ liệu có thể được truy cập.
 
-The Microsoft identity platform implements the OAuth 2.0 authorization protocol. [OAuth 2.0](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-protocols) is a method through which a third-party app can access web-hosted resources on behalf of a user. Any web-hosted resource that integrates with the Microsoft identity platform has a resource identifier, or _application ID URI_.
+Nền tảng định danh của Microsoft triển khai giao thức ủy quyền OAuth 2.0. [OAuth 2.0](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-protocols) là một phương pháp thông qua đó một ứng dụng bên thứ ba có thể truy cập các tài nguyên được lưu trữ trên web thay mặt cho một người dùng. Bất kỳ tài nguyên được lưu trữ trên web nào tích hợp với nền tảng định danh của Microsoft đều có một định danh tài nguyên, hoặc _URI ID ứng dụng_.
 
-Here are some examples of Microsoft web-hosted resources:
+Dưới đây là một số ví dụ về các tài nguyên được lưu trữ trên web của Microsoft:
 
 - Microsoft Graph: <https://graph.microsoft.com>
 - Microsoft 365 Mail API: <https://outlook.office.com>
 - Azure Key Vault: <https://vault.azure.net>
 
-The same is true for any third-party resources that are integrated with the Microsoft identity platform. Any of these resources also can define a set of permissions that can be used to divide the functionality of that resource into smaller chunks. When a resource's functionality is chunked into small permission sets, third-party apps can be built to request only the permissions that they need to perform their function. Users and administrators can know what data the app can access.
+Điều tương tự cũng đúng đối với bất kỳ tài nguyên bên thứ ba nào được tích hợp với nền tảng định danh của Microsoft. Bất kỳ tài nguyên nào trong số này cũng có thể định nghĩa một tập hợp các quyền có thể được sử dụng để chia chức năng của tài nguyên đó thành các phần nhỏ hơn. Khi chức năng của tài nguyên được chia thành các tập hợp quyền nhỏ, các ứng dụng bên thứ ba có thể được xây dựng để chỉ yêu cầu các quyền mà chúng cần để thực hiện chức năng của mình. Người dùng và quản trị viên có thể biết ứng dụng có thể truy cập dữ liệu nào.
 
-In OAuth 2.0, these types of permission sets are called _scopes_. They're also often referred to as _permissions_. In the Microsoft identity platform, a permission is represented as a string value. An app requests the permissions it needs by specifying the permission in the `scope` query parameter. Identity platform supports several well-defined [OpenID Connect scopes](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#openid-connect-scopes) and resource-based permissions (each permission is indicated by appending the permission value to the resource's identifier or application ID URI). For example, the permission string `https://graph.microsoft.com/Calendars.Read` is used to request permission to read users calendars in Microsoft Graph.
+Trong OAuth 2.0, các loại tập hợp quyền này được gọi là _scopes_. Chúng cũng thường được gọi là _permissions_. Trong nền tảng định danh của Microsoft, một quyền được biểu diễn dưới dạng một giá trị chuỗi. Một ứng dụng yêu cầu các quyền mà nó cần bằng cách chỉ định quyền trong tham số truy vấn `scope`. Nền tảng định danh hỗ trợ một số [phạm vi OpenID Connect](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#openid-connect-scopes) được xác định rõ và các quyền dựa trên tài nguyên (mỗi quyền được chỉ ra bằng cách thêm giá trị quyền vào định danh tài nguyên hoặc URI ID ứng dụng). Ví dụ, chuỗi quyền `https://graph.microsoft.com/Calendars.Read` được sử dụng để yêu cầu quyền đọc lịch của người dùng trong Microsoft Graph.
 
-An app most commonly requests these permissions by specifying the scopes in requests to the Microsoft identity platform authorize endpoint. However, some high-privilege permissions can be granted only through administrator consent. They can be requested or granted by using the [administrator consent endpoint](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#admin-restricted-permissions).
+Một ứng dụng thường yêu cầu các quyền này bằng cách chỉ định các phạm vi trong các yêu cầu đến điểm cuối ủy quyền của nền tảng định danh của Microsoft. Tuy nhiên, một số quyền đặc quyền cao chỉ có thể được cấp thông qua sự đồng ý của quản trị viên. Chúng có thể được yêu cầu hoặc cấp bằng cách sử dụng [điểm cuối đồng ý của quản trị viên](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#admin-restricted-permissions).
 
-:information_source: In requests to the authorization, token or consent endpoints for the Microsoft Identity platform, if the resource identifier is omitted in the scope parameter, the resource is assumed to be Microsoft Graph. For example, `scope=User.Read` is equivalent to `https://graph.microsoft.com/User.Read`.
+:information_source: Trong các yêu cầu đến các điểm cuối ủy quyền, mã thông báo hoặc đồng ý cho nền tảng Định danh Microsoft, nếu định danh tài nguyên bị bỏ qua trong tham số phạm vi, tài nguyên được giả định là Microsoft Graph. Ví dụ, `scope=User.Read` tương đương với `https://graph.microsoft.com/User.Read`.
 
-#### Permission types
+#### Các loại quyền
 
-The Microsoft identity platform supports two types of permissions: _delegated access_ and _app-only access_.
+Nền tảng định danh của Microsoft hỗ trợ hai loại quyền: _quyền truy cập được ủy quyền_ và _quyền truy cập chỉ dành cho ứng dụng_.
 
-- **Delegated access** are used by apps that have a signed-in user present. For these apps, either the user or an administrator consents to the permissions that the app requests. The app is delegated with the permission to act as a signed-in user when it makes calls to the target resource.
-- **App-only access permissions** are used by apps that run without a signed-in user present, for example, apps that run as background services or daemons. Only an administrator can consent to app-only access permissions.
+- **Quyền truy cập được ủy quyền** được sử dụng bởi các ứng dụng có người dùng đã đăng nhập. Đối với các ứng dụng này, người dùng hoặc quản trị viên đồng ý với các quyền mà ứng dụng yêu cầu. Ứng dụng được ủy quyền quyền hành động như một người dùng đã đăng nhập khi nó thực hiện các cuộc gọi đến tài nguyên mục tiêu.
+- **Các quyền truy cập chỉ dành cho ứng dụng** được sử dụng bởi các ứng dụng chạy mà không có người dùng đã đăng nhập, ví dụ, các ứng dụng chạy dưới dạng dịch vụ nền hoặc daemon. Chỉ quản trị viên mới có thể đồng ý với các quyền truy cập chỉ dành cho ứng dụng.
 
-#### Consent types
+#### Các loại sự đồng ý
 
-Applications in Microsoft identity platform rely on consent in order to gain access to necessary resources or APIs. There are many kinds of consent that your app might need to know about in order to be successful. If you're defining permissions, you'll also need to understand how your users gain access to your app or API.
+Các ứng dụng trong nền tảng định danh của Microsoft dựa vào sự đồng ý để có quyền truy cập vào các tài nguyên hoặc API cần thiết. Có nhiều loại sự đồng ý mà ứng dụng của bạn có thể cần biết để thành công. Nếu bạn đang định nghĩa các quyền, bạn cũng sẽ cần hiểu cách người dùng của bạn có quyền truy cập vào ứng dụng hoặc API của bạn.
 
-There are three consent types: _static user consent_, _incremental and dynamic user consent_, and _admin consent_.
+Có ba loại sự đồng ý: _sự đồng ý tĩnh của người dùng_, _sự đồng ý tăng dần và động của người dùng_, và _sự đồng ý của quản trị viên_.
 
-##### Static user consent
+##### Sự đồng ý tĩnh của người dùng
 
-In the static user consent scenario, you must specify all the permissions it needs in the app's configuration in the Azure portal. If the user (or administrator, as appropriate) hasn't granted consent for this app, then Microsoft identity platform prompts the user to provide consent at this time. Static permissions also enable administrators to consent on behalf of all users in the organization.
+Trong kịch bản đồng ý tĩnh của người dùng, bạn phải chỉ định tất cả các quyền mà nó cần trong cấu hình của ứng dụng trong cổng thông tin Azure. Nếu người dùng (hoặc quản trị viên, tùy theo trường hợp) chưa cấp quyền cho ứng dụng này, thì nền tảng định danh của Microsoft sẽ nhắc người dùng cung cấp sự đồng ý vào thời điểm này. Các quyền tĩnh cũng cho phép quản trị viên đồng ý thay mặt cho tất cả người dùng trong tổ chức.
 
-While static permissions of the app defined in the Azure portal keep the code nice and simple, it presents some possible issues for developers:
+Trong khi các quyền tĩnh của ứng dụng được định nghĩa trong cổng thông tin Azure giữ cho mã gọn gàng và đơn giản, nó trình bày một số vấn đề có thể xảy ra cho các nhà phát triển:
 
-- The app needs to request all the permissions it would ever need upon the user's first sign-in. This can lead to a long list of permissions that discourages end users from approving the app's access on initial sign-in.
-- The app needs to know all of the resources it would ever access ahead of time. It's difficult to create apps that could access an arbitrary number of resources.
+- Ứng dụng cần yêu cầu tất cả các quyền mà nó từng cần khi người dùng đăng nhập lần đầu tiên. Điều này có thể dẫn đến một danh sách dài các quyền làm người dùng cuối không muốn chấp thuận quyền truy cập của ứng dụng khi đăng nhập lần đầu.
+- Ứng dụng cần biết tất cả các tài nguyên mà nó từng truy cập trước thời hạn. Rất khó để tạo các ứng dụng có thể truy cập một số lượng tài nguyên tùy ý.
 
-##### Incremental and dynamic user consent
+##### Sự đồng ý tăng dần và động của người dùng
 
-With the Microsoft identity platform endpoint, you can ignore the static permissions defined in the app registration information in the Azure portal and request permissions incrementally instead. You can ask for a minimum set of permissions upfront and request more over time as the customer uses more app features.
+Với điểm cuối nền tảng định danh của Microsoft, bạn có thể bỏ qua các quyền tĩnh được định nghĩa trong thông tin đăng ký ứng dụng trong cổng thông tin Azure và yêu cầu các quyền một cách tăng dần thay thế. Bạn có thể yêu cầu một tập hợp tối thiểu các quyền ban đầu và yêu cầu thêm theo thời gian khi khách hàng sử dụng nhiều tính năng hơn của ứng dụng.
 
-To do so, you can specify the scopes your app needs at any time by including the new scopes in the `scope` parameter when requesting an access token - without the need to predefine them in the application registration information. If the user hasn't yet consented to new scopes added to the request, they're prompted to consent only to the new permissions. Incremental, or dynamic consent, only applies to delegated permissions and not to app-only access permissions.
+Để làm như vậy, bạn có thể chỉ định các phạm vi mà ứng dụng của bạn cần bất cứ lúc nào bằng cách bao gồm các phạm vi mới trong tham số `scope` khi yêu cầu mã thông báo truy cập - mà không cần phải định nghĩa trước chúng trong thông tin đăng ký ứng dụng. Nếu người dùng chưa đồng ý với các phạm vi mới được thêm vào yêu cầu, họ sẽ được nhắc đồng ý chỉ với các quyền mới. Sự đồng ý tăng dần, hoặc động, chỉ áp dụng cho các quyền được ủy quyền chứ không áp dụng cho các quyền truy cập chỉ dành cho ứng dụng.
 
-:bangbang: Dynamic consent can be convenient, but presents a big challenge for permissions that require admin consent, since the admin consent experience doesn't know about those permissions at consent time. If you require admin privileged permissions or if your app uses dynamic consent, you must register all of the permissions in the Azure portal (not just the subset of permissions that require admin consent). This enables tenant admins to consent on behalf of all their users.
+:bangbang: Sự đồng ý động có thể tiện lợi, nhưng trình bày một thách thức lớn đối với các quyền yêu cầu sự đồng ý của quản trị viên, vì trải nghiệm đồng ý của quản trị viên không biết về các quyền đó tại thời điểm đồng ý. Nếu bạn yêu cầu các quyền đặc quyền của quản trị viên hoặc nếu ứng dụng của bạn sử dụng sự đồng ý động, bạn phải đăng ký tất cả các quyền trong cổng thông tin Azure (không chỉ tập hợp con các quyền yêu cầu sự đồng ý của quản trị viên). Điều này cho phép quản trị viên đối tượng thuê đồng ý thay mặt cho tất cả người dùng của họ.
 
-##### Admin consent
+##### Sự đồng ý của quản trị viên
 
-Admin consent is required when your app needs access to certain high-privilege permissions. Admin consent ensures that administrators have some other controls before authorizing apps or users to access highly privileged data from the organization.
+Sự đồng ý của quản trị viên là bắt buộc khi ứng dụng của bạn cần quyền truy cập vào một số quyền đặc quyền cao. Sự đồng ý của quản trị viên đảm bảo rằng quản trị viên có một số kiểm soát khác trước khi ủy quyền các ứng dụng hoặc người dùng truy cập dữ liệu đặc quyền cao từ tổ chức.
 
-Admin consent done on behalf of an organization still requires the static permissions registered for the app. Set those permissions for apps in the app registration portal if you need an admin to give consent on behalf of the entire organization. This reduces the cycles required by the organization admin to set up the application.
+Sự đồng ý của quản trị viên được thực hiện thay mặt cho một tổ chức vẫn yêu cầu các quyền tĩnh được đăng ký cho ứng dụng. Đặt các quyền đó cho các ứng dụng trong cổng thông tin đăng ký ứng dụng nếu bạn cần một quản trị viên để cấp quyền thay mặt cho toàn bộ tổ chức. Điều này làm giảm các chu kỳ cần thiết của quản trị viên tổ chức để thiết lập ứng dụng.
 
-#### Requesting individual user consent
+#### Yêu cầu sự đồng ý của từng người dùng
 
-In an OpenID Connect or OAuth 2.0 authorization request, an app can request the permissions it needs by using the scope query parameter. For example, when a user signs in to an app, the app sends a request like the following example. Line breaks are added for legibility.
+Trong một yêu cầu ủy quyền OpenID Connect hoặc OAuth 2.0, một ứng dụng có thể yêu cầu các quyền mà nó cần bằng cách sử dụng tham số truy vấn phạm vi. Ví dụ, khi một người dùng đăng nhập vào một ứng dụng, ứng dụng gửi một yêu cầu như ví dụ sau. Các ngắt dòng được thêm vào để dễ đọc.
 
 ```http
 GET https://login.microsoftonline.com/common/oauth2/v2.0/authorize?
@@ -149,116 +149,116 @@ https%3A%2F%2Fgraph.microsoft.com%2Fmail.send
 &state=12345
 ```
 
-The `scope` parameter is a space-separated list of delegated permissions that the app is requesting. Each permission is indicated by appending the permission value to the resource's identifier (the application ID URI). In the request example, the app needs permission to read the user's calendar and send mail as the user.
+Tham số `scope` là một danh sách các quyền được ủy quyền được phân tách bằng dấu cách mà ứng dụng đang yêu cầu. Mỗi quyền được chỉ ra bằng cách thêm giá trị quyền vào định danh tài nguyên (URI ID ứng dụng). Trong ví dụ yêu cầu, ứng dụng cần quyền đọc lịch của người dùng và gửi thư thay mặt người dùng.
 
-After the user enters their credentials, the Microsoft identity platform checks for a matching record of user consent. If the user hasn't consented to any of the requested permissions in the past, and if the administrator hasn't consented to these permissions on behalf of the entire organization, the Microsoft identity platform asks the user to grant the requested permissions.
+Sau khi người dùng nhập thông tin đăng nhập của họ, nền tảng định danh của Microsoft kiểm tra một bản ghi khớp về sự đồng ý của người dùng. Nếu người dùng chưa đồng ý với bất kỳ quyền nào được yêu cầu trong quá khứ, và nếu quản trị viên chưa đồng ý với các quyền này thay mặt cho toàn bộ tổ chức, nền tảng định danh của Microsoft sẽ yêu cầu người dùng cấp các quyền được yêu cầu.
 
-### Discover conditional access
+### Khám phá truy cập có điều kiện
 
-The Conditional Access feature in Microsoft Entra ID offers one of several ways that you can use to secure your app and protect a service. Conditional Access enables developers and enterprise customers to protect services in a multitude of ways including:
+Tính năng Conditional Access trong Microsoft Entra ID cung cấp một trong một số cách mà bạn có thể sử dụng để bảo mật ứng dụng của mình và bảo vệ một dịch vụ. Conditional Access cho phép các nhà phát triển và khách hàng doanh nghiệp bảo vệ các dịch vụ theo nhiều cách bao gồm:
 
-- [Multifactor authentication](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-mfa-howitworks)
-- Allowing only Intune enrolled devices to access specific services
-- Restricting user locations and IP ranges
+- [Xác thực đa yếu tố](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-mfa-howitworks)
+- Chỉ cho phép các thiết bị đã đăng ký Intune truy cập các dịch vụ cụ thể
+- Hạn chế vị trí người dùng và phạm vi IP
 
-#### How does Conditional Access impact an app?
+#### Conditional Access ảnh hưởng đến một ứng dụng như thế nào?
 
-In most common cases, Conditional Access doesn't change an app's behavior or require any changes from the developer. Only in certain cases when an app indirectly or silently requests a token for a service does an app require code changes to handle Conditional Access challenges. It may be as simple as performing an interactive sign-in request.
+Trong hầu hết các trường hợp phổ biến, Conditional Access không thay đổi hành vi của ứng dụng hoặc yêu cầu bất kỳ thay đổi nào từ nhà phát triển. Chỉ trong một số trường hợp nhất định khi một ứng dụng yêu cầu mã thông báo cho một dịch vụ một cách gián tiếp hoặc im lặng, thì ứng dụng đó mới yêu cầu thay đổi mã để xử lý các thách thức Conditional Access. Nó có thể đơn giản như thực hiện một yêu cầu đăng nhập tương tác.
 
-Specifically, the following scenarios require code to handle Conditional Access challenges:
+Cụ thể, các kịch bản sau yêu cầu mã để xử lý các thách thức Conditional Access:
 
-- Apps performing the on-behalf-of flow
-- Apps accessing multiple services/resources
-- Single-page apps using MSAL.js
-- Web apps calling a resource
+- Các ứng dụng thực hiện luồng on-behalf-of
+- Các ứng dụng truy cập nhiều dịch vụ/tài nguyên
+- Các ứng dụng trang đơn sử dụng MSAL.js
+- Các ứng dụng web gọi một tài nguyên
 
-Conditional Access policies can be applied to the app and also a web API your app accesses. Depending on the scenario, an enterprise customer can apply and remove Conditional Access policies at any time. For your app to continue functioning when a new policy is applied, implement challenge handling.
+Các chính sách Conditional Access có thể được áp dụng cho ứng dụng và cả API web mà ứng dụng của bạn truy cập. Tùy thuộc vào kịch bản, một khách hàng doanh nghiệp có thể áp dụng và xóa các chính sách Conditional Access bất cứ lúc nào. Để ứng dụng của bạn tiếp tục hoạt động khi một chính sách mới được áp dụng, hãy triển khai xử lý thách thức.
 
-#### Conditional Access examples
+#### Các ví dụ về Conditional Access
 
-Some scenarios require code changes to handle Conditional Access whereas others work as is. Here are a few scenarios using Conditional Access to do multifactor authentication that gives some insight into the difference.
+Một số kịch bản yêu cầu thay đổi mã để xử lý Conditional Access trong khi những kịch bản khác hoạt động như bình thường. Dưới đây là một vài kịch bản sử dụng Conditional Access để thực hiện xác thực đa yếu tố mang lại một số thông tin chi tiết về sự khác biệt.
 
-- You're building a single-tenant iOS app and apply a Conditional Access policy. The app signs in a user and doesn't request access to an API. When the user signs in, the policy is automatically invoked and the user needs to perform multifactor authentication.
-- You're building an app that uses a middle tier service to access a downstream API. An enterprise customer at the company using this app applies a policy to the downstream API. When an end user signs in, the app requests access to the middle tier and sends the token. The middle tier performs on-behalf-of flow to request access to the downstream API. At this point, a claims "challenge" is presented to the middle tier. The middle tier sends the challenge back to the app, which needs to comply with the Conditional Access policy.
+- Bạn đang xây dựng một ứng dụng iOS đơn đối tượng thuê và áp dụng một chính sách Conditional Access. Ứng dụng đăng nhập một người dùng và không yêu cầu quyền truy cập vào một API. Khi người dùng đăng nhập, chính sách sẽ tự động được kích hoạt và người dùng cần thực hiện xác thực đa yếu tố.
+- Bạn đang xây dựng một ứng dụng sử dụng dịch vụ tầng giữa để truy cập một API hạ nguồn. Một khách hàng doanh nghiệp tại công ty sử dụng ứng dụng này áp dụng một chính sách cho API hạ nguồn. Khi người dùng cuối đăng nhập, ứng dụng yêu cầu quyền truy cập vào tầng giữa và gửi mã thông báo. Tầng giữa thực hiện luồng on-behalf-of để yêu cầu quyền truy cập vào API hạ nguồn. Tại thời điểm này, một "thách thức" yêu cầu được trình bày cho tầng giữa. Tầng giữa gửi thách thức trở lại ứng dụng, ứng dụng cần tuân thủ chính sách Conditional Access.
 
-## Implement authentication by using the Microsoft Authentication Library
+## Triển khai xác thực bằng cách sử dụng Thư viện xác thực của Microsoft
 
-The Microsoft Authentication Library (MSAL) enables developers to acquire tokens from the Microsoft identity platform in order to authenticate users and access secured web APIs.
+Thư viện xác thực của Microsoft (MSAL) cho phép các nhà phát triển lấy mã thông báo từ nền tảng định danh của Microsoft để xác thực người dùng và truy cập các API web được bảo mật.
 
-### Explore the Microsoft Authentication Library
+### Khám phá Thư viện xác thực của Microsoft
 
-The Microsoft Authentication Library (MSAL) enables developers to acquire security tokens from the Microsoft identity platform to authenticate users and access secured web APIs. It can be used to provide secure access to Microsoft Graph, other Microsoft APIs, third-party web APIs, or your own web API MSAL supports many different application architectures and platforms including .NET, JavaScript, Java, Python, Android, and iOS.
+Thư viện xác thực của Microsoft (MSAL) cho phép các nhà phát triển lấy mã thông báo bảo mật từ nền tảng định danh của Microsoft để xác thực người dùng và truy cập các API web được bảo mật. Nó có thể được sử dụng để cung cấp quyền truy cập an toàn vào Microsoft Graph, các API Microsoft khác, các API web của bên thứ ba hoặc API web của riêng bạn. MSAL hỗ trợ nhiều kiến trúc và nền tảng ứng dụng khác nhau bao gồm .NET, JavaScript, Java, Python, Android và iOS.
 
-MSAL gives you many ways to get tokens, with a consistent API for many platforms. Using MSAL provides the following benefits:
+MSAL cung cấp cho bạn nhiều cách để lấy mã thông báo, với một API nhất quán cho nhiều nền tảng. Sử dụng MSAL mang lại các lợi ích sau:
 
-- No need to directly use the OAuth libraries or code against the protocol in your application.
-- Acquires tokens on behalf of a user or on behalf of an application (when applicable to the platform).
-- Maintains a token cache and refreshes tokens for you when they're close to expire. You don't need to handle token expiration on your own.
-- Helps you specify which audience you want your application to sign in.
-- Helps you set up your application from configuration files.
-- Helps you troubleshoot your app by exposing actionable exceptions, logging, and telemetry.
+- Không cần trực tiếp sử dụng các thư viện OAuth hoặc mã hóa chống lại giao thức trong ứng dụng của bạn.
+- Lấy mã thông báo thay mặt cho người dùng hoặc thay mặt cho một ứng dụng (khi áp dụng cho nền tảng).
+- Duy trì bộ nhớ đệm mã thông báo và làm mới mã thông báo cho bạn khi chúng sắp hết hạn. Bạn không cần tự xử lý việc hết hạn mã thông báo.
+- Giúp bạn chỉ định đối tượng mà bạn muốn ứng dụng của mình đăng nhập.
+- Giúp bạn thiết lập ứng dụng của mình từ các tệp cấu hình.
+- Giúp bạn khắc phục sự cố ứng dụng của mình bằng cách phơi bày các ngoại lệ có thể hành động, ghi nhật ký và đo lường.
 
-#### Application types and scenarios
+#### Các loại và kịch bản ứng dụng
 
-Using MSAL, a token can be acquired from many application types: web applications, web APIs, single-page apps (JavaScript), mobile and native applications, and daemons and server-side applications. MSAL currently supports the platforms and frameworks listed in the following table.
+Sử dụng MSAL, một mã thông báo có thể được lấy từ nhiều loại ứng dụng: ứng dụng web, API web, ứng dụng trang đơn (JavaScript), ứng dụng di động và gốc, và các ứng dụng daemon và phía máy chủ. MSAL hiện hỗ trợ các nền tảng và framework được liệt kê trong bảng sau.
 
-| Library                | Supported platforms and frameworks                                                               |
+| Thư viện                | Các nền tảng và framework được hỗ trợ                                                               |
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
 | MSAL for Android       | Android                                                                                          |
-| MSAL Angular           | Single-page apps with Angular and Angular.js frameworks                                          |
-| MSAL for iOS and macOS | iOS and macOS                                                                                    |
-| MSAL Go (Preview)      | Windows, macOS, Linux                                                                            |
+| MSAL Angular           | Các ứng dụng trang đơn với các framework Angular và Angular.js                                          |
+| MSAL for iOS và macOS | iOS và macOS                                                                                    |
+| MSAL Go (Xem trước)      | Windows, macOS, Linux                                                                            |
 | MSAL Java              | Windows, macOS, Linux                                                                            |
-| MSAL.js                | JavaScript/TypeScript frameworks such as Vue.js, Ember.js, or Durandal.js                        |
+| MSAL.js                | Các framework JavaScript/TypeScript như Vue.js, Ember.js, hoặc Durandal.js                        |
 | MSAL.NET               | .NET Framework, .NET, .NET MAUI, WINUI, Xamarin Android, Xamarin iOS, Universal Windows Platform |
-| MSAL Node              | Web apps with Express, desktop apps with Electron, Cross-platform console apps                   |
+| MSAL Node              | Các ứng dụng web với Express, các ứng dụng máy tính để bàn với Electron, các ứng dụng console đa nền tảng                   |
 | MSAL Python            | Windows, macOS, Linux                                                                            |
-| MSAL React             | Single-page apps with React and React-based libraries (Next.js, Gatsby.js)                       |
+| MSAL React             | Các ứng dụng trang đơn với React và các thư viện dựa trên React (Next.js, Gatsby.js)                       |
 
-#### Authentication flows
+#### Các luồng xác thực
 
-The following table shows some of the different authentication flows provided by Microsoft Authentication Library (MSAL). These flows can be used in various application scenarios.
+Bảng sau đây cho thấy một số luồng xác thực khác nhau được cung cấp bởi Thư viện xác thực của Microsoft (MSAL). Các luồng này có thể được sử dụng trong các kịch bản ứng dụng khác nhau.
 
-| Authentication flow                     | Enables                                                                                                                                                                                          | Supported application types               |
+| Luồng xác thực                     | Cho phép                                                                                                                                                                                          | Các loại ứng dụng được hỗ trợ               |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| Authorization code                      | User sign-in and access to web APIs on behalf of the user.                                                                                                                                       | Desktop, Mobile, SPA (requires PKCE), Web |
-| Client credentials                      | Access to web APIs by using the identity of the application itself. Typically used for server-to-server communication and automated scripts requiring no user interaction.                       | Daemon                                    |
-| Device code                             | User sign-in and access to web APIs on behalf of the user on input-constrained devices like smart TVs and IoT devices. Also used by command line interface (CLI) applications.                   | Desktop, Mobile                           |
-| Implicit grant                          | User sign-in and access to web APIs on behalf of the user. The implicit grant flow is no longer recommended - use authorization code with PKCE instead.                                          | SPA, Web                                  |
-| On-behalf-of (OBO)                      | Access from an "upstream" web API to a "downstream" web API on behalf of the user. The user's identity and delegated permissions are passed through to the downstream API from the upstream API. | Web API                                   |
-| Username/password (ROPC)                | Allows an application to sign in the user by directly handling their password. The ROPC flow is NOT recommended.                                                                                 | Desktop, Mobile                           |
-| Integrated Windows authentication (IWA) | Allows applications on domain or Microsoft Entra joined computers to acquire a token silently (without any UI interaction from the user).                                                        | Desktop, Mobile                           |
+| Mã ủy quyền                      | Đăng nhập người dùng và truy cập các API web thay mặt người dùng.                                                                                                                                       | Máy tính để bàn, Di động, SPA (yêu cầu PKCE), Web |
+| Thông tin xác thực máy khách                      | Truy cập các API web bằng cách sử dụng danh tính của chính ứng dụng. Thường được sử dụng cho giao tiếp máy chủ-máy chủ và các tập lệnh tự động không yêu cầu tương tác người dùng.                       | Daemon                                    |
+| Mã thiết bị                             | Đăng nhập người dùng và truy cập các API web thay mặt người dùng trên các thiết bị bị giới hạn đầu vào như TV thông minh và các thiết bị IoT. Cũng được sử dụng bởi các ứng dụng giao diện dòng lệnh (CLI).                   | Máy tính để bàn, Di động                           |
+| Cấp ngầm                          | Đăng nhập người dùng và truy cập các API web thay mặt người dùng. Luồng cấp ngầm không còn được khuyến nghị - thay vào đó hãy sử dụng mã ủy quyền với PKCE.                                          | SPA, Web                                  |
+| Thay mặt (OBO)                      | Truy cập từ một API web "thượng nguồn" đến một API web "hạ nguồn" thay mặt người dùng. Danh tính người dùng và các quyền được ủy quyền được chuyển đến API hạ nguồn từ API thượng nguồn. | API web                                   |
+| Tên người dùng/mật khẩu (ROPC)                | Cho phép một ứng dụng đăng nhập người dùng bằng cách trực tiếp xử lý mật khẩu của họ. Luồng ROPC KHÔNG được khuyến nghị.                                                                                 | Máy tính để bàn, Di động                           |
+| Xác thực Windows tích hợp (IWA) | Cho phép các ứng dụng trên các máy tính tham gia miền hoặc Microsoft Entra lấy mã thông báo một cách im lặng (không có bất kỳ tương tác UI nào từ người dùng).                                                        | Máy tính để bàn, Di động                           |
 
-##### Public client and confidential client applications
+##### Các ứng dụng máy khách công cộng và máy khách bí mật
 
-The Microsoft Authentication Library (MSAL) defines two types of clients; public clients and confidential clients. A client is a software entity that has a unique identifier assigned by an identity provider. The client types differ based their ability to authenticate securely with the authorization server and to hold sensitive, identity proving information so that it can't be accessed or known to a user within the scope of its access.
+Thư viện xác thực của Microsoft (MSAL) định nghĩa hai loại máy khách; máy khách công cộng và máy khách bí mật. Một máy khách là một thực thể phần mềm có một định danh duy nhất được gán bởi một nhà cung cấp định danh. Các loại máy khách khác nhau dựa trên khả năng của chúng để xác thực một cách an toàn với máy chủ ủy quyền và để giữ thông tin chứng minh định danh nhạy cảm để người dùng không thể truy cập hoặc biết được trong phạm vi truy cập của nó.
 
-When examining the public or confidential nature of a given client, we're evaluating the ability of that client to prove its identity to the authorization server. This is important because the authorization server must be able to trust the identity of the client in order to issue access tokens.
+Khi kiểm tra bản chất công cộng hay bí mật của một máy khách nhất định, chúng tôi đang đánh giá khả năng của máy khách đó để chứng minh danh tính của mình cho máy chủ ủy quyền. Điều này quan trọng vì máy chủ ủy quyền phải có khả năng tin cậy danh tính của máy khách để cấp mã thông báo truy cập.
 
-- **Public client applications** run on devices, such as desktop, browserless APIs, mobile or client-side browser apps. They can't be trusted to safely keep application secrets, so they can only access web APIs on behalf of the user. Anytime the source, or compiled bytecode of a given app, is transmitted anywhere it can be read, disassembled, or otherwise inspected by untrusted parties. As they also only support public client flows and can't hold configuration-time secrets, they can't have client secrets.
-- **Confidential client applications** run on servers, such as web apps, web API apps, or service/daemon apps. They're considered difficult to access by users or attackers, and therefore can adequately hold configuration-time secrets to assert proof of its identity. The client ID is exposed through the web browser, but the secret is passed only in the back channel and never directly exposed.
+- **Các ứng dụng máy khách công cộng** chạy trên các thiết bị, chẳng hạn như máy tính để bàn, các API không có trình duyệt, các ứng dụng di động hoặc các ứng dụng trình duyệt phía máy khách. Chúng không thể được tin cậy để giữ bí mật ứng dụng một cách an toàn, vì vậy chúng chỉ có thể truy cập các API web thay mặt người dùng. Bất cứ khi nào mã nguồn, hoặc mã bytecode đã biên dịch của một ứng dụng nhất định, được truyền đi bất cứ đâu mà nó có thể được đọc, tháo rời, hoặc kiểm tra bằng cách khác bởi các bên không đáng tin cậy. Vì chúng cũng chỉ hỗ trợ các luồng máy khách công cộng và không thể giữ các bí mật thời gian cấu hình, chúng không thể có các bí mật máy khách.
+- **Các ứng dụng máy khách bí mật** chạy trên các máy chủ, chẳng hạn như các ứng dụng web, các ứng dụng API web hoặc các ứng dụng dịch vụ/daemon. Chúng được coi là khó truy cập bởi người dùng hoặc kẻ tấn công, và do đó có thể giữ các bí mật thời gian cấu hình một cách đầy đủ để khẳng định bằng chứng về danh tính của nó. ID máy khách được phơi bày thông qua trình duyệt web, nhưng bí mật chỉ được chuyển qua kênh phụ và không bao giờ được phơi bày trực tiếp.
 
-### Initialize client applications
+### Khởi tạo các ứng dụng máy khách
 
-With MSAL.NET 3.x, the recommended way to instantiate an application is by using the application builders: `PublicClientApplicationBuilder` and `ConfidentialClientApplicationBuilder`. They offer a powerful mechanism to configure the application either from the code, or from a configuration file, or even by mixing both approaches.
+Với MSAL.NET 3.x, cách được khuyến nghị để khởi tạo một ứng dụng là sử dụng các trình xây dựng ứng dụng: `PublicClientApplicationBuilder` và `ConfidentialClientApplicationBuilder`. Chúng cung cấp một cơ chế mạnh mẽ để cấu hình ứng dụng từ mã, hoặc từ một tệp cấu hình, hoặc thậm chí bằng cách kết hợp cả hai cách tiếp cận.
 
-Before initializing an application, you first need to register it so that your app can be integrated with the Microsoft identity platform. After registration, you may need the following information (which can be found in the Azure portal):
+Trước khi khởi tạo một ứng dụng, bạn cần đăng ký nó để ứng dụng của bạn có thể được tích hợp với nền tảng định danh của Microsoft. Sau khi đăng ký, bạn có thể cần các thông tin sau (có thể tìm thấy trong cổng thông tin Azure):
 
-- **Application (client) ID** - This is a string representing a GUID.
-- **Directory (tenant) ID** - Provides identity and access management (IAM) capabilities to applications and resources used by your organization. It can specify if you're writing a line of business application solely for your organization (also named single-tenant application).
-- The identity provider URL (named the **instance**) and the sign-in audience for your application. These two parameters are collectively known as the authority.
-- **Client credentials** - which can take the form of an application secret (client secret string) or certificate (of type `X509Certificate2`) if it's a confidential client app.
-- For web apps, and sometimes for public client apps (in particular when your app needs to use a broker), you need to set the **Redirect URI** where the identity provider will contact back your application with the security tokens.
+- **ID ứng dụng (máy khách)** - Đây là một chuỗi đại diện cho một GUID.
+- **ID thư mục (đối tượng thuê)** - Cung cấp các khả năng quản lý định danh và truy cập (IAM) cho các ứng dụng và tài nguyên được sử dụng bởi tổ chức của bạn. Nó có thể chỉ định nếu bạn đang viết một ứng dụng nghiệp vụ chỉ dành riêng cho tổ chức của bạn (còn được gọi là ứng dụng đơn đối tượng thuê).
+- URL nhà cung cấp định danh (được đặt tên là **instance**) và đối tượng đăng nhập cho ứng dụng của bạn. Hai tham số này được gọi chung là quyền hạn.
+- **Thông tin xác thực máy khách** - có thể ở dạng bí mật ứng dụng (chuỗi bí mật máy khách) hoặc chứng chỉ (thuộc loại `X509Certificate2`) nếu đó là một ứng dụng máy khách bí mật.
+- Đối với các ứng dụng web, và đôi khi đối với các ứng dụng máy khách công cộng (đặc biệt là khi ứng dụng của bạn cần sử dụng một broker), bạn cần đặt **URI chuyển hướng** nơi nhà cung cấp định danh sẽ liên hệ lại ứng dụng của bạn bằng các mã thông báo bảo mật.
 
-#### Initializing public and confidential client applications from code
+#### Khởi tạo các ứng dụng máy khách công cộng và bí mật từ mã
 
-The following code instantiates a public client application, signing-in users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts.
+Đoạn mã sau khởi tạo một ứng dụng máy khách công cộng, đăng nhập người dùng vào đám mây công cộng Microsoft Azure, bằng tài khoản công việc và trường học của họ, hoặc tài khoản Microsoft cá nhân của họ.
 
 ```csharp
 IPublicClientApplication app = PublicClientApplicationBuilder.Create(clientId).Build();
 ```
 
-In the same way, the following code instantiates a confidential application (a Web app located at `https://myapp.azurewebsites.net`) handling tokens from users in the Microsoft Azure public cloud, with their work and school accounts, or their personal Microsoft accounts. The application is identified with the identity provider by sharing a client secret:
+Tương tự, đoạn mã sau khởi tạo một ứng dụng bí mật (một ứng dụng web nằm tại `https://myapp.azurewebsites.net`) xử lý mã thông báo từ người dùng trong đám mây công cộng Microsoft Azure, bằng tài khoản công việc và trường học của họ, hoặc tài khoản Microsoft cá nhân của họ. Ứng dụng được xác định với nhà cung cấp định danh bằng cách chia sẻ một bí mật máy khách:
 
 ```csharp
 string redirectUri = "https://myapp.azurewebsites.net";
@@ -268,11 +268,11 @@ IConfidentialClientApplication app = ConfidentialClientApplicationBuilder.Create
     .Build();
 ```
 
-#### Builder modifiers
+#### Các sửa đổi của Builder
 
-In the code snippets using application builders, `.With` methods can be applied as modifiers (for example, `.WithAuthority` and `.WithRedirectUri`).
+Trong các đoạn mã sử dụng trình xây dựng ứng dụng, các phương thức `.With` có thể được áp dụng làm các sửa đổi (ví dụ, `.WithAuthority` và `.WithRedirectUri`).
 
-- `.WithAuthority` modifier: The `.WithAuthority` modifier sets the application default authority to a Microsoft Entra authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI.
+- Sửa đổi `.WithAuthority`: Sửa đổi `.WithAuthority` đặt quyền hạn mặc định của ứng dụng thành một quyền hạn Microsoft Entra, với khả năng chọn Azure Cloud, đối tượng, đối tượng thuê (ID đối tượng thuê hoặc tên miền), hoặc trực tiếp cung cấp URI quyền hạn.
 
   ```csharp
   IPublicClientApplication app;
@@ -281,7 +281,7 @@ In the code snippets using application builders, `.With` methods can be applied 
       .Build();
   ```
 
-- `.WithRedirectUri` modifier: The `.WithRedirectUri` modifier overrides the default redirect URI.
+- Sửa đổi `.WithRedirectUri`: Sửa đổi `.WithRedirectUri` ghi đè URI chuyển hướng mặc định.
 
   ```csharp
   IPublicClientApplication app;
@@ -291,23 +291,23 @@ In the code snippets using application builders, `.With` methods can be applied 
       .Build();
   ```
 
-#### Modifiers common to public and confidential client applications
+#### Các sửa đổi chung cho các ứng dụng máy khách công cộng và bí mật
 
-The table below lists some of the modifiers you can set on a public, or confidential client.
+Bảng dưới đây liệt kê một số sửa đổi mà bạn có thể đặt trên một máy khách công cộng hoặc bí mật.
 
-| Modifier                                            | Description                                                                                                                                                                                                            |
+| Sửa đổi                                            | Mô tả                                                                                                                                                                                                            |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| .WithAuthority()                                    | Sets the application default authority to a Microsoft Entra authority, with the possibility of choosing the Azure Cloud, the audience, the tenant (tenant ID or domain name), or providing directly the authority URI. |
-| .WithTenantId(string tenantId)                      | Overrides the tenant ID, or the tenant description.                                                                                                                                                                    |
-| .WithClientId(string)                               | Overrides the client ID.                                                                                                                                                                                               |
-| .WithRedirectUri(string redirectUri)                | Overrides the default redirect URI. This is useful for scenarios requiring a broker.                                                                                                                                   |
-| .WithComponent(string)                              | Sets the name of the library using MSAL.NET (for telemetry reasons).                                                                                                                                                   |
-| .WithDebugLoggingCallback()                         | If called, the application calls Debug.Write simply enabling debugging traces.                                                                                                                                         |
-| .WithLogging()                                      | If called, the application calls a callback with debugging traces.                                                                                                                                                     |
-| .WithTelemetry(TelemetryCallback telemetryCallback) | Sets the delegate used to send telemetry.                                                                                                                                                                              |
+| .WithAuthority()                                    | Đặt quyền hạn mặc định của ứng dụng thành một quyền hạn Microsoft Entra, với khả năng chọn Azure Cloud, đối tượng, đối tượng thuê (ID đối tượng thuê hoặc tên miền), hoặc trực tiếp cung cấp URI quyền hạn. |
+| .WithTenantId(string tenantId)                      | Ghi đè ID đối tượng thuê, hoặc mô tả đối tượng thuê.                                                                                                                                                                    |
+| .WithClientId(string)                               | Ghi đè ID máy khách.                                                                                                                                                                                               |
+| .WithRedirectUri(string redirectUri)                | Ghi đè URI chuyển hướng mặc định. Điều này hữu ích cho các kịch bản yêu cầu một broker.                                                                                                                                   |
+| .WithComponent(string)                              | Đặt tên thư viện sử dụng MSAL.NET (vì lý do đo lường từ xa).                                                                                                                                                   |
+| .WithDebugLoggingCallback()                         | Nếu được gọi, ứng dụng gọi Debug.Write chỉ đơn giản là bật theo dõi gỡ lỗi.                                                                                                                                         |
+| .WithLogging()                                      | Nếu được gọi, ứng dụng gọi một hàm callback với các dấu vết gỡ lỗi.                                                                                                                                                     |
+| .WithTelemetry(TelemetryCallback telemetryCallback) | Đặt đại biểu được sử dụng để gửi đo lường từ xa.                                                                                                                                                                              |
 
-#### Modifiers specific to confidential client applications
+#### Các sửa đổi dành riêng cho các ứng dụng máy khách bí mật
 
-The modifiers specific to a confidential client application builder can be found in the `ConfidentialClientApplicationBuilder` class. The different methods can be found in the [Azure SDK for .NET documentation](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplicationbuilder).
+Các sửa đổi dành riêng cho trình xây dựng ứng dụng máy khách bí mật có thể tìm thấy trong lớp `ConfidentialClientApplicationBuilder`. Các phương thức khác nhau có thể tìm thấy trong [tài liệu Azure SDK for .NET](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.confidentialclientapplicationbuilder).
 
-Modifiers such as `.WithCertificate(X509Certificate2 certificate)` and `.WithClientSecret(string clientSecret)` are mutually exclusive. If you provide both, MSAL throws a meaningful exception.
+Các sửa đổi như `.WithCertificate(X509Certificate2 certificate)` và `.WithClientSecret(string clientSecret)` loại trừ lẫn nhau. Nếu bạn cung cấp cả hai, MSAL sẽ ném ra một ngoại lệ có ý nghĩa.

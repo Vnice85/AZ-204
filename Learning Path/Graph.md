@@ -1,124 +1,124 @@
 # Microsoft Graph
 
-## Explore Microsoft Graph
+## Khám phá Microsoft Graph
 
-Use the wealth of data in Microsoft Graph to build apps for organizations and consumers that interact with millions of users.
+Sử dụng kho dữ liệu phong phú trong Microsoft Graph để xây dựng các ứng dụng cho các tổ chức và người tiêu dùng tương tác với hàng triệu người dùng.
 
-### Discover Microsoft Graph
+### Khám phá Microsoft Graph
 
-Microsoft Graph is the gateway to data and intelligence in Microsoft 365. It provides a unified programmability model that you can use to access the tremendous amount of data in Microsoft 365, Windows 10, and Enterprise Mobility + Security.
+Microsoft Graph là cổng dẫn đến dữ liệu và thông tin tình báo trong Microsoft 365. Nó cung cấp một mô hình lập trình thống nhất mà bạn có thể sử dụng để truy cập một lượng lớn dữ liệu trong Microsoft 365, Windows 10 và Enterprise Mobility + Security.
 
 ![Microsoft Graph, Microsoft Graph data connect, and Microsoft Graph connectors enable extending Microsoft 365 experiences and building intelligent apps.](https://learn.microsoft.com/en-us/training/wwl-azure/microsoft-graph/media/microsoft-graph-data-connectors.png)
 
-In the Microsoft 365 platform, three main components facilitate the access and flow of data:
+Trong nền tảng Microsoft 365, ba thành phần chính hỗ trợ việc truy cập và luồng dữ liệu:
 
-- The Microsoft Graph API offers a single endpoint, `https://graph.microsoft.com`. You can use REST APIs or SDKs to access the endpoint. Microsoft Graph also includes services that manage user and device identity, access, compliance, and security.
+- Microsoft Graph API cung cấp một điểm cuối duy nhất, `https://graph.microsoft.com`. Bạn có thể sử dụng các API REST hoặc SDK để truy cập điểm cuối. Microsoft Graph cũng bao gồm các dịch vụ quản lý danh tính người dùng và thiết bị, quyền truy cập, tuân thủ và bảo mật.
 
-- [Microsoft Graph connectors](https://learn.microsoft.com/en-us/microsoftsearch/connectors-overview) work in the incoming direction, **delivering data external to the Microsoft cloud into Microsoft Graph services and applications**, to enhance Microsoft 365 experiences such as Microsoft Search. Connectors exist for many commonly used data sources such as Box, Google Drive, Jira, and Salesforce.
+- [Microsoft Graph connectors](https://learn.microsoft.com/en-us/microsoftsearch/connectors-overview) hoạt động theo hướng đầu vào, **cung cấp dữ liệu bên ngoài đám mây của Microsoft vào các dịch vụ và ứng dụng của Microsoft Graph**, để nâng cao trải nghiệm Microsoft 365 như Microsoft Search. Các trình kết nối tồn tại cho nhiều nguồn dữ liệu được sử dụng phổ biến như Box, Google Drive, Jira và Salesforce.
 
-- [Microsoft Graph Data Connect](https://learn.microsoft.com/en-us/graph/overview#access-microsoft-graph-data-at-scale-using-microsoft-graph-data-connect) provides a set of tools to streamline secure and scalable delivery of **Microsoft Graph data to popular Azure data stores**. The cached data serves as data sources for Azure development tools that you can use to build intelligent applications.
+- [Microsoft Graph Data Connect](https://learn.microsoft.com/en-us/graph/overview#access-microsoft-graph-data-at-scale-using-microsoft-graph-data-connect) cung cấp một bộ công cụ để hợp lý hóa việc cung cấp **dữ liệu Microsoft Graph một cách an toàn và có thể mở rộng cho các kho dữ liệu Azure phổ biến**. Dữ liệu được lưu vào bộ nhớ đệm đóng vai trò là nguồn dữ liệu cho các công cụ phát triển Azure mà bạn có thể sử dụng để xây dựng các ứng dụng thông minh.
 
-### Query Microsoft Graph by using REST
+### Truy vấn Microsoft Graph bằng cách sử dụng REST
 
-Microsoft Graph is a RESTful web API that enables you to access Microsoft Cloud service resources. After you register your app and get authentication tokens for a user or service, you can make requests to the Microsoft Graph API.
+Microsoft Graph là một API web RESTful cho phép bạn truy cập các tài nguyên dịch vụ Đám mây của Microsoft. Sau khi bạn đăng ký ứng dụng của mình và nhận mã thông báo xác thực cho người dùng hoặc dịch vụ, bạn có thể thực hiện các yêu cầu đến Microsoft Graph API.
 
-The Microsoft Graph API defines most of its resources, methods, and enumerations in the OData namespace, `microsoft.graph`, in the [Microsoft Graph metadata](https://learn.microsoft.com/en-us/graph/traverse-the-graph#microsoft-graph-api-metadata). A few API sets are defined in their sub-namespaces, such as the [call records API](https://learn.microsoft.com/en-us/graph/api/resources/callrecords-api-overview) which defines resources like [callRecord](https://learn.microsoft.com/en-us/graph/api/resources/callrecords-callrecord) in `microsoft.graph.callRecords`.
+Microsoft Graph API định nghĩa hầu hết các tài nguyên, phương thức và liệt kê của nó trong không gian tên OData, `microsoft.graph`, trong [siêu dữ liệu Microsoft Graph](https://learn.microsoft.com/en-us/graph/traverse-the-graph#microsoft-graph-api-metadata). Một vài bộ API được định nghĩa trong các không gian tên con của chúng, chẳng hạn như [API bản ghi cuộc gọi](https://learn.microsoft.com/en-us/graph/api/resources/callrecords-api-overview) định nghĩa các tài nguyên như [callRecord](https://learn.microsoft.com/en-us/graph/api/resources/callrecords-callrecord) trong `microsoft.graph.callRecords`.
 
-Unless explicitly specified in the corresponding topic, assume types, methods, and enumerations are part of the `microsoft.graph` namespace.
+Trừ khi được chỉ định rõ ràng trong chủ đề tương ứng, hãy giả định các loại, phương thức và liệt kê là một phần của không gian tên `microsoft.graph`.
 
-#### Call a REST API method
+#### Gọi một phương thức REST API
 
-To read from or write to a resource such as a user or an email message, construct a request that looks like the following sample:
+Để đọc hoặc ghi vào một tài nguyên như người dùng hoặc thư điện tử, hãy xây dựng một yêu cầu trông giống như ví dụ sau:
 
 ```http
 {HTTP method} https://graph.microsoft.com/{version}/{resource}?{query-parameters}
 ```
 
-The components of a request include:
+Các thành phần của một yêu cầu bao gồm:
 
-- `{HTTP method}` - The HTTP method used on the request to Microsoft Graph.
-- `{version}` - The version of the Microsoft Graph API your application is using.
-- `{resource}` - The resource in Microsoft Graph that you're referencing.
-- `{query-parameters}` - Optional OData query options or REST method parameters that customize the response.
+- `{HTTP method}` - Phương thức HTTP được sử dụng trong yêu cầu đến Microsoft Graph.
+- `{version}` - Phiên bản của Microsoft Graph API mà ứng dụng của bạn đang sử dụng.
+- `{resource}` - Tài nguyên trong Microsoft Graph mà bạn đang tham chiếu.
+- `{query-parameters}` - Các tùy chọn truy vấn OData tùy chọn hoặc các tham số phương thức REST tùy chỉnh phản hồi.
 
-After you make a request, a response is returned that includes:
+Sau khi bạn thực hiện một yêu cầu, một phản hồi được trả về bao gồm:
 
-- Status code - An HTTP status code that indicates success or failure.
-- Response message - The data that you requested or the result of the operation. The response message can be empty for some operations.
-- `nextLink` - If your request returns a lot of data, you need to page through it by using the URL returned in `@odata.nextLink`.
+- Mã trạng thái - Mã trạng thái HTTP cho biết thành công hay thất bại.
+- Thông điệp phản hồi - Dữ liệu bạn yêu cầu hoặc kết quả của hoạt động. Thông điệp phản hồi có thể trống cho một số hoạt động.
+- `nextLink` - Nếu yêu cầu của bạn trả về nhiều dữ liệu, bạn cần phân trang thông qua nó bằng cách sử dụng URL được trả về trong `@odata.nextLink`.
 
-#### HTTP methods
+#### Các phương thức HTTP
 
-Microsoft Graph uses the HTTP method on your request to determine what your request is doing. The API supports the following methods.
+Microsoft Graph sử dụng phương thức HTTP trên yêu cầu của bạn để xác định yêu cầu của bạn đang làm gì. API hỗ trợ các phương thức sau.
 
-| Method | Description                                  |
-| ------ | -------------------------------------------- |
-| GET    | Read data from a resource.                   |
-| POST   | Create a new resource, or perform an action. |
-| PATCH  | Update a resource with new values.           |
-| PUT    | Replace a resource with a new one.           |
-| DELETE | Remove a resource.                           |
+| Phương thức | Mô tả                                                 |
+| ----------- | ----------------------------------------------------- |
+| GET         | Đọc dữ liệu từ một tài nguyên.                        |
+| POST        | Tạo một tài nguyên mới, hoặc thực hiện một hành động. |
+| PATCH       | Cập nhật một tài nguyên với các giá trị mới.          |
+| PUT         | Thay thế một tài nguyên bằng một tài nguyên mới.      |
+| DELETE      | Xóa một tài nguyên.                                   |
 
-- For the CRUD methods `GET` and `DELETE`, no request body is required.
-- The `POST`, `PATCH`, and `PUT` methods require a request body specified in JSON format that contains additional information. Such as the values for properties of the resource.
+- Đối với các phương thức CRUD `GET` và `DELETE`, không yêu cầu phần thân yêu cầu.
+- Các phương thức `POST`, `PATCH` và `PUT` yêu cầu phần thân yêu cầu được chỉ định ở định dạng JSON chứa thông tin bổ sung. Chẳng hạn như các giá trị cho các thuộc tính của tài nguyên.
 
-#### Version
+#### Phiên bản
 
-Microsoft Graph currently supports two versions: `v1.0` and `beta`.
+Microsoft Graph hiện hỗ trợ hai phiên bản: `v1.0` và `beta`.
 
-- `v1.0` includes generally available APIs. Use the v1.0 version for all production apps.
-- `beta` includes APIs that are currently in preview. Because we might introduce breaking changes to our beta APIs, we recommend that you use the beta version only to test apps that are in development; don't use beta APIs in your production apps.
+- `v1.0` bao gồm các API khả dụng rộng rãi. Sử dụng phiên bản v1.0 cho tất cả các ứng dụng sản xuất.
+- `beta` bao gồm các API hiện đang ở dạng xem trước. Vì chúng tôi có thể giới thiệu các thay đổi phá vỡ cho các API beta của mình, chúng tôi khuyên bạn chỉ nên sử dụng phiên bản beta để kiểm tra các ứng dụng đang được phát triển; không sử dụng các API beta trong các ứng dụng sản xuất của bạn.
 
-#### Resource
+#### Tài nguyên
 
-A resource can be an entity or complex type, commonly defined with properties. Entities differ from complex types by always including an **id** property.
+Một tài nguyên có thể là một thực thể hoặc kiểu phức tạp, thường được định nghĩa với các thuộc tính. Các thực thể khác với các kiểu phức tạp ở chỗ chúng luôn bao gồm một thuộc tính **id**.
 
-Your URL includes the resource you're interacting with in the request, such as `me`, **user**, **group**, **drive**, and **site**. Often, top-level resources also include _relationships_, which you can use to access other resources, like `me/messages` or `me/drive`. You can also interact with resources using _methods_; for example, to send an email, use `me/sendMail`.
+URL của bạn bao gồm tài nguyên mà bạn đang tương tác trong yêu cầu, chẳng hạn như `me`, **user**, **group**, **drive** và **site**. Thông thường, các tài nguyên cấp cao nhất cũng bao gồm _mối quan hệ_, mà bạn có thể sử dụng để truy cập các tài nguyên khác, như `me/messages` hoặc `me/drive`. Bạn cũng có thể tương tác với các tài nguyên bằng cách sử dụng _phương thức_; ví dụ, để gửi email, hãy sử dụng `me/sendMail`.
 
-Each resource might require different permissions to access it. You often need a higher level of permissions to create or update a resource than to read it. For details about required permissions, see the method reference topic.
+Mỗi tài nguyên có thể yêu cầu các quyền khác nhau để truy cập nó. Bạn thường cần mức quyền cao hơn để tạo hoặc cập nhật một tài nguyên hơn là để đọc nó. Để biết chi tiết về các quyền bắt buộc, hãy xem chủ đề tham chiếu phương thức.
 
-#### Query parameters
+#### Tham số truy vấn
 
-Query parameters can be OData system query options, or other strings that a method accepts to customize its response.
+Các tham số truy vấn có thể là các tùy chọn truy vấn hệ thống OData, hoặc các chuỗi khác mà một phương thức chấp nhận để tùy chỉnh phản hồi của nó.
 
-You can use optional OData system query options to include more or fewer properties than the default response. You can filter the response for items that match a custom query, or provide another parameters for a method.
+Bạn có thể sử dụng các tùy chọn truy vấn hệ thống OData tùy chọn để bao gồm nhiều hoặc ít thuộc tính hơn so với phản hồi mặc định. Bạn có thể lọc phản hồi cho các mục khớp với một truy vấn tùy chỉnh, hoặc cung cấp các tham số khác cho một phương thức.
 
-For example, adding the following `filter` parameter restricts the messages returned with the `emailAddress` property of `jon@contoso.com`.
+Ví dụ, việc thêm tham số `filter` sau đây hạn chế các thông điệp được trả về với thuộc tính `emailAddress` của `jon@contoso.com`.
 
 ```http
 GET https://graph.microsoft.com/v1.0/me/messages?filter=emailAddress eq 'jon@contoso.com'
 ```
 
-#### Other resources
+#### Các tài nguyên khác
 
-Following are links to some tools you can use to build and test requests using Microsoft Graph APIs.
+Sau đây là các liên kết đến một số công cụ bạn có thể sử dụng để xây dựng và kiểm tra các yêu cầu bằng cách sử dụng Microsoft Graph API.
 
 - [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer)
 - [Postman](https://www.getpostman.com/)
 
-### Query Microsoft Graph by using SDKs
+### Truy vấn Microsoft Graph bằng cách sử dụng SDK
 
-The Microsoft Graph SDKs are designed to simplify building high-quality, efficient, and resilient applications that access Microsoft Graph. The SDKs include two components: a service library and a core library.
+Các SDK của Microsoft Graph được thiết kế để đơn giản hóa việc xây dựng các ứng dụng chất lượng cao, hiệu quả và linh hoạt truy cập Microsoft Graph. Các SDK bao gồm hai thành phần: một thư viện dịch vụ và một thư viện cốt lõi.
 
-The service library contains models and request builders that are generated from Microsoft Graph metadata to provide a rich and discoverable experience.
+Thư viện dịch vụ chứa các mô hình và trình xây dựng yêu cầu được tạo từ siêu dữ liệu Microsoft Graph để cung cấp trải nghiệm phong phú và dễ khám phá.
 
-The core library provides a set of features that enhance working with all the Microsoft Graph services. Embedded support for retry handling, secure redirects, transparent authentication, and payload compression, improve the quality of your application's interactions with Microsoft Graph, with no added complexity, while leaving you completely in control. The core library also provides support for common tasks such as paging through collections and creating batch requests.
+Thư viện cốt lõi cung cấp một tập hợp các tính năng nâng cao việc làm việc với tất cả các dịch vụ Microsoft Graph. Hỗ trợ tích hợp cho việc xử lý thử lại, chuyển hướng an toàn, xác thực minh bạch và nén tải trọng, cải thiện chất lượng tương tác của ứng dụng với Microsoft Graph, mà không làm tăng độ phức tạp, đồng thời vẫn giữ bạn hoàn toàn kiểm soát. Thư viện cốt lõi cũng cung cấp hỗ trợ cho các tác vụ phổ biến như phân trang thông qua các bộ sưu tập và tạo các yêu cầu theo lô.
 
-In this unit, you learn about the available SDKs and see some code examples of some of the most common operations.
+Trong đơn vị này, bạn sẽ tìm hiểu về các SDK có sẵn và xem một số ví dụ mã về các hoạt động phổ biến nhất.
 
-:information_source: The code samples in this unit are based on version 5.65 of the Microsoft Graph .NET SDK.
+:information_source: Các mẫu mã trong đơn vị này dựa trên phiên bản 5.65 của Microsoft Graph .NET SDK.
 
-#### Install the Microsoft Graph .NET SDK
+#### Cài đặt Microsoft Graph .NET SDK
 
-The Microsoft Graph .NET SDK is included in the following NuGet packages:
+Microsoft Graph .NET SDK được bao gồm trong các gói NuGet sau:
 
-- [Microsoft.Graph](https://github.com/microsoftgraph/msgraph-sdk-dotnet) - Contains the models and request builders for accessing the `v1.0` endpoint with the fluent API. Microsoft.Graph has a dependency on Microsoft.Graph.Core.
-- [Microsoft.Graph.Beta](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet) - Contains the models and request builders for accessing the `beta` endpoint with the fluent API. Microsoft.Graph.Beta has a dependency on Microsoft.Graph.Core.
-- [Microsoft.Graph.Core](https://github.com/microsoftgraph/msgraph-sdk-dotnet) - The core library for making calls to Microsoft Graph.
+- [Microsoft.Graph](https://github.com/microsoftgraph/msgraph-sdk-dotnet) - Chứa các mô hình và trình xây dựng yêu cầu để truy cập điểm cuối `v1.0` bằng API fluent. Microsoft.Graph có phụ thuộc vào Microsoft.Graph.Core.
+- [Microsoft.Graph.Beta](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet) - Chứa các mô hình và trình xây dựng yêu cầu để truy cập điểm cuối `beta` bằng API fluent. Microsoft.Graph.Beta có phụ thuộc vào Microsoft.Graph.Core.
+- [Microsoft.Graph.Core](https://github.com/microsoftgraph/msgraph-sdk-dotnet) - Thư viện cốt lõi để thực hiện các cuộc gọi đến Microsoft Graph.
 
-#### Create a Microsoft Graph client
+#### Tạo một máy khách Microsoft Graph
 
-The Microsoft Graph client is designed to make it simple to make calls to Microsoft Graph. You can use a single client instance for the lifetime of the application. The following code examples show how to create an instance of a Microsoft Graph client. The authentication provider handles acquiring access tokens for the application. The different application providers support different client scenarios. For details about which provider and options are appropriate for your scenario, see [Choose an Authentication Provider](https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers).
+Máy khách Microsoft Graph được thiết kế để đơn giản hóa việc thực hiện các cuộc gọi đến Microsoft Graph. Bạn có thể sử dụng một phiên bản máy khách duy nhất trong suốt vòng đời của ứng dụng. Các ví dụ mã sau đây cho thấy cách tạo một phiên bản máy khách Microsoft Graph. Nhà cung cấp xác thực xử lý việc lấy mã thông báo truy cập cho ứng dụng. Các nhà cung cấp ứng dụng khác nhau hỗ trợ các kịch bản máy khách khác nhau. Để biết chi tiết về nhà cung cấp và các tùy chọn phù hợp với kịch bản của bạn, hãy xem [Chọn Nhà cung cấp xác thực](https://learn.microsoft.com/en-us/graph/sdks/choose-authentication-providers).
 
 ```csharp
 var scopes = new[] { "User.Read" };
@@ -151,9 +151,9 @@ var deviceCodeCredential = new DeviceCodeCredential(
 var graphClient = new GraphServiceClient(deviceCodeCredential, scopes);
 ```
 
-#### Read information from Microsoft Graph
+#### Đọc thông tin từ Microsoft Graph
 
-To read information from Microsoft Graph, you first need to create a request object, and then run the `GET` method on the request.
+Để đọc thông tin từ Microsoft Graph, trước tiên bạn cần tạo một đối tượng yêu cầu, và sau đó chạy phương thức `GET` trên yêu cầu.
 
 ```csharp
 // GET https://graph.microsoft.com/v1.0/me
@@ -163,9 +163,9 @@ var user = await graphClient.Me
     .GetAsync();
 ```
 
-#### Retrieve a list of entities
+#### Truy xuất danh sách các thực thể
 
-Retrieving a list of entities is similar to retrieving a single entity except there are other options for configuring the request. The `$filter` query parameter can be used to reduce the result set to only those rows that match the provided condition. The `$orderBy` query parameter requests that the server provides the list of entities sorted by the specified properties.
+Truy xuất danh sách các thực thể tương tự như truy xuất một thực thể đơn lẻ ngoại trừ có các tùy chọn khác để cấu hình yêu cầu. Tham số truy vấn `$filter` có thể được sử dụng để giảm tập hợp kết quả xuống chỉ còn những hàng khớp với điều kiện được cung cấp. Tham số truy vấn `$orderBy` yêu cầu máy chủ cung cấp danh sách các thực thể được sắp xếp theo các thuộc tính đã chỉ định.
 
 ```csharp
 // GET https://graph.microsoft.com/v1.0/me/messages?
@@ -180,9 +180,9 @@ var messages = await graphClient.Me.Messages
     });
 ```
 
-#### Delete an entity
+#### Xóa một thực thể
 
-Delete requests are constructed in the same way as requests to retrieve an entity, but use a `DELETE` request instead of a `GET`.
+Các yêu cầu xóa được xây dựng tương tự như các yêu cầu truy xuất một thực thể, nhưng sử dụng yêu cầu `DELETE` thay vì `GET`.
 
 ```csharp
 // DELETE https://graph.microsoft.com/v1.0/me/messages/{message-id}
@@ -191,9 +191,9 @@ await graphClient.Me.Messages[messageId]
     .DeleteAsync();
 ```
 
-#### Create a new entity
+#### Tạo một thực thể mới
 
-For fluent style and template-based SDKs, new items can be added to collections with a `POST` method.
+Đối với các SDK kiểu fluent và dựa trên mẫu, các mục mới có thể được thêm vào bộ sưu tập bằng phương thức `POST`.
 
 ```csharp
 // POST https://graph.microsoft.com/v1.0/me/calendars
@@ -206,49 +206,49 @@ var newCalendar = await graphClient.Me.Calendars
     .PostAsync(calendar);
 ```
 
-#### Other resources
+#### Các tài nguyên khác
 
-- [Microsoft Graph REST API v1.0 reference](https://learn.microsoft.com/en-us/graph/api/overview)
+- [Tham chiếu Microsoft Graph REST API v1.0](https://learn.microsoft.com/en-us/graph/api/overview)
 
-### Apply best practices to Microsoft Graph
+### Áp dụng các phương pháp hay nhất cho Microsoft Graph
 
-This unit describes best practices that you can apply to help your applications get the most out of Microsoft Graph and make your application more reliable for end users.
+Đơn vị này mô tả các phương pháp hay nhất mà bạn có thể áp dụng để giúp các ứng dụng của bạn khai thác tối đa Microsoft Graph và làm cho ứng dụng của bạn đáng tin cậy hơn cho người dùng cuối.
 
-#### Authentication
+#### Xác thực
 
-To access the data in Microsoft Graph, your application needs to acquire an OAuth 2.0 access token, and present it to Microsoft Graph in either of the following methods:
+Để truy cập dữ liệu trong Microsoft Graph, ứng dụng của bạn cần lấy mã thông báo truy cập OAuth 2.0, và trình bày nó cho Microsoft Graph theo một trong các phương pháp sau:
 
-- The HTTP _Authorization_ request header, as a _Bearer_ token
-- The graph client constructor, when using a Microsoft Graph client library
+- Tiêu đề yêu cầu HTTP _Authorization_, dưới dạng mã thông báo _Bearer_
+- Hàm tạo máy khách đồ thị, khi sử dụng thư viện máy khách Microsoft Graph
 
-Use the Microsoft Authentication Library API, [MSAL](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-libraries) to acquire the access token to Microsoft Graph.
+Sử dụng API Thư viện xác thực của Microsoft, [MSAL](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-v2-libraries) để lấy mã thông báo truy cập vào Microsoft Graph.
 
-#### Consent and authorization
+#### Sự đồng ý và ủy quyền
 
-Apply the following best practices for consent and authorization in your app:
+Áp dụng các phương pháp hay nhất sau đây cho sự đồng ý và ủy quyền trong ứng dụng của bạn:
 
-- **Use least privilege**. Only request permissions that are necessary, and only when you need them. For the APIs, your application calls check the permissions section in the method topics. For example, see [creating a user](https://learn.microsoft.com/en-us/graph/api/user-post-users) and choose the least privileged permissions.
-- **Use the correct permission type based on scenarios**. If you're building an interactive application where a signed in user is present, your application should use delegated permissions. If, however, your application runs without a signed-in user, such as a background service or daemon, your application should use application permissions.
+- **Sử dụng ít đặc quyền nhất**. Chỉ yêu cầu các quyền cần thiết, và chỉ khi bạn cần chúng. Đối với các API, ứng dụng của bạn gọi kiểm tra phần quyền trong các chủ đề phương thức. Ví dụ, xem [tạo người dùng](https://learn.microsoft.com/en-us/graph/api/user-post-users) và chọn các quyền ít đặc quyền nhất.
+- **Sử dụng đúng loại quyền dựa trên các kịch bản**. Nếu bạn đang xây dựng một ứng dụng tương tác có người dùng đã đăng nhập, ứng dụng của bạn nên sử dụng các quyền được ủy quyền. Tuy nhiên, nếu ứng dụng của bạn chạy mà không có người dùng đã đăng nhập, chẳng hạn như dịch vụ nền hoặc daemon, ứng dụng của bạn nên sử dụng các quyền ứng dụng.
 
-  :stop_sign: Using application permissions for interactive scenarios can put your application at compliance and security risk. Be sure to check user's privileges to ensure they don't have undesired access to information, or are circumnavigating policies configured by an administrator.
+  :stop_sign: Việc sử dụng các quyền ứng dụng cho các kịch bản tương tác có thể khiến ứng dụng của bạn gặp rủi ro về tuân thủ và bảo mật. Hãy đảm bảo kiểm tra các đặc quyền của người dùng để đảm bảo họ không có quyền truy cập không mong muốn vào thông tin, hoặc đang đi vòng các chính sách được quản trị viên cấu hình.
 
-- **Consider the end user and admin experience**. This will directly affect end user and admin experiences. For example:
+- **Xem xét trải nghiệm người dùng cuối và quản trị viên**. Điều này sẽ ảnh hưởng trực tiếp đến trải nghiệm người dùng cuối và quản trị viên. Ví dụ:
 
-  - Consider who is consenting to your application, either end users or administrators, and configure your application to [request permissions appropriately](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent).
-  - Ensure that you understand the difference between [static, dynamic, and incremental consent](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#consent-types).
+  - Xem xét ai đang đồng ý với ứng dụng của bạn, người dùng cuối hay quản trị viên, và cấu hình ứng dụng của bạn để [yêu cầu quyền một cách thích hợp](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent).
+  - Đảm bảo rằng bạn hiểu sự khác biệt giữa [sự đồng ý tĩnh, động và tăng dần](https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#consent-types).
 
-- **Consider multi-tenant applications**. Expect customers to have various application and consent controls in different states. For example:
+- **Xem xét các ứng dụng đa đối tượng thuê**. Kỳ vọng khách hàng có nhiều ứng dụng và kiểm soát sự đồng ý ở các trạng thái khác nhau. Ví dụ:
 
-  - Tenant administrators can disable the ability for end users to consent to applications. In this case, an administrator would need to consent on behalf of their users.
-  - Tenant administrators can set custom authorization policies such as blocking users from reading other user's profiles, or limiting self-service group creation to a limited set of users. In this case, your application should expect to handle 403 error response when acting on behalf of a user.
+  - Quản trị viên đối tượng thuê có thể tắt khả năng cho người dùng cuối đồng ý với các ứng dụng. Trong trường hợp này, quản trị viên sẽ cần đồng ý thay mặt cho người dùng của họ.
+  - Quản trị viên đối tượng thuê có thể đặt các chính sách ủy quyền tùy chỉnh như chặn người dùng đọc hồ sơ của người dùng khác, hoặc giới hạn việc tạo nhóm tự phục vụ cho một tập hợp người dùng giới hạn. Trong trường hợp này, ứng dụng của bạn nên mong đợi xử lý phản hồi lỗi 403 khi hành động thay mặt cho người dùng.
 
-#### Handle responses effectively
+#### Xử lý phản hồi hiệu quả
 
-Depending on the requests you make to Microsoft Graph, your applications should be prepared to handle different types of responses. The following are some of the most important practices to follow to ensure that your application behaves reliably and predictably for your end users. For example:
+Tùy thuộc vào các yêu cầu bạn gửi đến Microsoft Graph, các ứng dụng của bạn nên được chuẩn bị để xử lý các loại phản hồi khác nhau. Sau đây là một số thực hành quan trọng nhất cần tuân theo để đảm bảo rằng ứng dụng của bạn hoạt động đáng tin cậy và có thể dự đoán được cho người dùng cuối của bạn. Ví dụ:
 
-- **Pagination**: When querying resource collections, you should expect that Microsoft Graph will return the result set in multiple pages, due to server-side page size limits. Your application should always handle the possibility that the responses are paged in nature, and use the `@odata.nextLink` property to obtain the next paged set of results, until all pages of the result set have been read. The final page won't contain an `@odata.nextLink` property. For more information, visit [paging](https://learn.microsoft.com/en-us/graph/paging).
-- **Evolvable enumerations**: Adding members to existing enumerations can break applications already using these enums. Evolvable enums are a mechanism that Microsoft Graph API uses to add new members to existing enumerations without causing a breaking change for applications. By default, a GET operation returns only known members for properties of evolvable enum types and your application needs to handle only the known members. If you design your application to handle unknown members as well, you can opt in to receive those members by using an HTTP `Prefer` request header.
+- **Phân trang**: Khi truy vấn các bộ sưu tập tài nguyên, bạn nên mong đợi rằng Microsoft Graph sẽ trả về tập hợp kết quả trong nhiều trang, do giới hạn kích thước trang phía máy chủ. Ứng dụng của bạn luôn nên xử lý khả năng rằng các phản hồi có tính chất phân trang, và sử dụng thuộc tính `@odata.nextLink` để lấy tập hợp kết quả được phân trang tiếp theo, cho đến khi tất cả các trang của tập hợp kết quả đã được đọc. Trang cuối cùng sẽ không chứa thuộc tính `@odata.nextLink`. Để biết thêm thông tin, hãy truy cập [phân trang](https://learn.microsoft.com/en-us/graph/paging).
+- **Các liệt kê có thể phát triển**: Việc thêm các thành viên vào các liệt kê hiện có có thể làm hỏng các ứng dụng đã sử dụng các enum này. Các enum có thể phát triển là một cơ chế mà Microsoft Graph API sử dụng để thêm các thành viên mới vào các liệt kê hiện có mà không gây ra thay đổi phá vỡ cho các ứng dụng. Theo mặc định, một hoạt động GET chỉ trả về các thành viên đã biết cho các thuộc tính của các loại enum có thể phát triển và ứng dụng của bạn chỉ cần xử lý các thành viên đã biết. Nếu bạn thiết kế ứng dụng của mình để xử lý các thành viên không xác định, bạn có thể chọn nhận các thành viên đó bằng cách sử dụng tiêu đề yêu cầu HTTP `Prefer`.
 
-#### Storing data locally
+#### Lưu trữ dữ liệu cục bộ
 
-Your application should ideally make calls to Microsoft Graph to retrieve data in real time as necessary. You should only cache or store data locally necessary for a specific scenario. If that use case is covered by your terms of use and privacy policy, and doesn't violate the [Microsoft APIs Terms of Use](https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use?context=/graph/context), your application should also implement proper retention and deletion policies.
+Ứng dụng của bạn lý tưởng nên thực hiện các cuộc gọi đến Microsoft Graph để truy xuất dữ liệu trong thời gian thực khi cần thiết. Bạn chỉ nên lưu vào bộ nhớ đệm hoặc lưu trữ dữ liệu cục bộ cần thiết cho một kịch bản cụ thể. Nếu trường hợp sử dụng đó được bao phủ bởi các điều khoản sử dụng và chính sách quyền riêng tư của bạn, và không vi phạm [Điều khoản sử dụng API của Microsoft](https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use?context=/graph/context), ứng dụng của bạn cũng nên triển khai các chính sách lưu giữ và xóa thích hợp.

@@ -1,239 +1,239 @@
 # Azure Functions
 
-## Explore Azure Functions
+## Khám phá Azure Functions
 
-Azure Functions lets you develop serverless applications on Microsoft Azure. You can write just the code you need for the problem at hand, without worrying about a whole application or the infrastructure to run it.
+Azure Functions cho phép bạn phát triển các ứng dụng không máy chủ trên Microsoft Azure. Bạn có thể viết đúng đoạn mã mình cần cho vấn đề đang gặp phải, mà không phải lo lắng về toàn bộ ứng dụng hay cơ sở hạ tầng để chạy nó.
 
-### Discover Azure Functions
+### Khám phá Azure Functions
 
-Azure Functions is a serverless solution that allows you to write less code, maintain less infrastructure, and save on costs. Instead of worrying about deploying and maintaining servers, the cloud infrastructure provides all the up-to-date resources needed to keep your applications running.
+Azure Functions là một giải pháp không máy chủ cho phép bạn viết ít mã hơn, duy trì ít cơ sở hạ tầng hơn và tiết kiệm chi phí. Thay vì lo lắng về việc triển khai và duy trì máy chủ, cơ sở hạ tầng đám mây cung cấp tất cả các tài nguyên cập nhật cần thiết để giữ cho các ứng dụng của bạn hoạt động.
 
-We often build systems to react to a series of critical events. Whether you're building a web API, responding to database changes, processing IoT data streams, or even managing message queues - every application needs a way to run some code as these events occur.
+Chúng tôi thường xây dựng các hệ thống để phản ứng với một loạt các sự kiện quan trọng. Cho dù bạn đang xây dựng một API web, phản hồi các thay đổi cơ sở dữ liệu, xử lý luồng dữ liệu IoT hay thậm chí quản lý hàng đợi thông điệp - mọi ứng dụng đều cần một cách để chạy một số mã khi các sự kiện này xảy ra.
 
-Azure Functions supports _triggers_, which are ways to start execution of your code, and _bindings_, which are ways to simplify coding for input and output data. There are other integration and automation services in Azure and they all can solve integration problems and automate business processes. They can all define input, actions, conditions, and output.
+Azure Functions hỗ trợ _triggers_ (kích hoạt), là các cách để bắt đầu thực thi mã của bạn, và _bindings_ (ràng buộc), là các cách để đơn giản hóa việc viết mã cho dữ liệu đầu vào và đầu ra. Có các dịch vụ tích hợp và tự động hóa khác trong Azure và tất cả chúng đều có thể giải quyết các vấn đề tích hợp và tự động hóa các quy trình kinh doanh. Tất cả chúng đều có thể định nghĩa đầu vào, hành động, điều kiện và đầu ra.
 
-#### Compare Azure Functions and Azure Logic Apps
+#### So sánh Azure Functions và Azure Logic Apps
 
-Both Functions and Logic Apps are Azure Services that enable serverless workloads. Azure Functions is a serverless compute service, whereas Azure Logic Apps is a serverless workflow integration platform. Both can create complex _orchestrations_. An orchestration is a collection of functions or steps, called actions in Logic Apps, that are executed to accomplish a complex task.
+Cả Functions và Logic Apps đều là các dịch vụ Azure cho phép khối lượng công việc không máy chủ. Azure Functions là một dịch vụ tính toán không máy chủ, trong khi Azure Logic Apps là một nền tảng tích hợp quy trình làm việc không máy chủ. Cả hai đều có thể tạo ra các _orchestrations_ (điều phối) phức tạp. Một orchestration là một tập hợp các hàm hoặc các bước, được gọi là các hành động trong Logic Apps, được thực thi để hoàn thành một tác vụ phức tạp.
 
-For Azure Functions, you develop orchestrations by writing code and using the [Durable Functions extension](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview). For Logic Apps, you create orchestrations by using a GUI or editing configuration files.
+Đối với Azure Functions, bạn phát triển các orchestration bằng cách viết mã và sử dụng [tiện ích mở rộng Durable Functions](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview). Đối với Logic Apps, bạn tạo các orchestration bằng cách sử dụng giao diện người dùng đồ họa (GUI) hoặc chỉnh sửa các tệp cấu hình.
 
-The following table lists some of the key differences between Functions and Logic Apps:
+Bảng sau liệt kê một số khác biệt chính giữa Functions và Logic Apps:
 
-| Topic             | Azure Functions                                                       | Logic Apps                                                                                             |
+| Chủ đề             | Azure Functions                                                       | Logic Apps                                                                                             |
 | ----------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Development       | Code-first (imperative)                                               | Designer-first (declarative)                                                                           |
-| Connectivity      | About a dozen built-in binding types, write code for custom bindings  | Large collection of connectors, Enterprise Integration Pack for B2B scenarios, build custom connectors |
-| Actions           | Each activity is an Azure function; write code for activity functions | Large collection of ready-made actions                                                                 |
-| Monitoring        | Azure Application Insights                                            | Azure portal, Azure Monitor logs                                                                       |
-| Management        | REST API, Visual Studio                                               | Azure portal, REST API, PowerShell, Visual Studio                                                      |
-| Execution context | Runs in Azure, or locally                                             | Runs in Azure, locally, or on premises                                                                 |
+| Phát triển       | Ưu tiên mã (mệnh lệnh)                                               | Ưu tiên thiết kế (khai báo)                                                                           |
+| Kết nối      | Khoảng một tá loại ràng buộc tích hợp, viết mã cho các ràng buộc tùy chỉnh  | Bộ sưu tập lớn các trình kết nối, Gói tích hợp doanh nghiệp cho các kịch bản B2B, xây dựng các trình kết nối tùy chỉnh |
+| Hành động           | Mỗi hoạt động là một Azure function; viết mã cho các hàm hoạt động | Bộ sưu tập lớn các hành động có sẵn                                                                 |
+| Giám sát        | Azure Application Insights                                            | Cổng thông tin Azure, nhật ký Azure Monitor                                                                       |
+| Quản lý        | API REST, Visual Studio                                               | Cổng thông tin Azure, API REST, PowerShell, Visual Studio                                |
+| Ngữ cảnh thực thi | Chạy trong Azure, hoặc cục bộ                                             | Chạy trong Azure, cục bộ, hoặc tại chỗ                                                                |
 
-#### Compare Functions and WebJobs
+#### So sánh Functions và WebJobs
 
-Like Azure Functions, Azure App Service WebJobs with the WebJobs SDK is a code-first integration service that is designed for developers. Both are built on Azure App Service and support features such as source control integration, authentication, and monitoring with Application Insights integration.
+Giống như Azure Functions, Azure App Service WebJobs với WebJobs SDK là một dịch vụ tích hợp ưu tiên mã được thiết kế cho các nhà phát triển. Cả hai đều được xây dựng trên Azure App Service và hỗ trợ các tính năng như tích hợp kiểm soát nguồn, xác thực và giám sát với tích hợp Application Insights.
 
-Azure Functions is built on the WebJobs SDK, so it shares many of the same event triggers and connections to other Azure services. Here are some factors to consider when you're choosing between Azure Functions and WebJobs with the WebJobs SDK:
+Azure Functions được xây dựng trên WebJobs SDK, vì vậy nó chia sẻ nhiều trình kích hoạt sự kiện và kết nối đến các dịch vụ Azure khác. Dưới đây là một số yếu tố cần xem xét khi bạn đang chọn giữa Azure Functions và WebJobs với WebJobs SDK:
 
-| Factor                                      | Functions                                                                                                                                                                 | WebJobs with WebJobs SDK                                                                                                             |
+| Yếu tố                                      | Functions                                                                                                                                                                 | WebJobs với WebJobs SDK                                                                                                             |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Serverless app model with automatic scaling | Yes                                                                                                                                                                       | No                                                                                                                                   |
-| Develop and test in browser                 | Yes                                                                                                                                                                       | No                                                                                                                                   |
-| Pay-per-use pricing                         | Yes                                                                                                                                                                       | No                                                                                                                                   |
-| Integration with Logic Apps                 | Yes                                                                                                                                                                       | No                                                                                                                                   |
-| Trigger events                              | Timer<br>Azure Storage queues and blobs<br>Azure Service Bus queues and topics<br>Azure Cosmos DB<br>Azure Event Hubs<br>HTTP/WebHook (GitHub, Slack)<br>Azure Event Grid | Timer<br>Azure Storage queues and blobs<br>Azure Service Bus queues and topics<br>Azure Cosmos DB<br>Azure Event Hubs<br>File system |
+| Mô hình ứng dụng không máy chủ với khả năng tự động thay đổi quy mô | Có                                                                                                                                                                       | Không                                                                                                                                   |
+| Phát triển và kiểm tra trong trình duyệt                 | Có                                                                                                                                                                       | Không                                                                                                                                   |
+| Định giá theo mức sử dụng                         | Có                                                                                                                                                                       | Không                                                                                                                                   |
+| Tích hợp với Logic Apps                 | Có                                                                                                                                                                       | Không                                                                                                                                   |
+| Kích hoạt sự kiện                              | Hẹn giờ<br>Hàng đợi và blob Azure Storage<br>Hàng đợi và chủ đề Azure Service Bus<br>Azure Cosmos DB<br>Azure Event Hubs<br>HTTP/Webhook (GitHub, Slack)<br>Azure Event Grid | Hẹn giờ<br>Hàng đợi và blob Azure Storage<br>Hàng đợi và chủ đề Azure Service Bus<br>Azure Cosmos DB<br>Azure Event Hubs<br>Hệ thống tệp |
 
-Azure Functions offers more developer productivity than Azure App Service WebJobs does. It also offers more options for programming languages, development environments, Azure service integration, and pricing. For most scenarios, it's the best choice.
+Azure Functions mang lại năng suất phát triển cao hơn so với Azure App Service WebJobs. Nó cũng cung cấp nhiều tùy chọn hơn cho ngôn ngữ lập trình, môi trường phát triển, tích hợp dịch vụ Azure và định giá. Đối với hầu hết các kịch bản, đây là lựa chọn tốt nhất.
 
-### Compare Azure Functions hosting options
+### So sánh các tùy chọn lưu trữ Azure Functions
 
-When you create a function app in Azure, you must choose a hosting plan for your app. Azure provides you with these hosting options for your function code:
+Khi bạn tạo một ứng dụng hàm trong Azure, bạn phải chọn một gói lưu trữ cho ứng dụng của mình. Azure cung cấp cho bạn các tùy chọn lưu trữ này cho mã hàm của bạn:
 
-| Hosting option                                                                                                 | Service              | Availability             | Container support |
+| Tùy chọn lưu trữ                                                                                                 | Dịch vụ              | Tính khả dụng             | Hỗ trợ container |
 | -------------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------ | ----------------- |
-| **[Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan)**               | Azure Functions      | Generally available (GA) | None              |
-| **[Flex Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan)**     | Azure Functions      | GA                       | None              |
+| **[Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/consumption-plan)**               | Azure Functions      | Khả dụng rộng rãi (GA) | Không              |
+| **[Flex Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan)**     | Azure Functions      | GA                       | Không              |
 | **[Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan)**             | Azure Functions      | GA                       | Linux             |
 | **[Dedicated plan](https://learn.microsoft.com/en-us/azure/azure-functions/dedicated-plan)**                   | Azure Functions      | GA                       | Linux             |
 | **[Container Apps](https://learn.microsoft.com/en-us/azure/azure-functions/functions-container-apps-hosting)** | Azure Container Apps | GA                       | Linux             |
 
-Azure App Service infrastructure facilitates Azure Functions hosting on both Linux and Windows virtual machines. The hosting option you choose dictates the following behaviors:
+Cơ sở hạ tầng Azure App Service tạo điều kiện cho việc lưu trữ Azure Functions trên cả máy ảo Linux và Windows. Tùy chọn lưu trữ bạn chọn quyết định các hành vi sau:
 
-- How your function app is scaled.
-- The resources available to each function app instance.
-- Support for advanced functionality, such as Azure Virtual Network connectivity.
-- Support for Linux containers.
+- Cách ứng dụng hàm của bạn được mở rộng quy mô.
+- Các tài nguyên có sẵn cho mỗi phiên bản ứng dụng hàm.
+- Hỗ trợ các chức năng nâng cao, chẳng hạn như kết nối Mạng ảo Azure.
+- Hỗ trợ các container Linux.
 
-The plan you choose also impacts the costs for running your function code.
+Gói bạn chọn cũng ảnh hưởng đến chi phí chạy mã hàm của bạn.
 
-#### Overview of plans
+#### Tổng quan về các gói
 
-Following is a summary of the benefits of the various hosting options:
+Sau đây là tóm tắt các lợi ích của các tùy chọn lưu trữ khác nhau:
 
-##### Consumption plan
+##### Gói Consumption
 
-The Consumption plan is the default hosting plan. Pay for compute resources only when your functions are running (pay-as-you-go) with automatic scale. On the Consumption plan, instances of the Functions host are dynamically added and removed based on the number of incoming events.
+Gói Consumption là gói lưu trữ mặc định. Thanh toán cho các tài nguyên tính toán chỉ khi các hàm của bạn đang chạy (trả tiền theo mức sử dụng) với khả năng tự động thay đổi quy mô. Trên gói Consumption, các phiên bản của máy chủ Functions được thêm và xóa động dựa trên số lượng sự kiện đến.
 
-##### Flex Consumption plan
+##### Gói Flex Consumption
 
-Get high scalability with compute choices, virtual networking, and pay-as-you-go billing. On the Flex Consumption plan, instances of the Functions host are dynamically added and removed based on the configured per instance concurrency and the number of incoming events.
+Có được khả năng mở rộng cao với các lựa chọn tính toán, mạng ảo và thanh toán theo mức sử dụng. Trên gói Flex Consumption, các phiên bản của máy chủ Functions được thêm và xóa động dựa trên đồng thời mỗi phiên bản đã cấu hình và số lượng sự kiện đến.
 
-You can reduce cold starts by specifying the number of pre-provisioned (always ready) instances. Scales automatically based on demand.
+Bạn có thể giảm thời gian khởi động nguội bằng cách chỉ định số lượng phiên bản được cung cấp trước (luôn sẵn sàng). Tự động thay đổi quy mô dựa trên nhu cầu.
 
-##### Premium plan
+##### Gói Premium
 
-Automatically scales based on demand using prewarmed workers, which run applications with no delay after being idle, runs on more powerful instances, and connects to virtual networks.
+Tự động thay đổi quy mô dựa trên nhu cầu sử dụng các worker được làm nóng trước, chạy các ứng dụng không bị trễ sau khi không hoạt động, chạy trên các phiên bản mạnh mẽ hơn và kết nối với các mạng ảo.
 
-Consider the Azure Functions Premium plan in the following situations:
+Xem xét gói Azure Functions Premium trong các tình huống sau:
 
-- Your function apps run continuously, or nearly continuously.
-- You want more control of your instances and want to deploy multiple function apps on the same plan with event-driven scaling.
-- You have a high number of small executions and a high execution bill, but low GB seconds in the Consumption plan.
-- You need more CPU or memory options than are provided by consumption plans.
-- Your code needs to run longer than the maximum execution time allowed on the Consumption plan.
-- You require virtual network connectivity.
-- You want to provide a custom Linux image in which to run your functions.
+- Ứng dụng hàm của bạn chạy liên tục hoặc gần như liên tục.
+- Bạn muốn kiểm soát nhiều hơn các phiên bản của mình và muốn triển khai nhiều ứng dụng hàm trên cùng một gói với khả năng thay đổi quy mô theo sự kiện.
+- Bạn có số lượng thực thi nhỏ lớn và hóa đơn thực thi cao, nhưng GB-giây thấp trong gói Consumption.
+- Bạn cần nhiều tùy chọn CPU hoặc bộ nhớ hơn so với các gói Consumption.
+- Mã của bạn cần chạy lâu hơn thời gian thực thi tối đa cho phép trên gói Consumption.
+- Bạn yêu cầu kết nối mạng ảo.
+- Bạn muốn cung cấp một hình ảnh Linux tùy chỉnh để chạy các hàm của mình.
 
-##### Dedicated plan
+##### Gói Dedicated
 
-Run your functions within an App Service plan at regular App Service plan rates. Best for long-running scenarios where Durable Functions can't be used.
+Chạy các hàm của bạn trong một gói App Service với mức giá gói App Service thông thường. Tốt nhất cho các kịch bản chạy dài nơi Durable Functions không thể được sử dụng.
 
-Consider an App Service plan in the following situations:
+Xem xét một gói App Service trong các tình huống sau:
 
-- You must have fully predictable billing, or you need to manually scale instances.
-- You want to run multiple web apps and function apps on the same plan
-- You need access to larger compute size choices.
-- Full compute isolation and secure network access provided by an App Service Environment (ASE).
-- High memory usage and high scale (ASE).
+- Bạn phải có hóa đơn có thể dự đoán hoàn toàn, hoặc bạn cần mở rộng quy mô các phiên bản theo cách thủ công.
+- Bạn muốn chạy nhiều ứng dụng web và ứng dụng hàm trên cùng một gói
+- Bạn cần truy cập vào các lựa chọn kích thước tính toán lớn hơn.
+- Cô lập tính toán hoàn toàn và truy cập mạng an toàn được cung cấp bởi một App Service Environment (ASE).
+- Sử dụng bộ nhớ cao và quy mô lớn (ASE).
 
 ##### Container Apps
 
-Create and deploy containerized function apps in a fully managed environment hosted by Azure Container Apps.
+Tạo và triển khai các ứng dụng hàm được đóng gói trong một môi trường được quản lý hoàn toàn được lưu trữ bởi Azure Container Apps.
 
-Use the Azure Functions programming model to build event-driven, serverless, cloud native function apps. Run your functions alongside other microservices, APIs, websites, and workflows as container-hosted programs.
+Sử dụng mô hình lập trình Azure Functions để xây dựng các ứng dụng hàm gốc đám mây, không máy chủ, dựa trên sự kiện. Chạy các hàm của bạn cùng với các vi dịch vụ, API, trang web và quy trình làm việc khác dưới dạng các chương trình được lưu trữ trong container.
 
-Consider hosting your functions on Container Apps in the following situations:
+Xem xét lưu trữ các hàm của bạn trên Container Apps trong các tình huống sau:
 
-- You want to package custom libraries with your function code to support line-of-business apps.
-- You need to migrate code execution from on-premises or legacy apps to cloud native microservices running in containers.
-- You want to avoid the overhead and complexity of managing Kubernetes clusters and dedicated compute.
-- You need the high-end processing power provided by dedicated CPU compute resources for your functions.
+- Bạn muốn đóng gói các thư viện tùy chỉnh với mã hàm của bạn để hỗ trợ các ứng dụng nghiệp vụ.
+- Bạn cần di chuyển việc thực thi mã từ các ứng dụng tại chỗ hoặc cũ sang các vi dịch vụ gốc đám mây chạy trong các container.
+- Bạn muốn tránh chi phí và sự phức tạp của việc quản lý các cụm Kubernetes và tính toán chuyên dụng.
+- Bạn cần sức mạnh xử lý cao cấp được cung cấp bởi các tài nguyên tính toán CPU chuyên dụng cho các hàm của bạn.
 
-#### Function app time-out duration
+#### Thời gian chờ của ứng dụng hàm
 
-The `functionTimeout` property in the _host.json_ project file specifies the time-out duration for functions in a function app. This property applies specifically to function executions. After the trigger starts function execution, the function needs to return/respond within the time-out duration.
+Thuộc tính `functionTimeout` trong tệp dự án _host.json_ chỉ định thời gian chờ cho các hàm trong một ứng dụng hàm. Thuộc tính này áp dụng cụ thể cho việc thực thi hàm. Sau khi trình kích hoạt bắt đầu thực thi hàm, hàm cần trả về/phản hồi trong thời gian chờ.
 
-The following table shows the default and maximum values (in minutes) for specific plans:
+Bảng sau cho thấy các giá trị mặc định và tối đa (tính bằng phút) cho các gói cụ thể:
 
-| Plan                  | Default | Maximum¹   |
+| Gói                  | Mặc định | Tối đa¹   |
 | --------------------- | ------- | ---------- |
-| Flex Consumption plan | 30      | Unbounded² |
-| Premium plan          | 30⁴     | Unbounded² |
-| Dedicated plan        | 30⁴     | Unbounded³ |
-| Container Apps        | 30      | Unbounded⁵ |
-| Consumption plan      | 5       | 10         |
+| Gói Flex Consumption | 30      | Không giới hạn² |
+| Gói Premium          | 30⁴     | Không giới hạn² |
+| Gói Dedicated        | 30⁴     | Không giới hạn³ |
+| Container Apps        | 30      | Không giới hạn⁵ |
+| Gói Consumption      | 5       | 10         |
 
-¹ Regardless of the function app time-out setting, 230 seconds is the maximum amount of time that an HTTP triggered function can take to respond to a request. This is because of the default idle time-out of Azure Load Balancer. For longer processing times, consider using the [Durable Functions async pattern](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview#async-http) or defer the actual work and return an immediate response.  
-² There's no maximum execution time-out duration enforced. However, the grace period given to a function execution is 60 minutes during scale in for the Flex Consumption and Premium plans, and a grace period of 10 minutes is given during platform updates.  
-³ Requires the App Service plan be set to [Always On](https://learn.microsoft.com/en-us/azure/azure-functions/dedicated-plan#always-on). A grace period of 10 minutes is given during platform updates.  
-⁴ The default time-out for version 1.x of the Functions host runtime is _unbounded_.  
-⁵ When the minimum number of replicas is set to zero, the default time-out depends on the specific triggers used in the app.
+¹ Bất kể cài đặt thời gian chờ của ứng dụng hàm, 230 giây là thời gian tối đa mà một hàm được kích hoạt HTTP có thể mất để phản hồi một yêu cầu. Điều này là do thời gian chờ không hoạt động mặc định của Azure Load Balancer. Đối với thời gian xử lý dài hơn, hãy xem xét sử dụng [mô hình không đồng bộ Durable Functions](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview#async-http) hoặc hoãn công việc thực tế và trả về một phản hồi ngay lập tức.  
+² Không có thời gian chờ thực thi tối đa nào được áp dụng. Tuy nhiên, thời gian gia hạn được cấp cho một lần thực thi hàm là 60 phút trong quá trình mở rộng quy mô cho các gói Flex Consumption và Premium, và thời gian gia hạn là 10 phút trong quá trình cập nhật nền tảng.  
+³ Yêu cầu gói App Service được đặt thành [Always On](https://learn.microsoft.com/en-us/azure/azure-functions/dedicated-plan#always-on). Thời gian gia hạn là 10 phút trong quá trình cập nhật nền tảng.  
+⁴ Thời gian chờ mặc định cho phiên bản 1.x của thời gian chạy máy chủ Functions là _không giới hạn_.  
+⁵ Khi số lượng bản sao tối thiểu được đặt thành 0, thời gian chờ mặc định phụ thuộc vào các trình kích hoạt cụ thể được sử dụng trong ứng dụng.
 
-#### Storage account requirements
+#### Yêu cầu tài khoản lưu trữ
 
-On any plan, a function app requires a general Azure Storage account, which supports Azure Blob, Queue, Files, and Table storage. This is because Functions rely on Azure Storage for operations such as managing triggers and logging function executions, but some storage accounts don't support queues and tables.
+Trên bất kỳ gói nào, một ứng dụng hàm yêu cầu một tài khoản Azure Storage chung, hỗ trợ Azure Blob, Queue, Files và Table storage. Điều này là do Functions dựa vào Azure Storage cho các hoạt động như quản lý trình kích hoạt và ghi nhật ký thực thi hàm, nhưng một số tài khoản lưu trữ không hỗ trợ hàng đợi và bảng.
 
-The same storage account used by your function app can also be used by your triggers and bindings to store your application data. However, for storage-intensive operations, you should use a separate storage account.
+Cùng một tài khoản lưu trữ được sử dụng bởi ứng dụng hàm của bạn cũng có thể được sử dụng bởi các trình kích hoạt và ràng buộc của bạn để lưu trữ dữ liệu ứng dụng của bạn. Tuy nhiên, đối với các hoạt động yêu cầu lưu trữ nhiều, bạn nên sử dụng một tài khoản lưu trữ riêng biệt.
 
-### Scale Azure Functions
+### Mở rộng quy mô Azure Functions
 
-The following table compares the scaling behaviors of the various hosting plans. Maximum instances are given on a per-function app (Consumption) or per-plan (Premium/Dedicated) basis, unless otherwise indicated.
+Bảng sau so sánh hành vi mở rộng quy mô của các gói lưu trữ khác nhau. Số lượng phiên bản tối đa được cung cấp trên cơ sở mỗi ứng dụng hàm (Consumption) hoặc mỗi gói (Premium/Dedicated), trừ khi có quy định khác.
 
-| Plan                  | Scale out                                                                                                                                                                                                   | Max # instances                                                            |
+| Gói                  | Mở rộng quy mô                                                                                                                                                                                                   | Số lượng phiên bản tối đa                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Consumption plan      | Event driven. Scales out automatically, even during periods of high load. Functions infrastructure scales CPU and memory resources by adding more instances based on the number of incoming trigger events. | Windows: 200<br>Linux: 100¹                                                |
-| Flex Consumption plan | Per-function scaling. Event-driven scaling decisions are calculated on a per-function basis, providing a more deterministic way of scaling the functions in your app.                                       | Limited only by total memory usage of all instances across a given region. |
-| Premium plan          | Event driven. Scale out automatically based on the number of events that its functions are triggered on.                                                                                                    | Windows: 100<br>Linux: 20-100²                                             |
-| Dedicated plan³       | Manual/autoscale                                                                                                                                                                                            | 10-30<br>100 (ASE)                                                         |
-| Container Apps        | Event driven. Scale out automatically by adding more instances of the Functions host, based on the number of events that its functions are triggered on.                                                    | 10-300⁴                                                                    |
+| Gói Consumption      | Theo sự kiện. Tự động mở rộng quy mô, ngay cả trong thời gian tải cao. Cơ sở hạ tầng Functions mở rộng quy mô tài nguyên CPU và bộ nhớ bằng cách thêm nhiều phiên bản dựa trên số lượng sự kiện kích hoạt đến. | Windows: 200<br>Linux: 100¹                                                |
+| Gói Flex Consumption | Mở rộng quy mô theo hàm. Các quyết định mở rộng quy mô theo sự kiện được tính toán trên cơ sở từng hàm, cung cấp một cách xác định hơn để mở rộng quy mô các hàm trong ứng dụng của bạn.                                       | Chỉ giới hạn bởi tổng bộ nhớ sử dụng của tất cả các phiên bản trên một khu vực nhất định. |
+| Gói Premium          | Theo sự kiện. Tự động mở rộng quy mô dựa trên số lượng sự kiện mà các hàm của nó được kích hoạt.                                                                                                    | Windows: 100<br>Linux: 20-100²                                             |
+| Gói Dedicated³       | Thủ công/tự động thay đổi quy mô                                                                                                                                                                                            | 10-30<br>100 (ASE)                                                         |
+| Container Apps        | Theo sự kiện. Tự động mở rộng quy mô bằng cách thêm nhiều phiên bản của máy chủ Functions, dựa trên số lượng sự kiện mà các hàm của nó được kích hoạt.                                                    | 10-300⁴                                                                    |
 
-1. During scale-out, there's currently a limit of 500 instances per subscription per hour for Linux 1. apps on a Consumption plan.
-2. In some regions, Linux apps on a Premium plan can scale to 100 instances.
-3. For specific limits for the various App Service plan options, see the [App Service plan limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits).
-4. On Container Apps, you can set the maximum number of replicas, which is honored as long as there's enough cores quota available
+1. Trong quá trình mở rộng quy mô, hiện có giới hạn 500 phiên bản mỗi đăng ký mỗi giờ cho các ứng dụng Linux 1. trên gói Consumption.
+2. Ở một số khu vực, các ứng dụng Linux trên gói Premium có thể mở rộng quy mô lên 100 phiên bản.
+3. Để biết các giới hạn cụ thể cho các tùy chọn gói App Service khác nhau, hãy xem [giới hạn gói App Service](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits).
+4. Trên Container Apps, bạn có thể đặt số lượng bản sao tối đa, được tôn trọng miễn là có đủ quota lõi.
 
-## Develop Azure Functions
+## Phát triển Azure Functions
 
-Functions share a few core technical concepts and components, regardless of the language or binding you use.
+Functions chia sẻ một vài khái niệm và thành phần kỹ thuật cốt lõi, bất kể ngôn ngữ hoặc ràng buộc bạn sử dụng.
 
-### Explore Azure Functions development
+### Khám phá phát triển Azure Functions
 
-A function app provides an execution context in Azure in which your functions run. As such, it's the unit of deployment and management for your functions. A function app is composed of one or more individual functions that are managed, deployed, and scaled together. All of the functions in a function app share the same pricing plan, deployment method, and runtime version. Think of a function app as a way to organize and collectively manage your functions.
+Một ứng dụng hàm cung cấp một ngữ cảnh thực thi trong Azure nơi các hàm của bạn chạy. Do đó, nó là đơn vị triển khai và quản lý cho các hàm của bạn. Một ứng dụng hàm được cấu thành từ một hoặc nhiều hàm riêng lẻ được quản lý, triển khai và mở rộng quy mô cùng nhau. Tất cả các hàm trong một ứng dụng hàm chia sẻ cùng một gói định giá, phương pháp triển khai và phiên bản thời gian chạy. Hãy nghĩ về một ứng dụng hàm như một cách để tổ chức và quản lý chung các hàm của bạn.
 
-:information_source: In Functions 2.x, all functions in a function app must be authored in the same language. In previous versions of the Azure Functions runtime, this wasn't required.
+:information_source: Trong Functions 2.x, tất cả các hàm trong một ứng dụng hàm phải được viết bằng cùng một ngôn ngữ. Trong các phiên bản trước của thời gian chạy Azure Functions, điều này không bắt buộc.
 
-#### Develop and test Azure Functions locally
+#### Phát triển và kiểm tra Azure Functions cục bộ
 
-Functions make it easy to use your favorite code editor and development tools to create and test functions on your local computer. Your local functions can connect to live Azure services, and you can debug them on your local computer using the full Functions runtime.
+Functions giúp dễ dàng sử dụng trình chỉnh sửa mã và công cụ phát triển yêu thích của bạn để tạo và kiểm tra các hàm trên máy tính cục bộ của bạn. Các hàm cục bộ của bạn có thể kết nối với các dịch vụ Azure trực tiếp, và bạn có thể gỡ lỗi chúng trên máy tính cục bộ của mình bằng cách sử dụng toàn bộ thời gian chạy Functions.
 
-The way in which you develop functions on your local computer depends on your language and tooling preferences. For more information, see [Code and test Azure Functions locally](https://learn.microsoft.com/en-us/azure/azure-functions/functions-develop-local).
+Cách bạn phát triển các hàm trên máy tính cục bộ của bạn phụ thuộc vào ngôn ngữ và sở thích công cụ của bạn. Để biết thêm thông tin, hãy xem [Mã hóa và kiểm tra Azure Functions cục bộ](https://learn.microsoft.com/en-us/azure/azure-functions/functions-develop-local).
 
-:information_source: Because of limitations on editing function code in the Azure portal, you should develop your functions locally and publish your code project to a function app in Azure. For more information, see [Development limitations in the Azure portal](https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings#development-limitations-in-the-azure-portal)
+:information_source: Do các hạn chế trong việc chỉnh sửa mã hàm trong cổng thông tin Azure, bạn nên phát triển các hàm của mình cục bộ và xuất bản dự án mã của bạn lên một ứng dụng hàm trong Azure. Để biết thêm thông tin, hãy xem [Các hạn chế phát triển trong cổng thông tin Azure](https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings#development-limitations-in-the-azure-portal)
 
-##### Local project files
+##### Các tệp dự án cục bộ
 
-A Functions project directory contains the following files in the project root folder, regardless of language:
+Một thư mục dự án Functions chứa các tệp sau trong thư mục gốc của dự án, bất kể ngôn ngữ:
 
 - `host.json`
 - `local.settings.json`
-- Other files in the project depend on your language and specific functions.
+- Các tệp khác trong dự án phụ thuộc vào ngôn ngữ và các hàm cụ thể của bạn.
 
-The `host.json` metadata file contains configuration options that affect all functions in a function app instance. Other function app configuration options are managed depending on where the function app runs:
+Tệp siêu dữ liệu `host.json` chứa các tùy chọn cấu hình ảnh hưởng đến tất cả các hàm trong một phiên bản ứng dụng hàm. Các tùy chọn cấu hình ứng dụng hàm khác được quản lý tùy thuộc vào nơi ứng dụng hàm chạy:
 
-- **Deployed to Azure:** in your application settings
-- **On your local computer:** in the `local.settings.json` file.
+- **Được triển khai lên Azure:** trong cài đặt ứng dụng của bạn
+- **Trên máy tính cục bộ của bạn:** trong tệp `local.settings.json`.
 
-Configurations in `host.json` related to bindings are applied equally to each function in the function app. You can also override or apply settings per environment using application settings. To learn more, see the [host.json reference](https://learn.microsoft.com/en-us/azure/azure-functions/functions-host-json).
+Các cấu hình trong `host.json` liên quan đến các ràng buộc được áp dụng như nhau cho mỗi hàm trong ứng dụng hàm. Bạn cũng có thể ghi đè hoặc áp dụng các cài đặt cho mỗi môi trường bằng cách sử dụng cài đặt ứng dụng. Để tìm hiểu thêm, hãy xem [tham chiếu host.json](https://learn.microsoft.com/en-us/azure/azure-functions/functions-host-json).
 
-The `local.settings.json` file stores app settings, and settings used by local development tools. Settings in the `local.settings.json` file are used only when you're running your project locally. When you publish your project to Azure, be sure to also add any required settings to the app settings for the function app.
+Tệp `local.settings.json` lưu trữ các cài đặt ứng dụng và các cài đặt được sử dụng bởi các công cụ phát triển cục bộ. Các cài đặt trong tệp `local.settings.json` chỉ được sử dụng khi bạn đang chạy dự án của mình cục bộ. Khi bạn xuất bản dự án của mình lên Azure, hãy đảm bảo cũng thêm bất kỳ cài đặt bắt buộc nào vào cài đặt ứng dụng cho ứng dụng hàm.
 
-:bangbang: Because the `local.settings.json` may contain secrets, such as connection strings, you should never store it in a remote repository.
+:bangbang: Vì `local.settings.json` có thể chứa các bí mật, chẳng hạn như chuỗi kết nối, bạn không nên lưu trữ nó trong một kho lưu trữ từ xa.
 
-##### Synchronize settings
+##### Đồng bộ hóa cài đặt
 
-When you develop your functions locally, any local settings required by your app must also be present in the app settings of the deployed function app. You can also download current settings from the function app to your local project.
+Khi bạn phát triển các hàm của mình cục bộ, bất kỳ cài đặt cục bộ nào được yêu cầu bởi ứng dụng của bạn cũng phải có mặt trong cài đặt ứng dụng của ứng dụng hàm đã triển khai. Bạn cũng có thể tải xuống các cài đặt hiện tại từ ứng dụng hàm về dự án cục bộ của mình.
 
-### Create triggers and bindings
+### Tạo các trình kích hoạt và ràng buộc
 
-A trigger defines how a function is invoked and a function must have exactly one trigger. Triggers have associated data, which is often provided as the payload of the function.
+Một trình kích hoạt định nghĩa cách một hàm được gọi và một hàm phải có chính xác một trình kích hoạt. Các trình kích hoạt có dữ liệu liên quan, thường được cung cấp dưới dạng tải trọng của hàm.
 
-Binding to a function is a way of declaratively connecting another resource to the function; bindings might be connected as _input bindings_, _output bindings_, or both. Data from bindings is provided to the function as parameters.
+Ràng buộc với một hàm là một cách kết nối khai báo một tài nguyên khác với hàm; các ràng buộc có thể được kết nối dưới dạng _ràng buộc đầu vào_, _ràng buộc đầu ra_ hoặc cả hai. Dữ liệu từ các ràng buộc được cung cấp cho hàm dưới dạng các tham số.
 
-You can mix and match different bindings to suit your needs. Bindings are optional and a function might have one or multiple input and/or output bindings.
+Bạn có thể kết hợp các ràng buộc khác nhau để phù hợp với nhu cầu của mình. Các ràng buộc là tùy chọn và một hàm có thể có một hoặc nhiều ràng buộc đầu vào và/hoặc đầu ra.
 
-Triggers and bindings let you avoid hardcoding access to other services. Your function receives data (for example, the content of a queue message) in function parameters. You send data (for example, to create a queue message) by using the return value of the function.
+Các trình kích hoạt và ràng buộc cho phép bạn tránh mã hóa cứng quyền truy cập vào các dịch vụ khác. Hàm của bạn nhận dữ liệu (ví dụ: nội dung của một thông điệp hàng đợi) trong các tham số hàm. Bạn gửi dữ liệu (ví dụ: để tạo một thông điệp hàng đợi) bằng cách sử dụng giá trị trả về của hàm.
 
-When you develop your functions locally, you need to take trigger and binding behaviors into consideration. For HTTP triggers, you can call the HTTP endpoint on the local computer, using `http://localhost/`. For non-HTTP triggered functions, there are several options to run locally:
+Khi bạn phát triển các hàm của mình cục bộ, bạn cần xem xét hành vi của trình kích hoạt và ràng buộc. Đối với các trình kích hoạt HTTP, bạn có thể gọi điểm cuối HTTP trên máy tính cục bộ, sử dụng `http://localhost/`. Đối với các hàm không kích hoạt HTTP, có một số tùy chọn để chạy cục bộ:
 
-- The easiest way to test bindings during local development is to use connection strings that target live Azure services. You can target live services by adding the appropriate connection string settings in the `Values` array in the local.settings.json file. When you do this, local executions during testing use live service data. Because of this, consider setting-up separate services to use during development and testing, and then switch to different services during production.
-- For storage-based triggers, you can use the local [Azurite emulator](/en-us/azure/storage/common/storage-use-azurite) when testing functions with Azure Storage bindings (Queue Storage, Blob Storage, and Table Storage), without having to connect to remote storage services.
-- You can manually run non-HTTP trigger functions by using special administrator endpoints. For more information, see [Manually run a non HTTP-triggered function](/en-us/azure/azure-functions/functions-manually-run-non-http).
+- Cách dễ nhất để kiểm tra các ràng buộc trong quá trình phát triển cục bộ là sử dụng các chuỗi kết nối nhắm mục tiêu các dịch vụ Azure trực tiếp. Bạn có thể nhắm mục tiêu các dịch vụ trực tiếp bằng cách thêm các cài đặt chuỗi kết nối thích hợp vào mảng `Values` trong tệp local.settings.json. Khi bạn làm điều này, các lần thực thi cục bộ trong quá trình kiểm tra sử dụng dữ liệu dịch vụ trực tiếp. Vì lý do này, hãy xem xét thiết lập các dịch vụ riêng biệt để sử dụng trong quá trình phát triển và kiểm tra, và sau đó chuyển sang các dịch vụ khác trong quá trình sản xuất.
+- Đối với các trình kích hoạt dựa trên lưu trữ, bạn có thể sử dụng [trình giả lập Azurite cục bộ](/en-us/azure/storage/common/storage-use-azurite) khi kiểm tra các hàm với các ràng buộc Azure Storage (Queue Storage, Blob Storage và Table Storage), mà không cần phải kết nối với các dịch vụ lưu trữ từ xa.
+- Bạn có thể chạy thủ công các hàm kích hoạt không phải HTTP bằng cách sử dụng các điểm cuối quản trị đặc biệt. Để biết thêm thông tin, hãy xem [Chạy thủ công một hàm không kích hoạt HTTP](/en-us/azure/azure-functions/functions-manually-run-non-http).
 
-#### Trigger and binding definitions
+#### Định nghĩa trình kích hoạt và ràng buộc
 
-Triggers and bindings are defined differently depending on the development language.
+Các trình kích hoạt và ràng buộc được định nghĩa khác nhau tùy thuộc vào ngôn ngữ phát triển.
 
-| Language                                | Configure triggers and bindings by...                   |
+| Ngôn ngữ                                | Định cấu hình các trình kích hoạt và ràng buộc bằng cách...                   |
 | --------------------------------------- | ------------------------------------------------------- |
-| C# class library                        | Decorating methods and parameters with C# attributes    |
-| Java                                    | Decorating methods and parameters with Java annotations |
-| JavaScript/PowerShell/Python/TypeScript | Updating _function.json_ schema                         |
+| Thư viện lớp C#                        | Trang trí các phương thức và tham số bằng các thuộc tính C#    |
+| Java                                    | Trang trí các phương thức và tham số bằng các chú thích Java |
+| JavaScript/PowerShell/Python/TypeScript | Cập nhật lược đồ _function.json_                         |
 
-For languages that rely on _function.json_, the portal provides a UI for adding bindings in the **Integration** tab. You can also edit the file directly in the portal in the **Code + test** tab of your function.
+Đối với các ngôn ngữ dựa vào _function.json_, cổng thông tin cung cấp giao diện người dùng để thêm các ràng buộc trong tab **Tích hợp**. Bạn cũng có thể chỉnh sửa trực tiếp tệp trong cổng thông tin trong tab **Mã + kiểm tra** của hàm của bạn.
 
-In .NET and Java, the parameter type defines the data type for input data. For instance, use `string` to bind to the text of a queue trigger, a byte array to read as binary, and a custom type to deserialize to an object. Since .NET class library functions and Java functions don't rely on _function.json_ for binding definitions, they can't be created and edited in the portal. C# portal editing is based on C# script, which uses _function.json_ instead of attributes.
+Trong .NET và Java, loại tham số định nghĩa kiểu dữ liệu cho dữ liệu đầu vào. Ví dụ, sử dụng `string` để ràng buộc với văn bản của một trình kích hoạt hàng đợi, một mảng byte để đọc dưới dạng nhị phân, và một kiểu tùy chỉnh để giải tuần tự hóa thành một đối tượng. Vì các hàm thư viện lớp .NET và các hàm Java không dựa vào _function.json_ cho các định nghĩa ràng buộc, chúng không thể được tạo và chỉnh sửa trong cổng thông tin. Việc chỉnh sửa cổng thông tin C# dựa trên tập lệnh C#, sử dụng _function.json_ thay vì các thuộc tính.
 
-For languages that are dynamically typed such as JavaScript, use the `dataType` property in the _function.json_ file. For example, to read the content of an HTTP request in binary format, set `dataType` to `binary`:
+Đối với các ngôn ngữ được nhập động như JavaScript, hãy sử dụng thuộc tính `dataType` trong tệp _function.json_. Ví dụ, để đọc nội dung của một yêu cầu HTTP ở định dạng nhị phân, hãy đặt `dataType` thành `binary`:
 
 ```json
 {
@@ -244,23 +244,23 @@ For languages that are dynamically typed such as JavaScript, use the `dataType` 
 }
 ```
 
-Other options for `dataType` are `stream` and `string`.
+Các tùy chọn khác cho `dataType` là `stream` và `string`.
 
-#### Binding direction
+#### Hướng ràng buộc
 
-All triggers and bindings have a direction property in the _function.json_ file:
+Tất cả các trình kích hoạt và ràng buộc đều có một thuộc tính hướng trong tệp _function.json_:
 
-- For triggers, the direction is always `in`
-- Input and output bindings use `in` and `out`
-- Some bindings support a special direction `inout`. If you use `inout`, only the **Advanced editor** is available via the **Integrate** tab in the portal.
+- Đối với các trình kích hoạt, hướng luôn là `in`
+- Các ràng buộc đầu vào và đầu ra sử dụng `in` và `out`
+- Một số ràng buộc hỗ trợ một hướng đặc biệt `inout`. Nếu bạn sử dụng `inout`, chỉ có **trình chỉnh sửa Nâng cao** là có sẵn thông qua tab **Tích hợp** trong cổng thông tin.
 
-When you use attributes in a class library to configure triggers and bindings, the direction is provided in an attribute constructor or inferred from the parameter type.
+Khi bạn sử dụng các thuộc tính trong một thư viện lớp để cấu hình các trình kích hoạt và ràng buộc, hướng được cung cấp trong một hàm tạo thuộc tính hoặc được suy ra từ loại tham số.
 
-#### Azure Functions trigger and binding example
+#### Ví dụ về trình kích hoạt và ràng buộc Azure Functions
 
-Suppose you want to write a new row to Azure Table storage whenever a new message appears in Azure Queue storage. This scenario can be implemented using an Azure Queue storage trigger and an Azure Table storage output binding.
+Giả sử bạn muốn ghi một hàng mới vào Azure Table storage bất cứ khi nào một thông điệp mới xuất hiện trong Azure Queue storage. Kịch bản này có thể được triển khai bằng cách sử dụng một trình kích hoạt Azure Queue storage và một ràng buộc đầu ra Azure Table storage.
 
-Here's a _function.json_ file for this scenario.
+Đây là một tệp _function.json_ cho kịch bản này.
 
 ```json
 {
@@ -284,13 +284,13 @@ Here's a _function.json_ file for this scenario.
 }
 ```
 
-The first element in the `bindings` array is the Queue storage trigger. The `type` and `direction` properties identify the trigger. The `name` property identifies the function parameter that receives the queue message content. The name of the queue to monitor is in `queueName`, and the connection string is in the app setting identified by `connection`.
+Phần tử đầu tiên trong mảng `bindings` là trình kích hoạt Queue storage. Các thuộc tính `type` và `direction` xác định trình kích hoạt. Thuộc tính `name` xác định tham số hàm nhận nội dung thông điệp hàng đợi. Tên hàng đợi để giám sát nằm trong `queueName`, và chuỗi kết nối nằm trong cài đặt ứng dụng được xác định bởi `connection`.
 
-The second element in the `bindings` array is the Azure Table Storage output binding. The `type` and `direction` properties identify the binding. The `name` property specifies how the function provides the new table row, in this case by using the function return value. The name of the table is in `tableName`, and the connection string is in the app setting identified by `connection`.
+Phần tử thứ hai trong mảng `bindings` là ràng buộc đầu ra Azure Table Storage. Các thuộc tính `type` và `direction` xác định ràng buộc. Thuộc tính `name` chỉ định cách hàm cung cấp hàng bảng mới, trong trường hợp này bằng cách sử dụng giá trị trả về của hàm. Tên bảng nằm trong `tableName`, và chuỗi kết nối nằm trong cài đặt ứng dụng được xác định bởi `connection`.
 
-##### C# function example
+##### Ví dụ về hàm C#
 
-Following is the same example represented in a C# function. The same trigger and binding information, queue and table names, storage accounts, and function parameters for input and output are provided by attributes instead of a _function.json_ file.
+Sau đây là ví dụ tương tự được biểu diễn trong một hàm C#. Cùng thông tin trình kích hoạt và ràng buộc, tên hàng đợi và bảng, tài khoản lưu trữ và tham số hàm cho đầu vào và đầu ra được cung cấp bởi các thuộc tính thay vì tệp _function.json_.
 
 ```csharp
 public static class QueueTriggerTableOutput
@@ -318,22 +318,22 @@ public class Person
 }
 ```
 
-### Connect functions to Azure services
+### Kết nối các hàm với các dịch vụ Azure
 
-As a security best practice, Azure Functions takes advantage of the application settings functionality of Azure App Service to help you more securely store strings, keys, and other tokens required to connect to other services. Application settings in Azure are stored encrypted and accessed at runtime by your app as environment variable `name` `value` pairs. For triggers and bindings that require a connection property, you set the application setting name instead of the actual connection string. You can't configure a binding directly with a connection string or key.
+Là một thực hành bảo mật tốt nhất, Azure Functions tận dụng chức năng cài đặt ứng dụng của Azure App Service để giúp bạn lưu trữ các chuỗi, khóa và các mã thông báo khác cần thiết để kết nối với các dịch vụ khác một cách an toàn hơn. Các cài đặt ứng dụng trong Azure được lưu trữ mã hóa và được truy cập tại thời gian chạy bởi ứng dụng của bạn dưới dạng các cặp `name` `value` biến môi trường. Đối với các trình kích hoạt và ràng buộc yêu cầu một thuộc tính kết nối, bạn đặt tên cài đặt ứng dụng thay vì chuỗi kết nối thực tế. Bạn không thể cấu hình một ràng buộc trực tiếp bằng một chuỗi kết nối hoặc khóa.
 
-The default configuration provider uses environment variables. These variables are defined in application settings when running in the Azure and in the local settings file when developing locally.
+Nhà cung cấp cấu hình mặc định sử dụng các biến môi trường. Các biến này được định nghĩa trong cài đặt ứng dụng khi chạy trong Azure và trong tệp cài đặt cục bộ khi phát triển cục bộ.
 
-#### Configure an identity-based connection
+#### Cấu hình kết nối dựa trên danh tính
 
-Some connections in Azure Functions are configured to use an identity instead of a secret. Support depends on the extension using the connection. In some cases, a connection string might still be required in Functions even though the service to which you're connecting supports identity-based connections.
+Một số kết nối trong Azure Functions được cấu hình để sử dụng một danh tính thay vì một bí mật. Hỗ trợ phụ thuộc vào tiện ích mở rộng sử dụng kết nối. Trong một số trường hợp, một chuỗi kết nối vẫn có thể được yêu cầu trong Functions mặc dù dịch vụ mà bạn đang kết nối hỗ trợ các kết nối dựa trên danh tính.
 
-:information_source: An app running in a Consumption or Elastic Premium plan, uses the `WEBSITE_AZUREFILESCONNECTIONSTRING` and `WEBSITE_CONTENTSHARE` settings when connecting to Azure Files on the storage account used by your function app. Azure Files doesn't support using managed identity when accessing the file share.
+:information_source: Một ứng dụng chạy trong gói Consumption hoặc Elastic Premium, sử dụng các cài đặt `WEBSITE_AZUREFILESCONNECTIONSTRING` và `WEBSITE_CONTENTSHARE` khi kết nối với Azure Files trên tài khoản lưu trữ được sử dụng bởi ứng dụng hàm của bạn. Azure Files không hỗ trợ sử dụng danh tính được quản lý khi truy cập chia sẻ tệp.
 
-When hosted in the Azure Functions service, identity-based connections use a managed identity. The system-assigned identity is used by default, although a user-assigned identity can be specified with the `credential` and `clientID` properties. Configuring a user-assigned identity with a resource ID is **not** supported. When run in other contexts, such as local development, your developer identity is used instead, although this can be customized.
+Khi được lưu trữ trong dịch vụ Azure Functions, các kết nối dựa trên danh tính sử dụng một danh tính được quản lý. Danh tính được gán hệ thống được sử dụng theo mặc định, mặc dù một danh tính được gán người dùng có thể được chỉ định bằng các thuộc tính `credential` và `clientID`. Việc cấu hình một danh tính được gán người dùng với một ID tài nguyên **không** được hỗ trợ. Khi chạy trong các ngữ cảnh khác, chẳng hạn như phát triển cục bộ, danh tính nhà phát triển của bạn được sử dụng thay thế, mặc dù điều này có thể được tùy chỉnh.
 
-#### Grant permission to the identity
+#### Cấp quyền cho danh tính
 
-Identities must have permissions to perform the intended actions. This is typically done by assigning a role in Azure role-based access control or specifying the identity in an access policy, depending on the service to which you're connecting.
+Các danh tính phải có quyền để thực hiện các hành động dự định. Điều này thường được thực hiện bằng cách gán một vai trò trong kiểm soát truy cập dựa trên vai trò của Azure hoặc chỉ định danh tính trong một chính sách truy cập, tùy thuộc vào dịch vụ mà bạn đang kết nối.
 
-:bangbang: Some permissions might be exposed by the target service that aren't necessary for all contexts. Where possible, adhere to the **principle of least privilege**, granting the identity only required privileges.
+:bangbang: Một số quyền có thể được phơi bày bởi dịch vụ mục tiêu mà không cần thiết cho tất cả các ngữ cảnh. Khi có thể, hãy tuân thủ **nguyên tắc ít đặc quyền nhất**, chỉ cấp cho danh tính các đặc quyền cần thiết.
